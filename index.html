@@ -310,7 +310,7 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="r bigr"><span>Paid ₹</span><input id="paid" type="number" min="0" step="any" placeholder="Full" oninput="dueCalc()"></div>
 <div id="due-line" class="r bigr"><span>Due ₹</span><b id="due-v">0.00</b></div></div></div></div>
 <div class="foot">Thank you! Get well soon 🙏</div>
-<div class="bar no act"><button id="pdf" class="bigb" style="flex:2">💾 Save Bill &amp; PDF</button><button type="button" id="wa" class="bigb wa" style="flex:1">💬 WhatsApp</button><button type="button" id="cpm" class="bigb" style="flex:1">📋 Copy</button><button class="bigb or" id="new" style="flex:1">➕ New Bill</button></div>
+<div class="bar no act"><button id="pdf" class="bigb" style="flex:2">💾 Save Bill</button><button class="bigb or" id="new" style="flex:1">➕ New Bill</button></div>
 <p class="muted no" id="bmsg"></p><div id="mbar" class="mbar no"><span>Bill <b id="mb-g">0</b></span><span>To pay <b id="mb-p">0</b></span><span class="md">Due <b id="mb-d">0</b></span></div>
 
 
@@ -405,15 +405,12 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <tr><td><b>PDF\Daily · Weekly · Monthly</b></td><td>summary PDFs – made automatically about 20 seconds after a bill, and by <i>Backup now</i></td></tr>
 <tr><td><b>Excel</b></td><td>one Excel file with bills, stock, purchases, returns, write-offs and the H1 register – made by <i>Backup now</i></td></tr>
 <tr><td><b>Bills · Orders</b></td><td>one PDF per bill, order lists</td></tr>
-<tr><td><b>Logs\app_log.txt</b></td><td>if a PDF, Excel or WhatsApp step fails, the reason is written here</td></tr>
+<tr><td><b>Logs\app_log.txt</b></td><td>if a PNG, PDF or Excel step fails, the reason is written here</td></tr>
 </tbody></table></div></div>
 
 <div id="t-set" class="tc card"><h3>Pharmacy Details &amp; Settings</h3>
 <div class="g2"><div><label>Pharmacy Name</label><input id="st-n" placeholder="optional"></div><div><label>Licence line</label><input id="st-dl"></div></div>
 <div style="margin-bottom:12px"><label>Address &amp; Contact</label><input id="st-a"></div><div style="margin:12px 0"><label>Low-stock alert limit (sheets / packs)</label><input id="st-low" type="number" min="0" style="max-width:160px"><div class="muted">While billing, a warning shows when a medicine has this many sheets (or fewer) left, so you can write it in your order notebook. Default 5.</div></div><div style="margin:12px 0"><label>Auto-lock when nobody touches the computer</label><select id="st-lock" onchange="setLock()" style="max-width:220px"><option value="0">Never</option><option value="1">After 1 minute</option><option value="2">After 2 minutes</option><option value="5">After 5 minutes</option><option value="10">After 10 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option></select><div class="muted">The screen locks and the password is needed to open it again. The bill you were making stays as it is. You can also press the Lock button or Ctrl+L.</div></div><div style="margin:12px 0"><label>Which batch is sold first (billing)</label><select id="st-fifo" onchange="setFifo()" style="max-width:420px"><option value="exp">Earliest expiry first, then oldest purchase (recommended)</option><option value="buy">Oldest purchase first (strict first-in-first-out)</option></select><div class="muted">The Mfg, Batch and Expiry columns in billing fill by themselves with the batch chosen by this rule. If the quantity is more than one batch has, the next batch is added automatically.</div></div><button onclick="saveSet()">Save Settings</button>
-<h4>💬 WhatsApp</h4><p class="muted">The WhatsApp button on the bill screen opens the customer's chat (number taken from the bill), puts the message in and attaches the bill PDF by itself. Backup, restore and folders are now in the <b>Storage</b> tab.</p>
-<div class="g3"><div><label>After the PDF is attached</label><select id="st-wasend" onchange="setWa()"><option value="0">I press Enter to send (safer)</option><option value="1">Send automatically</option></select></div><div><label>Wait for WhatsApp to open</label><select id="st-wawait" onchange="setWa()"><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds (recommended)</option><option value="6">6 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></div><div><label>What WhatsApp sends</label><select id="st-wapdf" onchange="setWa()"><option value="0">Message only – items &amp; total (fast, recommended)</option><option value="1">Message + bill PDF (slow)</option></select></div><div><label>How WhatsApp is used</label><select id="st-wamode" onchange="setWa()"><option value="web">WhatsApp Web inside PHARMAMITRA (recommended)</option><option value="app">WhatsApp desktop app (old method)</option></select></div></div>
-<div class="muted">If the bill goes in before WhatsApp is ready, choose a longer wait. Automatic sending presses Enter for you, so check the first few bills by sending to your own number.</div>
 <h4 style="color:#dc2626">🧹 Fresh start (when testing is finished)</h4><p class="muted">Before anything is deleted, a full safety backup <b>PHARMAMITRA_BeforeWipe_….json</b> is saved in the Backups folder. Bill numbers start again from 1. Logins, doctors and pharmacy details are kept. The Records, PDF and Bills files are emptied too.</p>
 <div class="g3"><div><label>Type DELETE (capital letters) to unlock the buttons</label><input id="wp" autocomplete="off" oninput="wpLock()"></div><div></div><div></div></div>
 <div class="bar" style="margin:0 0 6px"><button class="dg wpb" disabled onclick="wipe(false)">Delete all bills, returns, write-offs &amp; H1 register (keep stock)</button><button class="dg wpb" disabled onclick="wipe(true)">Delete EVERYTHING incl. stock &amp; purchases</button></div><div id="wpm" class="muted"></div></div>
@@ -429,15 +426,6 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="fld"><label>Repeat new password</label><div class="w"><input id="pw-new2" type="password" autocomplete="off" oninput="pwCheck()" onkeydown="if(event.key=='Enter')pwSave()"><button type="button" class="eye" onclick="pwEye('pw-new2',this)" title="Show / hide">👁</button></div><div class="hint" id="pw-mt"></div></div>
 <div id="pw-msg" class="pmsg"></div>
 <div class="bar" style="margin:0"><button id="pw-ok" class="wa" onclick="pwSave()">✔ Save</button><button class="lk" onclick="pwClose()">Cancel</button></div>
-</div></div>
-<div id="wam" class="modal hidden" onkeydown="if(event.key=='Escape')waAnswer(null);else if(event.key=='Enter'&&event.target.tagName!='BUTTON')waAnswer(true)"><div class="mbox">
-<h3>💬 Send the bill on WhatsApp</h3><p class="muted" id="wa-q">Which number should receive the bill?</p>
-<label class="wopt" id="wa-o1"><input type="radio" name="wa-c" value="bill" onchange="waRad()"><span>Send to the number on the bill:<br><b id="wa-bn" style="font-size:17px"></b></span></label>
-<label class="wopt"><input type="radio" name="wa-c" value="other" onchange="waRad()"><span id="wa-ol">Send to a different number</span></label>
-<div class="fld" id="wa-nf" style="margin:4px 0 0"><input id="wa-n" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit WhatsApp number" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')"></div>
-<div id="wa-e" class="pmsg pm-bad"></div>
-<div class="bar" style="margin:8px 0 4px"><button class="wa" onclick="waAnswer(true)">💬 Open WhatsApp</button><button class="lk" onclick="waAnswer('')">Skip – I will choose the contact myself</button><button class="lk" onclick="waAnswer(null)">Cancel</button></div>
-<p class="muted" style="font-size:12px;margin:4px 0 0">Many customers in villages do not use WhatsApp. Choose <b>a different number</b> to send the bill to a relative or neighbour. The bill itself keeps the customer's own number.</p>
 </div></div>
 <div id="rlm" class="modal hidden" onkeydown="if(event.key=='Escape')$('rlm').classList.add('hidden')"><div class="mbox" style="width:min(640px,96vw)"><h3>🗓 Choose the backup to restore</h3><p class="muted">Newest first. Pick the day you want to go back to. Nothing changes until you confirm on the next screen.</p><div id="rl-body"></div><div class="bar" style="margin:10px 0 0"><button class="lk" onclick="$('rlm').classList.add('hidden')">Close</button></div></div></div>
 <div id="khm" class="modal hidden" onkeydown="if(event.key=='Escape')$('khm').classList.add('hidden')"><div class="mbox" style="width:min(520px,96vw)"><h3 id="kh-h"></h3><p class="muted" id="kh-sub"></p><div class="g3" style="grid-template-columns:1fr 1fr"><div><label>Amount ₹</label><input id="kh-amt" type="number" min="1" step="any"></div><div><label>Paid by (family member)</label><input id="kh-by" autocomplete="off" placeholder="who paid"></div><div style="grid-column:span 2"><label>Note (optional)</label><input id="kh-note" autocomplete="off"></div></div><div id="kh-e" class="err" style="min-height:18px"></div><div class="bar" style="margin:6px 0"><button class="wa" onclick="khPay(false)">✔ Receive payment</button><button class="or" onclick="khPay(true)">Waive (forgive)</button><button class="lk" onclick="$('khm').classList.add('hidden')">Close</button></div><h4>History</h4><div id="kh-hist"></div></div></div>
@@ -485,7 +473,7 @@ async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEnc
 let locked=false,lastAct=Date.now(),lkTries=0,lkUntil=0;
 const isAdm=()=>!!me&&me.role=='admin';
 const lockMin=()=>{const v=DB&&DB.settings?DB.settings.lock:undefined;return v===undefined?5:v};
-function lockNow(){if(!me||locked)return;try{pwClose();$('wam').classList.add('hidden')}catch(e){}locked=true;$('dash').inert=true;$('lk-u').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;$('lk-p').value='';$('lk-e').textContent='';$('lockscr').classList.remove('hidden');bioShowLock();setTimeout(()=>{if(!bioOn())$('lk-p').focus()},50)}
+function lockNow(){if(!me||locked)return;try{pwClose()}catch(e){}locked=true;$('dash').inert=true;$('lk-u').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;$('lk-p').value='';$('lk-e').textContent='';$('lockscr').classList.remove('hidden');bioShowLock();setTimeout(()=>{if(!bioOn())$('lk-p').focus()},50)}
 async function unlockNow(){if(!me)return;if(Date.now()<lkUntil){$('lk-e').textContent='Too many wrong tries. Wait '+Math.ceil((lkUntil-Date.now())/1000)+' seconds.';return}
  const h=await H($('lk-p').value.trim());
  if(h==me.h){locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
@@ -515,9 +503,7 @@ async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wron
  if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
 function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;localStorage.removeItem(SK);init()}
 function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
- $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-wasend').value=s.wasend?'1':'0';$('st-wapdf').value=s.wapdf?'1':'0';$('st-fifo').value=s.fifo||'exp';$('st-wamode').value=s.wamode||'web';$('st-wawait').value=String([2,3,4,5,6,8,12].includes(s.wawait)?s.wawait:5)}
-function setWa(){if(!isAdm())return;DB.settings=Object.assign({},DB.settings,{wasend:parseInt($('st-wasend').value)==1,wawait:parseInt($('st-wawait').value)||5,wapdf:parseInt($('st-wapdf').value)==1,wamode:$('st-wamode').value});save();alert('WhatsApp setting saved.')}
-function dash(){$('login').classList.add('hidden');$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
+ $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
  const ad=me.role=='admin';$('role').textContent=(ad?'Admin: ':'Worker: ')+me.u;
  document.querySelectorAll('.adm').forEach(e=>e.style.display=ad?'':'none');
  sw('billing',document.querySelector('.tb'));refreshAll();fresh();updateLastBillDisp();fsUI();stUI()}
@@ -643,26 +629,33 @@ async function rootDir(ask){try{const h=await idbGet('root');if(!h)return null;c
 async function makeRoot(){if(!window.showDirectoryPicker){alert('Folder creation works in Chrome or Edge on a computer. On this device files will download to your Downloads folder.');return null}
  try{const p=await window.showDirectoryPicker({mode:'readwrite',id:'pharmamitra',startIn:'documents'});const r=p.name.toUpperCase()=='PHARMAMITRA'?p:await p.getDirectoryHandle('PHARMAMITRA',{create:true});
   for(const x of SUBS)await r.getDirectoryHandle(x,{create:true});await idbSet('root',r);fsUI();await writeFolder(true);return r}catch(e){return null}}
-async function fput(sub,name,text,ask){const r=await rootDir(ask);if(!r)return false;try{const d=await r.getDirectoryHandle(sub,{create:true}),w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(text);await w.close();return true}catch(e){return false}}
+async function fput(sub,name,text,ask){if(NATIVE){try{await nativeSave(sub,name,text);return true}catch(e){return false}}const r=await rootDir(ask);if(!r)return false;try{const d=await r.getDirectoryHandle(sub,{create:true}),w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(text);await w.close();return true}catch(e){return false}}
 const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-/* Android app (Capacitor): save the file in the app cache and open the Android share sheet (choose Files / pen drive / WhatsApp) */
+/* Android app (Capacitor): save the file in the app cache and open the Android share sheet (choose Files / pen drive) */
 async function nativeShare(a,b){const items=Array.isArray(a)?a:[{name:a,data:b}],F=Capacitor.Plugins.Filesystem,S=Capacitor.Plugins.Share,uris=[];
  for(const it of items){const data=it.data;let b64;
   if(typeof data=='string')b64=btoa(unescape(encodeURIComponent(data)));
   else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));b64=btoa(s)}
   const r=await F.writeFile({path:it.name,data:b64,directory:'CACHE'});uris.push(r.uri)}
  await S.share({title:items[0].name,files:uris,dialogTitle:'Save / send to the pen drive'});return'Shared: '+items.map(i=>i.name).join(', ')+' (choose Files / your pen drive)'}
+let fsPerm=false;
+async function nativeSave(sub,name,data){const F=Capacitor.Plugins.Filesystem;if(sub=='Data')sub='Backups';
+ if(!fsPerm){fsPerm=true;try{await F.requestPermissions()}catch(e){}}
+ const o={path:'Pharmamitra/'+sub+'/'+name,directory:'DOCUMENTS',recursive:true};
+ if(typeof data=='string'){o.data=data;o.encoding='utf8'}
+ else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));o.data=btoa(t)}
+ await F.writeFile(o);return'Saved in Documents/Pharmamitra/'+sub+'/'+name}
 async function shareBk(full){const nm=full?'PHARMAMITRA_Full_'+today()+'.json':bkName(),t=snap(true),el=$('mob-msg');
- try{if(NATIVE){await nativeShare(nm,t);markHandoff();markBk();el.textContent='✔ '+nm+' – saved through the share list.';stUI();return}
+ try{if(NATIVE){el.textContent='✔ '+await nativeSave('Backups',nm,t);markHandoff();markBk();stUI();return}
   const f=new File([t],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});markHandoff();markBk();el.textContent='✔ Shared: '+nm+'. In the list choose Files / your pen drive.';stUI();return}}
  catch(e){if(e&&(e.name=='AbortError'||/cancel/i.test(String(e.message||e)))){el.textContent='Cancelled. Nothing was saved.';return}if(NATIVE){el.textContent='Could not save: '+(e.message||e);return}}
  el.textContent=await saveOut('Backups',nm,t,'application/json');markHandoff();markBk();stUI()}
-async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeShare(name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}
+async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}
  if(await fput(sub,name,text,true))return'Saved in '+(DESK?PM.info().root+'\\':'PHARMAMITRA/')+sub+': '+name;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return'Downloaded: '+name}
-async function fsUI(){const r=await rootDir(false),e=$('fs');if(e)e.textContent=r?'✔ Folder: '+r.name+' (Data · Bills · Backups · Excel)':'No folder yet – files will download instead'}
-async function pickFolder(){const r=await makeRoot();if(r)alert('Folder ready: '+r.name+'. Data, bills, backups and Excel files are saved there automatically.')}
-async function writeFolder(ask){const t=snap();if(!await fput('Data','pharmamitra_data.json',t,ask))return false;await fput('Backups','PHARMAMITRA_Backup_'+today()+'.json',t,false);markBk();return true}
+async function fsUI(){if(NATIVE){const e=$('fs');if(e)e.textContent='✔ Folder: Documents/Pharmamitra (Bills · Inventory · Backups)';return}const r=await rootDir(false),e=$('fs');if(e)e.textContent=r?'✔ Folder: '+r.name+' (Data · Bills · Backups · Excel)':'No folder yet – files will download instead'}
+async function pickFolder(){if(NATIVE){alert('Everything is saved in Documents/Pharmamitra on this phone (Bills, Inventory, Backups). Copy that folder to a pen drive or PC any time.');return}const r=await makeRoot();if(r)alert('Folder ready: '+r.name+'. Data, bills, backups and Excel files are saved there automatically.')}
+async function writeFolder(ask){const t=snap();if(!await fput('Data','pharmamitra_data.json',t,ask))return false;await fput('Backups','PHARMAMITRA_Backup_'+today()+'.json',t,false);if(NATIVE)await fput('Inventory','inventory.json',JSON.stringify(DB.inv),false);markBk();return true}
 function applyBackup(txt,quiet,mo){const o=JSON.parse(txt),d=o.data||o;if(!d.users||!d.inv||!d.sales)throw 0;
  if(!quiet&&DB.users.length&&!confirm('This REPLACES all data on this device with the backup. Continue?'))return false;
  {const rv=mo?mo.rev:((d.meta&&d.meta.rev)||1),bv=mo?mo.baseRev:rv;d.meta={rev:rv,baseRev:bv,device:DESK?'pc':'mobile',updatedAt:new Date().toISOString()}}
@@ -851,11 +844,9 @@ function loadBill(b){rows.innerHTML='';$('billno').value=b.no;$('cname').value=b
 function renderH(){const q=$('hq').value.trim().toLowerCase(),dt=$('hd').value;$('hcount').textContent='('+DB.sales.length+')';const box=$('hl'),msg=$('bills-msg');box.innerHTML='';
  const L=DB.sales.filter(b=>(!dt||b.date==dt)&&(!q||(b.name+' '+b.ph+' '+b.no+' '+b.date+' '+dmy(b.date)+' '+b.time).toLowerCase().includes(q)));
  L.slice(0,100).forEach(b=>{const el=document.createElement('div');el.className='bc';
-  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="p">PDF</button><button type="button" class="wa" data-a="w">WhatsApp</button></div>';
+  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="p">PDF</button></div>';
   el.querySelector('[data-a=o]').onclick=()=>{loadBill(b);sw('billing',document.querySelector('.tb'))};
   el.querySelector('[data-a=p]').onclick=async()=>{msg.textContent='Creating PDF…';try{msg.textContent=await saveBillFile(b)}catch(e){msg.textContent='PDF could not be created.'}};
-  el.querySelector('[data-a=w]').onclick=async()=>{if(DESK){loadBill(b);sw('billing',document.querySelector('.tb'));$('wa').click();return}
-   const to=await waAsk(/^\d{10}$/.test(b.ph||'')?b.ph:'');if(to===null)return;location.href='https://wa.me/'+(to?'91'+to:'')+'?text='+encodeURIComponent(billText(b))};
   box.appendChild(el)});
  msg.textContent=!L.length?'No bills found.':(L.length>100?'Showing the latest 100 – search to narrow down.':'')}
 $('add').onclick=()=>addRow().querySelector('.nm').focus();
@@ -900,68 +891,19 @@ function mkPDF(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const 
  const N=3+n*3,xr=len;let x='xref\n0 '+N+'\n0000000000 65535 f \n';for(let i=1;i<N;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
  push(x+'trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
  const out=new Uint8Array(len);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length});return out}
-async function rasterPDF(html){const W=794,S=3;
+async function rasterPNG(html){const W=794,S=2;
  const m=document.createElement('div');m.style.cssText='position:fixed;left:-9999px;top:0;width:'+W+'px;font:15px Arial,sans-serif';m.innerHTML=html;document.body.appendChild(m);const H=Math.max(Math.ceil(m.scrollHeight),200);m.remove();
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*S+'" height="'+H*S+'" viewBox="0 0 '+W+' '+H+'"><foreignObject width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;font:15px Arial,sans-serif;background:#fff">'+html+'</div></foreignObject></svg>';
  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
- const PH=Math.round(W*841.89/595.28),pages=Math.ceil(H/PH),jp=[];
- for(let i=0;i<pages;i++){const hh=Math.min(PH,H-i*PH),c=document.createElement('canvas');c.width=W*S;c.height=hh*S;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
-  x.drawImage(img,0,i*PH*S,W*S,hh*S,0,0,W*S,hh*S);const d=atob(c.toDataURL('image/jpeg',.95).split(',')[1]),u=new Uint8Array(d.length);for(let k=0;k<d.length;k++)u[k]=d.charCodeAt(k);jp.push({u,w:c.width,h:c.height})}
- return mkPDF(jp)}
-async function saveBillFile(b){return toPDF('Bills',billFile(b)+'.pdf',billInner(b),billFile(b))}
+ const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,W*S,H*S);
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'))}
+async function saveBillFile(b){const nm=billFile(b),r=await saveOut('Bills',nm+'.png',await rasterPNG(billInner(b)),'image/png');try{await fput('Bills',nm+'.json',JSON.stringify(b),false)}catch(e){}return r}
 const curBill=()=>DB.sales.find(s=>s.no==$('billno').value.trim());
-$('pdf').onclick=async()=>{if(!saveBill())return;info();const b=curBill();if(!b)return;$('bmsg').textContent='Creating PDF…';
- try{$('bmsg').textContent=await saveBillFile(b)}catch(e){$('bmsg').textContent='PDF could not be created – press Print and choose Save as PDF.'}};
+$('pdf').onclick=async()=>{if(!saveBill())return;info();const b=curBill();if(!b)return;$('bmsg').textContent='Saving bill…';
+ try{$('bmsg').textContent='✔ Bill saved. '+await saveBillFile(b)}catch(e){$('bmsg').textContent='Bill saved, but the PNG could not be created.'}};
 let pdfTitle='';
 window.addEventListener('beforeprint',()=>{if(pdfTitle)document.title=pdfTitle});
 window.addEventListener('afterprint',()=>{if(pdfTitle){document.title='PHARMAMITRA';pdfTitle=''}});
-let waRes=null,waBusy=false;
-const waChoice=()=>(document.querySelector('input[name=wa-c]:checked')||{}).value;
-function waRad(){const other=waChoice()=='other';$('wa-nf').style.display=other?'':'none';$('wa-e').textContent='';if(other)setTimeout(()=>$('wa-n').focus(),30)}
-function waAsk(billPh){return new Promise(res=>{waRes=res;const bn=/^\d{10}$/.test(billPh)?billPh:'';
- $('wa-bn').textContent=bn;$('wa-o1').style.display=bn?'':'none';
- document.querySelector('input[name=wa-c][value=bill]').checked=!!bn;document.querySelector('input[name=wa-c][value=other]').checked=!bn;
- $('wa-ol').textContent=bn?'Send to a different number':"Type the customer's WhatsApp number";$('wa-q').textContent=bn?'Which number should receive the bill?':'This bill has no phone number. Type the number to send it to:';
- $('wa-n').value='';waRad();$('wam').classList.remove('hidden')})}
-function waAnswer(v){if(!waRes)return;let out=v;
- if(v===true){if(waChoice()=='bill')out=$('wa-bn').textContent;
-  else{const n=$('wa-n').value.replace(/\D/g,'');if(!/^\d{10}$/.test(n)){$('wa-e').textContent='Type the 10-digit mobile number (or press Skip).';$('wa-n').focus();return}out=n}}
- $('wam').classList.add('hidden');const r=waRes;waRes=null;r(out)}
-function billText(b){const S=DB.settings,sh=S.name||'PHARMAMITRA',lines=b.rows.map((x,k)=>(k+1)+'. '+x.n+' – '+x.q+' '+(x.ut=='Sheet'?(x.q>1?'sheets':'sheet'):(x.q>1?'tablets':'tablet'))+' – ₹'+f(lamt(x))).join('\n');
- return'Hello'+(b.name?' '+b.name:'')+', thank you for shopping at '+sh+'.\nBill no. '+b.no+' ('+dmy(b.date)+')\n'+lines+'\nTotal ₹'+f(b.total)+((b.od>0)?'\nPrevious due ₹'+f(b.od):'')+((b.due>0||b.od>0)?'\nPaid ₹'+f(b.pd)+'\nBalance due ₹'+f(b.bal):'')+'\nGet well soon 🙏'}
-$('cpm').onclick=async()=>{if(!saveBill())return;info();const b=curBill();if(!b)return;try{await navigator.clipboard.writeText(billText(b));$('bmsg').textContent='✔ Bill saved and message copied. Paste it in SMS / any app (Ctrl+V). For a customer without WhatsApp you can also give the printed PDF or tell the amount.'}catch(e){$('bmsg').textContent='Could not copy the message.'}};
-$('wa').onclick=async()=>{if(waBusy)return;
- const cur=$('cph').value.trim();
- if(cur&&!/^\d{10}$/.test(cur)){alert('Phone number must be 10 digits.');$('cph').focus();return}
- const to=await waAsk(cur);if(to===null)return;           // to = number chosen in the pop-up ('' = open WhatsApp without a number)
- if(to&&!cur){$('cph').value=to;info()}                    // a bill with no number gets the number that was typed; a different number is only used for sending
- if(!saveBill())return;info();const b=curBill();if(!b)return;
- if(!DESK){const n=to?'91'+to:'';location.href='https://wa.me/'+n+'?text='+encodeURIComponent(billText(b));$('bmsg').textContent='✔ Bill saved. WhatsApp opens with the message – tap Send.';return}
- waBusy=true;$('wa').disabled=true;$('bmsg').textContent='Saving the bill and its PDF…';
- try{const S=DB.settings,sh=S.name||'PHARMAMITRA',withPdf=S.wapdf===true;let p=null;
-  if(withPdf){const nm=billFile(b);$('bmsg').textContent='Making the bill PDF…';p=await PM.pdf('Bills',nm+'.pdf',pdfDoc(nm,billInner(b)))}
-  const txt=billText(b);
-  $('bmsg').textContent=to?'⏳ Opening WhatsApp for '+to+'…':'Opening WhatsApp…';
-  const r=await Promise.race([PM.wa(to,txt,p,{paste:true,send:S.wasend===true,wait:(S.wawait||5)*1000,mode:S.wamode||'web'}),new Promise(ok=>setTimeout(()=>ok({step:'timeout'}),175000))]);
-  const manual=withPdf?'The bill PDF is copied. In WhatsApp click the message box, press Ctrl+V, then Enter.':'The message is copied. In WhatsApp choose the customer, click the message box, press Ctrl+V.';
-  let m,warn='';
-  if(withPdf&&!p)m='Bill saved, but its PDF could not be made (see Logs folder).';
-  else if(r.step=='window-closed'){m='The WhatsApp window was closed. The bill is saved. Click WhatsApp again to open it.'}
-  else if(r.step=='timeout'){m='WhatsApp took too long. The bill is saved. Click WhatsApp again.';warn=m}
-  else if(r.step=='invalid-number'){m='This number is not on WhatsApp ('+to+'). Click WhatsApp again and choose a different number, or send the bill another way.';warn=m}
-  else if(r.step=='login-timeout'){m='WhatsApp is not logged in yet. In the WhatsApp window scan the QR code with your phone (WhatsApp > Linked devices > Link a device). This is needed only the first time. Then click WhatsApp again.';warn=m}
-  else if(r.step=='offline'){m='No internet connection – WhatsApp cannot open.';warn=m}
-  else if(r.step=='manual')m=withPdf?'✔ WhatsApp is open. Choose the customer, press Ctrl+V to put the bill PDF in, then send.':'✔ WhatsApp is open and the message is copied. Choose the customer and press Ctrl+V.';
-  else if(!withPdf&&to&&r.pasted)m=r.sent?'✔ Message sent to '+to+'. Look at the chat to confirm.':'✔ The message is ready in the chat of '+to+'. Click the green Send button.';
-  else if(!withPdf)m='WhatsApp could not be prepared ('+(r.step||'unknown')+'). The bill is saved. Click WhatsApp again.';
-  else if(to&&r.pasted)m=r.sent?'✔ Bill PDF and message sent to '+to+' automatically. Look at the chat to confirm.':'✔ The bill PDF and the message are ready in the WhatsApp chat of '+to+'. Click the green Send button.';
-  else if(to&&r.copied&&!r.found){m='WhatsApp window was not found. '+manual;warn=m}
-  else if(to&&r.copied){m='The chat of '+to+' was opened but the bill could not be attached by itself ('+(r.step||'unknown')+'). '+manual;warn=m}
-  else if(r.copied)m='✔ WhatsApp opened. Choose the customer, press Ctrl+V and then Enter (the bill PDF is copied).';
-  else m='✔ Bill PDF saved (shown in its folder). Drag it into the WhatsApp chat.';
-  $('bmsg').textContent=m;if(warn)alert(warn)}
- catch(e){$('bmsg').textContent='WhatsApp could not be opened.'}
- finally{waBusy=false;$('wa').disabled=false}};
 $('new').onclick=()=>{if(confirm('Start a new bill? Current items will be cleared.'))fresh()};
 
 /* ---------- inventory / purchases ---------- */
@@ -1398,8 +1340,8 @@ async function bioEnroll(u){if(!await bioAvail())return false;
  if(bioNat()){if(!await bioVerify())return false;localStorage.setItem('pm_bio',JSON.stringify({u,m:'n'}));return true}
  try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PHARMAMITRA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
   localStorage.setItem('pm_bio',JSON.stringify({u,m:'w',cid:b64u(c.rawId)}));return true}catch(e){return false}}
-function bioShow(){const b=bioGet();$('bio-grp').classList.toggle('hidden',!b)}
-function bioShowLock(){const b=bioGet();$('lk-bio').classList.toggle('hidden',!(b&&me&&b.u==me.u))}
+function bioShow(){const b=bioGet();$('bio-grp').classList.toggle('hidden',!b);clearTimeout(window._bt);if(b)window._bt=setTimeout(()=>{if(!me&&!$('login').classList.contains('hidden'))bioUnlock()},500)}
+function bioShowLock(){const b=bioGet(),ok=!!(b&&me&&b.u==me.u);$('lk-bio').classList.toggle('hidden',!ok);clearTimeout(window._bl);if(ok)window._bl=setTimeout(()=>{if(locked)bioLock()},500)}
 function bioRemove(){if(confirm('Remove fingerprint unlock from this device?')){localStorage.removeItem('pm_bio');bioShow()}}
 async function bioOffer(){if(!me||locked)return;const b=bioGet();if(b&&b.u==me.u)return;if(localStorage.getItem('pm_bio_no')==me.u)return;if(!await bioAvail())return;
  if(confirm('Enable fingerprint unlock for "'+me.u+'" on this device?\n\nNext time you can open PHARMAMITRA with your fingerprint. Your password stays as the fallback.')){
