@@ -237,6 +237,11 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 #t-billing .mbar{margin:10px -8px 0;border-radius:12px 12px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));bottom:0}
 }
 #mob-stor{display:none}#t-stor.mob>*:not(h3):not(#mob-stor){display:none!important}#t-stor.mob #mob-stor{display:block}#mob-stor .stc{margin:0 0 10px}#mob-stor .bar button,#mob-stor label.lk{width:100%;box-sizing:border-box;text-align:center}
+
+#pdf.ybtn{background:#facc15!important;color:#1f2937!important}#new.gbtn{background:#16a34a!important;color:#fff!important}
+.bc .ba{grid-template-columns:repeat(2,1fr)!important}
+.ofg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+@media screen and (max-width:420px){.hdr{gap:6px!important}.hdr .ib{width:32px;height:32px}.pill{font-size:10px;padding:3px 7px}}
 </style></head><body>
 <div class="container">
 
@@ -261,7 +266,7 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 
 <div id="lockscr" class="hidden" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center"><div class="auth card" style="max-width:380px;width:92%;text-align:center"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>🔒 PHARMAMITRA is locked</h2><p class="muted" id="lk-u"></p><input type="password" id="lk-p" placeholder="Enter your password" onkeydown="if(event.key=='Enter')unlockNow()" style="width:100%"><br><br><button type="button" id="lk-bio" class="bio hidden" onclick="bioLock()" style="margin-bottom:10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button onclick="unlockNow()" style="width:100%">Unlock</button><div id="lk-e" class="err" style="margin-top:8px"></div><br><button class="lk" onclick="lockSwitch()">Sign in as a different user</button></div></div>
 <div id="dash" class="hidden">
-<div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logout()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
+<div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="bioToggle()" aria-label="Fingerprint unlock" title="Fingerprint unlock on/off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/></svg></button><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logout()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
 <div class="lay">
 <div class="side">
 <button class="tb on" onclick="sw('billing',this)"><i>💳</i>Billing</button>
@@ -311,7 +316,7 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="r bigr"><span>Paid ₹</span><input id="paid" type="number" min="0" step="any" placeholder="Full" oninput="dueCalc()"></div>
 <div id="due-line" class="r bigr"><span>Due ₹</span><b id="due-v">0.00</b></div></div></div></div>
 <div class="foot">Thank you! Get well soon 🙏</div>
-<div class="bar no act"><button id="pdf" class="bigb" style="flex:2">💾 Save Bill</button><button class="bigb or" id="new" style="flex:1">➕ New Bill</button></div>
+<div class="bar no act"><button id="pdf" class="bigb ybtn">💾 Save Bill</button><button class="bigb gbtn" id="new">➕ New Bill</button></div>
 <p class="muted no" id="bmsg"></p><div id="mbar" class="mbar no"><span>Bill <b id="mb-g">0</b></span><span>To pay <b id="mb-p">0</b></span><span class="md">Due <b id="mb-d">0</b></span></div>
 
 
@@ -379,12 +384,11 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div id="mob-stor"><div class="stc"><h4>📁 Folder</h4><div id="ms-folder" class="muted"></div><div class="bar"><button onclick="safPick()">Select / Change Folder</button></div></div>
 <div class="stc"><h4>🛟 Backup</h4><div class="bar"><button class="wa" onclick="mobBackup()">⬇ Backup JSON now</button></div><div id="ms-msg" class="muted" style="font-weight:700"></div><div class="muted">Before installing an APK signed with a different key: Backup, uninstall, install, then Restore.</div></div>
 <div class="stc adm"><h4>♻ Restore from JSON</h4><label class="lk" style="display:block">📂 Choose backup file<input type="file" accept=".json,application/json" hidden onchange="mobRestore(this)"></label><div class="muted">A safety copy is saved first.</div></div>
-<div class="stc"><h4>📂 Open folders</h4><div class="bar"><button onclick="safOpen('Bills')">Bills</button><button onclick="safOpen('Backups')">Backups</button><button onclick="safOpen('Inventory')">Inventory</button></div></div>
+<div class="stc"><h4>📂 Open folders</h4><div class="bar ofg"><button onclick="safOpen('Bills')">🧾 Bills</button><button onclick="safOpen('Returns')">🔄 Returns</button><button onclick="safOpen('Inventory')">📦 Inventory</button><button onclick="safOpen('Khata')">📒 Khata</button><button onclick="safOpen('Write-off')">↩ Write-off</button><button onclick="safOpen('H1')">🚨 H1</button><button onclick="safOpen('Order Notes')">📝 Order Notes</button><button onclick="safOpen('Backups')">🛟 Backups</button></div></div>
 <div class="stc"><h4>📊 Usage</h4><div id="ms-use" class="muted">…</div></div></div>
 <p class="muted">PHARMAMITRA works completely offline. Everything is kept on this computer in <b id="st-root"></b>. <span id="fs"></span></p>
 <div class="stg">
 <div class="stc big"><h4>💾 Copy everything to a pen drive</h4><p class="muted">A full copy of ALL your data (bills, stock, reports, PDFs, backups) in one go. Plug in the pen drive, press the button and choose it. The next time only new or changed files are copied, so it is quick.</p><button class="wa" onclick="copyAllUI()">💾 Copy all data to pen drive</button><div id="cp-msg" class="muted" style="margin-top:6px"></div><div id="pen-last" class="muted"></div></div>
-<div class="stc big" id="mob-st" style="display:none"><h4>📱 Pen drive (OTG) – Android</h4><p class="muted">Data is kept inside this phone (IndexedDB). To move it: press <b>Save / Share Master Backup</b>, choose <b>Files</b> and select the pen drive (it makes <b>PHARMAMITRA_Full_date_time.zip</b> with the PHARMAMITRA_Copy folders, and a .json). Every copy has a new name, so nothing is overwritten. On the other device use <b>Restore from backup file</b>. If both devices were changed, the program asks which copy to keep and saves a safety copy first.</p><div class="bar" style="flex-wrap:wrap"><button class="wa" onclick="shareMaster()">📦 Save / Share Master Backup (zip + json)</button><button onclick="shareBk(false)">📤 JSON only</button><button class="lk" onclick="undoRestore()">↩ Undo last restore</button></div><div id="mob-msg" class="muted" style="margin-top:6px;font-weight:700"></div><div id="rev-info" class="muted"></div></div>
 <div class="stc"><h4>🛟 Backup now (press at the end of the day)</h4><p class="muted">The program already saves your data after <b>every bill and stock change</b> and makes the summary PDFs a few seconds later. Press this button at the end of the day to be sure. It saves the full JSON backup, the Daily / Weekly / Monthly Records, the 3 summary PDFs <b>and an Excel file</b>.</p><button onclick="downloadBk()">⬇ Backup now (JSON + PDF + Excel)</button><div id="bk2" class="muted" style="margin-top:6px;font-weight:700"></div><div id="auto-st" class="muted" style="margin-top:2px"></div></div>
 </div>
 <div class="stg adm">
@@ -471,7 +475,7 @@ function load(){let d=null;try{d=JSON.parse(rawGet())}catch(e){}
  {const om=d.meta||{};d.meta={rev:om.rev||1,baseRev:om.baseRev!=null?om.baseRev:0,device:DESK?'pc':'mobile',updatedAt:om.updatedAt||''}}
  d.purch=d.purch||[];d.dues=d.dues||[];d.kids=d.kids||{};d.dists=d.dists||{};d.seed2=1;d.docs=d.docs||[];d.settings=d.settings||{name:'',dl:'',addr:''};
  DB=d}
-function save(){DB.meta.rev++;DB.meta.updatedAt=new Date().toISOString();DB.meta.device=DESK?'pc':'mobile';rawSet(JSON.stringify(DB));DB.bk.n++;badge();clearTimeout(tmr);tmr=setTimeout(()=>writeFolder(false),1500)}
+function save(){DB.meta.rev++;DB.meta.updatedAt=new Date().toISOString();DB.meta.device=DESK?'pc':'mobile';rawSet(JSON.stringify(DB));DB.bk.n++;badge();clearTimeout(tmr);tmr=setTimeout(()=>writeFolder(false),1500);mWatch()}
 let tmr;
 async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ph:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'x'+btoa(unescape(encodeURIComponent(s)))}}
 
@@ -655,17 +659,16 @@ async function safOpen(sub){const S=SAF();if(S&&safBound){try{await S.openFolder
 async function mobCount(sub){try{const S=SAF();if(S&&safBound){const r=await S.list({sub});return r.names||[]}const r=await Capacitor.Plugins.Filesystem.readdir({path:'Pharmamitra/'+sub,directory:'DOCUMENTS'});return(r.files||[]).map(x=>x.name||x)}catch(e){return[]}}
 async function mobStUI(){const el=$('ms-folder');if(!el)return;if(!NATIVE){el.textContent='Browser mode: files download to your Downloads folder.';return}
  const st=await safStatus();el.textContent=st.bound?'✔ Folder: '+(st.name||'Pharmamitra'):'Using Documents/Pharmamitra. Tap Select / Change Folder to choose another.';
- const o=[];for(const sub of['Bills','Inventory','Backups']){const n=await mobCount(sub);o.push(sub+': '+n.filter(x=>/\.(png|jpg)$/i.test(x)).length+' images, '+n.filter(x=>/\.json$/i.test(x)).length+' JSON')}$('ms-use').textContent=o.join(' · ')}
-async function mobBackup(){const m=$('ms-msg');m.textContent='Saving…';try{const d=new Date(),st=today()+'_'+String(d.getHours()).padStart(2,'0')+'-'+String(d.getMinutes()).padStart(2,'0');
- const r=await saveOut('Backups','PHARMAMITRA_Backup_'+st+'.json',snap(true),'application/json');try{await fput('Inventory','inventory.json',JSON.stringify(DB.inv),false)}catch(e){}markHandoff();markBk();m.textContent='✔ '+r}catch(e){m.textContent='Backup failed: '+((e&&e.message)||e)}mobStUI()}
-async function mobRestore(inp){if(!inp.files[0])return;try{await saveOut('Backups','PreRestore_'+today()+'_'+Date.now()+'.json',snap(true),'application/json')}catch(e){}restore(inp)}
+ const o=[];for(const sub of['Bills','Returns','Inventory','Khata','Write-off','H1','Order Notes','Backups']){const n=await mobCount(sub);o.push(sub+': '+n.length)}$('ms-use').textContent=o.join(' · ')}
+async function mobBackup(){const m=$('ms-msg');m.textContent='Saving…';try{await bkAll();markHandoff();markBk();m.textContent='✔ Saved Total, Daily and Monthly JSON in Pharmamitra/Backups'}catch(e){m.textContent='Backup failed: '+((e&&e.message)||e)}mobStUI()}
+async function mobRestore(inp){if(!inp.files[0])return;try{await quietSave('Backups','PreRestore_'+today()+'.json',snap(true))}catch(e){}restore(inp)}
 async function viewBill(b){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="mbox" style="width:96vw;max-height:94vh;overflow:auto;text-align:center"><div class="bar"><button class="lk" data-x="1">Close</button></div><p class="muted">Loading…</p></div>';document.body.appendChild(m);
  m.onclick=e=>{if(e.target==m||(e.target.dataset&&e.target.dataset.x)){if(m._u)URL.revokeObjectURL(m._u);m.remove()}};
  try{const bl=await rasterPNG(billInner(b));m._u=URL.createObjectURL(bl);const i=new Image();i.src=m._u;i.style.cssText='width:100%;height:auto';m.querySelector('p').replaceWith(i)}catch(e){m.querySelector('p').textContent='Could not show this bill.'}}
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 let fsPerm=false;
 async function nativeSave(sub,name,data){const F=Capacitor.Plugins.Filesystem;if(sub=='Data')sub='Backups';
- const S=SAF();if(S){try{if(safBound===null)await safStatus();if(safBound){await tmo(S.write({sub,name,data:await b64Of(data),mime:/\.png$/i.test(name)?'image/png':/\.json$/i.test(name)?'application/json':'application/octet-stream'}),20000);return'Saved in Pharmamitra/'+sub+'/'+name}}catch(e){}}
+ const S=SAF();if(S){try{if(safBound===null)await safStatus();if(safBound){await tmo(S.write({sub,name,data:await b64Of(data),mime:/\.pdf$/i.test(name)?'application/pdf':/\.png$/i.test(name)?'image/png':/\.json$/i.test(name)?'application/json':'application/octet-stream'}),20000);return'Saved in Pharmamitra/'+sub+'/'+name}}catch(e){}}
  if(!fsPerm){fsPerm=true;try{await tmo(F.requestPermissions(),8000)}catch(e){}}
  const o={path:'Pharmamitra/'+sub+'/'+name,directory:'DOCUMENTS',recursive:true};
  if(typeof data=='string'){o.data=data;o.encoding='utf8'}
@@ -676,12 +679,15 @@ async function shareBk(full){const nm=full?'PHARMAMITRA_Full_'+today()+'.json':b
   const f=new File([t],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});markHandoff();markBk();el.textContent='✔ Shared: '+nm+'. In the list choose Files / your pen drive.';stUI();return}}
  catch(e){if(e&&(e.name=='AbortError'||/cancel/i.test(String(e.message||e)))){el.textContent='Cancelled. Nothing was saved.';return}if(NATIVE){el.textContent='Could not save: '+(e.message||e);return}}
  el.textContent=await saveOut('Backups',nm,t,'application/json');markHandoff();markBk();stUI()}
-async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e0){try{return await nativeShare(name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}}
+async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e0){return'Not saved: '+((e0&&e0.message)||e0)}}
  if(await fput(sub,name,text,true))return'Saved in '+(DESK?PM.info().root+'\\':'PHARMAMITRA/')+sub+': '+name;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return'Downloaded: '+name}
 async function fsUI(){if(NATIVE){const e=$('fs');if(e)e.textContent='✔ Folder: Documents/Pharmamitra (Bills · Inventory · Backups)';return}const r=await rootDir(false),e=$('fs');if(e)e.textContent=r?'✔ Folder: '+r.name+' (Data · Bills · Backups · Excel)':'No folder yet – files will download instead'}
 async function pickFolder(){if(NATIVE){alert('Everything is saved in Documents/Pharmamitra on this phone (Bills, Inventory, Backups). Copy that folder to a pen drive or PC any time.');return}const r=await makeRoot();if(r)alert('Folder ready: '+r.name+'. Data, bills, backups and Excel files are saved there automatically.')}
-async function writeFolder(ask){const t=snap();if(!await fput('Data','pharmamitra_data.json',t,ask))return false;await fput('Backups','PHARMAMITRA_Backup_'+today()+'.json',t,false);if(NATIVE)await fput('Inventory','inventory.json',JSON.stringify(DB.inv),false);markBk();return true}
+async function writeFolder(ask){const t=snap();if(!await fput('Backups','Total.json',t,ask))return false;markBk();clearTimeout(window._bkd);window._bkd=setTimeout(()=>bkAll().catch(()=>{}),20000);return true}
+async function bkAll(){const t=snap();await nativeOrPut('Backups','Total.json',t);await nativeOrPut('Backups','Daily_'+today()+'.json',t);await nativeOrPut('Backups','Monthly_'+today().slice(0,7)+'.json',t)}
+const nativeOrPut=(sub,name,data)=>NATIVE?nativeSave(sub,name,data):fput(sub,name,data,false);
+const quietSave=async(sub,name,data)=>{try{await nativeOrPut(sub,name,data);return true}catch(e){return false}};
 function applyBackup(txt,quiet,mo){const o=JSON.parse(txt),d=o.data||o;if(!d.users||!d.inv||!d.sales)throw 0;
  if(!quiet&&DB.users.length&&!confirm('This REPLACES all data on this device with the backup. Continue?'))return false;
  {const rv=mo?mo.rev:((d.meta&&d.meta.rev)||1),bv=mo?mo.baseRev:rv;d.meta={rev:rv,baseRev:bv,device:DESK?'pc':'mobile',updatedAt:new Date().toISOString()}}
@@ -870,9 +876,8 @@ function loadBill(b){rows.innerHTML='';$('billno').value=b.no;$('cname').value=b
 function renderH(){const q=$('hq').value.trim().toLowerCase(),dt=$('hd').value;$('hcount').textContent='('+DB.sales.length+')';const box=$('hl'),msg=$('bills-msg');box.innerHTML='';
  const L=DB.sales.filter(b=>(!dt||b.date==dt)&&(!q||(b.name+' '+b.ph+' '+b.no+' '+b.date+' '+dmy(b.date)+' '+b.time).toLowerCase().includes(q)));
  L.slice(0,100).forEach(b=>{const el=document.createElement('div');el.className='bc';
-  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="v">View</button><button type="button" data-a="p">Save PNG</button></div>';
-  el.querySelector('[data-a=o]').onclick=()=>{loadBill(b);sw('billing',document.querySelector('.tb'))};
-  el.querySelector('[data-a=p]').onclick=async()=>{msg.textContent='Saving PNG…';try{msg.textContent=await saveBillFile(b)}catch(e){msg.textContent='PNG could not be created.'}};
+  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="v">View</button><button type="button" data-a="p">PDF</button></div>';
+  el.querySelector('[data-a=p]').onclick=()=>openBillPDF(b,msg);
   el.querySelector('[data-a=v]').onclick=()=>viewBill(b);el.querySelector('.bt').onclick=()=>viewBill(b);
   box.appendChild(el)});
  msg.textContent=!L.length?'No bills found.':(L.length>100?'Showing the latest 100 – search to narrow down.':'')}
@@ -924,10 +929,25 @@ async function rasterPNG(html){const W=794,S=2;
  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
  const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,W*S,H*S);
  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'))}
-async function saveBillFile(b){const nm=billFile(b),r=await saveOut('Bills',nm+'.png',await rasterPNG(billInner(b)),'image/png');try{await fput('Bills',nm+'.json',JSON.stringify(b),false)}catch(e){}return r}
+async function rasterPDF(html){const W=794,S=1.5,R=Math.round;
+ const m=document.createElement('div');m.style.cssText='position:fixed;left:-9999px;top:0;width:'+W+'px;font:15px Arial,sans-serif';m.innerHTML=html;document.body.appendChild(m);const H=Math.max(Math.ceil(m.scrollHeight),200);m.remove();
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+R(W*S)+'" height="'+R(H*S)+'" viewBox="0 0 '+W+' '+H+'"><foreignObject width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;font:15px Arial,sans-serif;background:#fff">'+html+'</div></foreignObject></svg>';
+ const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const PH=R(W*841.89/595.28),pages=Math.ceil(H/PH),jp=[];
+ for(let i=0;i<pages;i++){const hh=Math.min(PH,H-i*PH),c=document.createElement('canvas');c.width=R(W*S);c.height=R(hh*S);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.drawImage(img,0,R(i*PH*S),c.width,c.height,0,0,c.width,c.height);const d=atob(c.toDataURL('image/jpeg',.7).split(',')[1]),u=new Uint8Array(d.length);for(let k=0;k<d.length;k++)u[k]=d.charCodeAt(k);jp.push({u,w:c.width,h:c.height});await new Promise(r=>setTimeout(r,0))}
+ return mkPDF(jp)}
+async function saveBillFile(b){return nativeOrSave('Bills',billFile(b)+'.pdf',await rasterPDF(billInner(b)))}
+async function nativeOrSave(sub,name,data){if(NATIVE)return await nativeSave(sub,name,data);return saveOut(sub,name,data,'application/pdf')}
+async function openBillPDF(b,msg){const nm=billFile(b)+'.pdf',S=SAF(),tick=ms=>new Promise(r=>setTimeout(r,ms));
+ const open=async()=>{if(!S)throw new Error('This build cannot open files.');await S.openFile({sub:'Bills',name:nm,mime:'application/pdf'})};
+ try{msg.textContent='Opening PDF…';await tick(20);
+  try{await open();msg.textContent='';return}catch(e){if(!/notfound/i.test(String((e&&e.message)||e)))throw e}
+  msg.textContent='Making the PDF…';await tick(30);await saveBillFile(b);await open();msg.textContent=''}
+ catch(e){const t=String((e&&e.message)||e);msg.textContent=/nopdfapp/i.test(t)?'No PDF viewer app on this phone. Install one (for example Google Drive or Adobe Reader).':'Could not open the PDF: '+t}}
 const curBill=()=>DB.sales.find(s=>s.no==$('billno').value.trim());
 $('pdf').onclick=async()=>{if(!saveBill())return;info();const b=curBill();if(!b)return;$('bmsg').textContent='Saving bill…';
- try{$('bmsg').textContent='✔ Bill saved. '+await saveBillFile(b)}catch(e){$('bmsg').textContent='Bill saved, but the PNG could not be created.'}};
+ try{$('bmsg').textContent='✔ Bill saved. '+await saveBillFile(b)}catch(e){$('bmsg').textContent='Bill saved, but the PDF could not be created.'}};
 let pdfTitle='';
 window.addEventListener('beforeprint',()=>{if(pdfTitle)document.title=pdfTitle});
 window.addEventListener('afterprint',()=>{if(pdfTitle){document.title='PHARMAMITRA';pdfTitle=''}});
@@ -1351,6 +1371,29 @@ function sugFor(tr,nm){const v=nm.value,r=medFind(v);if(document.activeElement!=
  sug.onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;nm.value=r[+d.dataset.i].n;sugHide();nm.dispatchEvent(new Event('change'))};sugPos(nm)}
 window.addEventListener('scroll',()=>{if(!sug.classList.contains('hidden'))sugHide()},{passive:true});
 
+
+/* ---------- Monthly PDFs: one file per month in Returns / Inventory / Khata / Write-off / H1 / Order Notes (each new entry rewrites that month's file) ---------- */
+const mmOf=d=>String(d||today()).slice(0,7),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mLabel=ym=>MN[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+const mDoc=(t,ym,body)=>'<div style="padding:6px 8px"><div style="background:'+G1+';color:#fff;border-radius:10px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700">'+esc(DB.settings.name||'PHARMAMITRA')+'</div><div style="display:inline-block;margin-top:6px;padding:2px 18px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700">'+t+' · '+mLabel(ym)+'</div></div>'+body+'</div>';
+const mTab=(cols,rows)=>rows.length?sTable(cols,rows):'<p style="color:#64748b">No entries this month.</p>';
+const MCAT={
+ 'Returns':ym=>{const r=[];let t=0;DB.rets.filter(x=>mmOf(x.d)==ym).forEach(x=>x.items.forEach(i=>{t+=i.amt;r.push({c:[dmy(x.d),'#'+esc(x.no),esc(i.n),i.ut,i.q,'₹'+f(i.amt),esc(x.why||'')]})}));return mDoc('RETURNS',ym,mTab([['Date'],['Bill'],['Medicine'],['Type'],['Qty','right'],['Refund','right'],['Reason']],r)+(r.length?'<p style="text-align:right;font-weight:700">Total refunded ₹'+f(t)+'</p>':''))},
+ 'Inventory':ym=>{const r=[];DB.purch.filter(x=>mmOf(x.date)==ym).forEach(x=>x.items.forEach(i=>r.push({c:[dmy(x.date),esc(x.dist),esc(x.inv||''),esc(i.n),esc(i.batch||''),esc(i.exp||''),i.sh,'₹'+f(i.mrp)]})));return mDoc('STOCK IN',ym,mTab([['Date'],['Distributor'],['Invoice'],['Drug'],['Batch'],['Expiry'],['Sheets','right'],['MRP','right']],r))},
+ 'Khata':ym=>{const r=[];DB.dues.filter(x=>mmOf(x.d)==ym).forEach(x=>r.push({c:[dmy(x.d)+' '+esc(x.t||''),esc(x.name||x.nm||''),esc(x.ph||''),x.type=='pay'?'Paid':'Due',x.no?'#'+esc(x.no):'','₹'+f(x.amt),esc(x.note||'')]}));return mDoc('KHATA BOOK',ym,mTab([['Date'],['Customer'],['Phone'],['Type'],['Bill'],['Amount','right'],['Note']],r))},
+ 'Write-off':ym=>{const r=[];DB.wo.filter(x=>mmOf(x.d)==ym).forEach(x=>r.push({c:[dmy(x.d),esc(x.med),esc(x.mfg||''),esc(x.batch||''),esc(x.dist||''),x.q,esc(x.why||''),esc(x.cn||'')]}));return mDoc('WRITE-OFF / RETURN TO DISTRIBUTOR',ym,mTab([['Date'],['Drug'],['Mfg'],['Batch'],['Distributor'],['Units','right'],['Reason'],['Credit note']],r))},
+ 'H1':ym=>{const r=[];DB.h1.filter(x=>mmOf(x.d)==ym).forEach(x=>r.push({c:[esc(x.dt),'#'+esc(x.no),esc(x.pt),esc(x.addr||'-'),esc(x.doc),esc(x.drug),esc(x.batch),x.u]}));return mDoc('SCHEDULE H1 REGISTER',ym,mTab([['Date'],['Bill'],['Patient'],['Address'],['Doctor'],['Medicine'],['Batch'],['Units','right']],r))},
+ 'Order Notes':ym=>mDoc('ORDER NOTES',ym,orderInner(orderData(),true))};
+const MDATE={'Returns':DB_=>DB.rets,'Inventory':()=>DB.purch,'Khata':()=>DB.dues,'Write-off':()=>DB.wo,'H1':()=>DB.h1};
+let mCnt=null,mQ=new Set(),mTmr=null,mBusy=false;
+const mCounts=()=>({'Returns':DB.rets.length,'Inventory':DB.purch.length,'Khata':DB.dues.length,'Write-off':DB.wo.length,'H1':DB.h1.length,S:DB.sales.length});
+function mWatch(){const c=mCounts();if(!mCnt){mCnt=c;return}
+ const dOf={'Returns':x=>x.d,'Inventory':x=>x.date,'Khata':x=>x.d,'Write-off':x=>x.d,'H1':x=>x.d},arr={'Returns':DB.rets,'Inventory':DB.purch,'Khata':DB.dues,'Write-off':DB.wo,'H1':DB.h1};
+ for(const k in dOf){const n=c[k]-mCnt[k];if(n!=0){const e=k=='Khata'?arr[k].slice(-Math.abs(n)):arr[k].slice(0,Math.abs(n));e.forEach(x=>mQ.add(k+'|'+mmOf(dOf[k](x))));mQ.add(k+'|'+today().slice(0,7))}}
+ if(c.S!=mCnt.S||c.Inventory!=mCnt.Inventory||c['Write-off']!=mCnt['Write-off'])mQ.add('Order Notes|'+today().slice(0,7));
+ mCnt=c;if(mQ.size){clearTimeout(mTmr);mTmr=setTimeout(mRun,4000)}}
+async function mRun(){if(mBusy){mTmr=setTimeout(mRun,4000);return}mBusy=true;try{while(mQ.size){const j=[...mQ][0];mQ.delete(j);const[k,ym]=j.split('|');
+ try{await new Promise(r=>setTimeout(r,200));await quietSave(k,ym+'.pdf',await rasterPDF(MCAT[k](ym)))}catch(e){}}}finally{mBusy=false}}
+
 /* ---------- fingerprint unlock (Android BiometricPrompt bridge, else WebAuthn) ----------
    Only the username is remembered on this device – the password is never stored. */
 const bioGet=()=>{try{return JSON.parse(localStorage.getItem('pm_bio')||'null')}catch(e){return null}};
@@ -1358,10 +1401,11 @@ const bioOn=()=>!!bioGet();
 const bioNat=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BiometricAuth;
 const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-async function bioAvail(){if(bioNat()){try{return !!(await Capacitor.Plugins.BiometricAuth.checkBiometry()).isAvailable}catch(e){return false}}
+let bioBusy=0,hideAt=0;
+async function bioAvail(){if(bioNat()){try{const r=await Capacitor.Plugins.BiometricAuth.checkBiometry();window._bioErr=r.isAvailable?'':String(r.reason||r.code||'No fingerprint is set up on this phone.');return !!r.isAvailable}catch(e){window._bioErr=String((e&&e.message)||e);return false}}
  try{return !!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
 async function bioVerify(cid){
- if(bioNat()){try{await Capacitor.Plugins.BiometricAuth.authenticate({reason:'Unlock PHARMAMITRA',cancelTitle:'Use password',allowDeviceCredential:false,androidTitle:'PHARMAMITRA',androidSubtitle:'Touch the fingerprint sensor'});return true}catch(e){return false}}
+ if(bioNat()){bioBusy++;try{await Capacitor.Plugins.BiometricAuth.authenticate({reason:'Unlock PHARMAMITRA',cancelTitle:'Use password',allowDeviceCredential:false,androidTitle:'PHARMAMITRA',androidSubtitle:'Touch the fingerprint sensor'});window._bioErr='';return true}catch(e){window._bioErr=String((e&&(e.message||e.code))||e);return false}finally{setTimeout(()=>{bioBusy--},1500)}}
  try{const o={publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),timeout:60000,userVerification:'required'}};if(cid)o.publicKey.allowCredentials=[{type:'public-key',id:unb64u(cid),transports:['internal']}];await navigator.credentials.get(o);return true}catch(e){return false}}
 async function bioEnroll(u){if(!await bioAvail())return false;
  if(bioNat()){if(!await bioVerify())return false;localStorage.setItem('pm_bio',JSON.stringify({u,m:'n'}));return true}
@@ -1372,15 +1416,20 @@ function bioShowLock(){const b=bioGet(),ok=!!(b&&me&&b.u==me.u);$('lk-bio').clas
 function bioRemove(){if(confirm('Remove fingerprint unlock from this device?')){localStorage.removeItem('pm_bio');bioShow()}}
 async function bioOffer(){if(!me||locked)return;const b=bioGet();if(b&&b.u==me.u)return;if(localStorage.getItem('pm_bio_no')==me.u)return;if(!await bioAvail())return;
  if(confirm('Enable fingerprint unlock for "'+me.u+'" on this device?\n\nNext time you can open PHARMAMITRA with your fingerprint. Your password stays as the fallback.')){
-  if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up. You can still log in with your password.')}
+  if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up.'+(window._bioErr?'\n\n'+window._bioErr:''))}
  else localStorage.setItem('pm_bio_no',me.u)}
-async function bioUnlock(){const b=bioGet();if(!b)return;const x=DB.users.find(y=>y.u==b.u);if(!x){localStorage.removeItem('pm_bio');bioShow();return}
- if(!await bioVerify(b.cid)){$('le').textContent='Fingerprint not recognised – use your password.';$('le').classList.remove('hidden');return}
+async function bioUnlock(){const b=bioGet();if(!b||bioBusy)return;const x=DB.users.find(y=>y.u==b.u);if(!x){localStorage.removeItem('pm_bio');bioShow();return}
+ if(!await bioVerify(b.cid)){$('le').textContent='Fingerprint failed'+(window._bioErr?' ('+window._bioErr+')':'')+' – use your password.';$('le').classList.remove('hidden');return}
  me=x;lastAct=Date.now();$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs()}
-async function bioLock(){const b=bioGet();if(!b||!me||b.u!=me.u)return;
- if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint not recognised – enter your password.';return}
+async function bioLock(){const b=bioGet();if(!b||!me||b.u!=me.u||bioBusy)return;
+ if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint failed'+(window._bioErr?' ('+window._bioErr+')':'')+' – enter your password.';return}
  locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
-hydrate().then(()=>init());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&locked&&bioGet())bioLock()});
+hydrate().then(()=>{init();try{mCnt=mCounts()}catch(e){}});
+async function bioToggle(){if(!me)return;const b=bioGet();if(b&&b.u==me.u){bioRemove();return}
+ if(!await bioAvail()){alert('Fingerprint is not available. Add a fingerprint in Android Settings > Security first.'+(window._bioErr?'\n\n'+window._bioErr:''));return}
+ localStorage.removeItem('pm_bio_no');if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up.'+(window._bioErr?'\n\n'+window._bioErr:''))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!bioBusy)hideAt=Date.now();return}
+ if(bioBusy||!hideAt)return;const away=Date.now()-hideAt;hideAt=0;
+ if(me&&!locked&&bioGet()&&away>60000)lockNow();else if(locked&&bioGet())bioShowLock()});
 if(!DESK&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
