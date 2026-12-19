@@ -1,0 +1,17 @@
+{
+  "name": "PHARMAMITRA",
+  "short_name": "PHARMAMITRA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f5",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

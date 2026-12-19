@@ -1,0 +1,48 @@
+{
+  "name": "pharmamitra",
+  "version": "3.2.0",
+  "description": "PHARMAMITRA pharmacy billing, stock and H1 register",
+  "author": "PHARMAMITRA",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "dist:portable": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pharmamitra.app",
+    "productName": "PHARMAMITRA",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "chunks.js",
+      "xlsx.js",
+      "index.html",
+      "icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PHARMAMITRA",
+      "artifactName": "PHARMAMITRA-Setup.exe",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "PHARMAMITRA-Portable.exe"
+    }
+  }
+}
