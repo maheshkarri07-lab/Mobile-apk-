@@ -18,18 +18,27 @@ jobs:
       - name: Copy the app files
         run: |
           mkdir -p mobile/www
-          cp index.html xlsx.js chunks.js icon.png manifest.webmanifest sw.js mobile/www/
-      - name: Use the fixed signing key (so every new APK installs over the old one and keeps the data)
+          for f in index.html xlsx.js chunks.js icon.png manifest.webmanifest sw.js; do
+            if [ -f "$f" ]; then cp "$f" mobile/www/; else echo "MISSING FILE: $f"; fi
+          done
+          test -f mobile/www/index.html
+      - name: Signing key (keeps your data when you update the app)
         run: |
           mkdir -p ~/.android
-          base64 -d mobile/debug.keystore.b64 > ~/.android/debug.keystore
+          if [ -f mobile/debug.keystore.b64 ] && base64 -d mobile/debug.keystore.b64 > /tmp/ks.try 2>/dev/null && [ -s /tmp/ks.try ]; then
+            cp /tmp/ks.try ~/.android/debug.keystore
+            echo "Using your saved signing key"
+          else
+            echo "ERROR: saved key missing - a new key would break updates"; exit 1
+          fi
       - name: Create the Android project
         working-directory: mobile
         run: |
           npm install
           npx cap add android
           npx cap sync android
-      - name: Set the PHARMAMITRA app icon
+      - name: App icon
+        continue-on-error: true
         run: |
           which convert || sudo apt-get install -y imagemagick
           R=mobile/android/app/src/main/res
@@ -41,6 +50,19 @@ jobs:
             convert icon.png -resize ${g}x${g} -background none -gravity center -extent ${f}x${f} $R/mipmap-$n/ic_launcher_foreground.png
           done
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#16A34A</color>\n</resources>\n' > $R/values/ic_launcher_background.xml
+      - name: Allow saving to Documents/Pharmamitra
+        run: |
+          M=mobile/android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
+          sed -i 's#<uses-permission#<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n    <uses-permission#' $M
+          sed -i '0,/<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"\/>/!{/WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"\/>/d}' $M
+      - name: Auto-increment version (needed for in-place updates)
+        working-directory: mobile/android/app
+        run: |
+          VC=${{ github.run_number }}
+          sed -i "s/versionCode [0-9]*/versionCode $VC/" build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.$VC\"/" build.gradle
+          grep -n "applicationId\|versionCode\|versionName" build.gradle
       - name: Build the APK
         working-directory: mobile/android
         run: |
