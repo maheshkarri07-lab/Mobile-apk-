@@ -1,0 +1,6 @@
+{
+  "appId": "com.pharmamitra.app",
+  "appName": "PHARMAMITRA",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
