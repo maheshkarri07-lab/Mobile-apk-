@@ -236,6 +236,7 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 #t-billing .foot{display:none}#bmsg{margin:4px 0}
 #t-billing .mbar{margin:10px -8px 0;border-radius:12px 12px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));bottom:0}
 }
+#mob-stor{display:none}#t-stor.mob>*:not(h3):not(#mob-stor){display:none!important}#t-stor.mob #mob-stor{display:block}#mob-stor .stc{margin:0 0 10px}#mob-stor .bar button,#mob-stor label.lk{width:100%;box-sizing:border-box;text-align:center}
 </style></head><body>
 <div class="container">
 
@@ -320,28 +321,28 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="bf"><input id="hq" placeholder="Search name, phone, bill no" autocomplete="off"><input id="hd" type="date" aria-label="Filter by date"></div>
 <div class="hl" id="hl"></div><p class="muted" id="bills-msg"></p></div>
 
-<div id="t-retb" class="tc card"><h3>🔄 Bill Returns &amp; Refunds</h3><p class="muted">Search the bill, search a drug inside it, set the return quantity. Stock is restored and the refund is calculated.</p>
+<div id="t-retb" class="tc card"><h3>🔄 Bill Returns &amp; Refunds</h3>
 <div class="g3"><div><label>Bill No / Patient / Customer (search)</label><input id="rb-no" list="billList" oninput="rbLoad()" autocomplete="off"><datalist id="billList"></datalist></div><div><label>Search drug in this bill</label><input id="rb-q" oninput="rbFilter()"></div><div><label>Reason</label><select id="rb-why"><option>Customer returned</option><option>Wrong item</option><option>Damaged</option></select></div></div>
 <div class="tbl"><table><thead><tr><th>Drug</th><th>Type</th><th>Sold</th><th>Returned</th><th style="width:100px">Return Qty</th><th>Price ₹</th><th>Refund ₹</th></tr></thead><tbody id="rb-rows"></tbody></table></div>
 <div class="tot"><div><div class="r g"><span>Total Refund ₹</span><span id="rb-tot">0.00</span></div></div></div>
 <div class="bar"><button onclick="retBill()">Process Return</button></div>
 <h4>Returns Log</h4><div class="tbl"><table><thead><tr><th>Time</th><th>Bill</th><th>Drugs returned</th><th>Refund ₹</th></tr></thead><tbody id="retb-body"></tbody></table></div></div>
 
-<div id="t-khata" class="tc card"><h3>📒 Khata Book (Due / Udhaar)</h3><p class="muted">Every bill where the customer pays less than the total is added here automatically. When the same customer comes again (same phone, or same name if no phone), the old due is added to the new bill. A customer can also pay the due here without buying anything.</p>
+<div id="t-khata" class="tc card"><h3>📒 Khata Book (Due / Udhaar)</h3>
 <div id="kh-top" class="kh-top"></div>
 <div class="g3"><div><label>Search name / phone / ID</label><input id="kh-q" oninput="khUI()" autocomplete="off"></div><div style="display:flex;align-items:flex-end"><label style="display:flex;gap:6px;align-items:center;margin:0 0 10px"><input type="checkbox" id="kh-all" onchange="khUI()" style="width:auto"> Show cleared customers too</label></div><div></div></div>
 <p id="kh-msg" style="font-weight:700;color:#16a34a;min-height:20px"></p>
 <div class="tbl"><table style="min-width:620px"><thead><tr><th>ID</th><th>Customer / family</th><th>Phone</th><th>Last entry</th><th style="text-align:right">Due ₹</th><th style="width:150px"></th></tr></thead><tbody id="kh-body"></tbody></table></div>
 <details style="margin-top:12px"><summary>➕ Add an old due by hand (from your paper khata)</summary><div class="g3" style="margin-top:8px"><div><label>Name</label><input id="kh-n" autocomplete="off"></div><div><label>Phone (optional)</label><input id="kh-p" type="tel" autocomplete="off"></div><div><label>Due ₹</label><input id="kh-a" type="number" min="1"></div></div><div class="bar"><button class="or" onclick="khAdd()">Add to Khata</button></div></details></div>
 
-<div id="t-inv" class="tc card"><h3>📦 Stock In &amp; Inventory</h3><p class="muted"><b>No. of sheets</b> = sheets (strips) ordered · <b>Units per sheet</b> = tablets in one sheet · price and % are linked (change one, the other updates) · near expiry (6 months) = yellow, expired = red.</p>
+<div id="t-inv" class="tc card"><h3>📦 Stock In &amp; Inventory</h3>
 <div class="g3"><div><label>Distributor</label><input id="p-dist" list="distList" oninput="distGst()" autocomplete="off"><datalist id="distList"></datalist><datalist id="mfgList"></datalist><datalist id="allMeds"></datalist></div><div><label>Distributor GST No</label><input id="p-gst"></div><div><label>Invoice No</label><input id="p-inv"></div></div>
 <div class="g3"><div><label>Invoice Date</label><input id="p-date" type="date"></div><div></div><div></div></div>
 <div class="tbl"><table class="fx"><thead><tr><th style="width:13%">Drug (search)</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:10%">Expiry</th><th style="width:7%">No. of sheets</th><th style="width:7%">Units / sheet</th><th style="width:7%">MRP ₹</th><th style="width:7%">Cost ₹</th><th class="cb" style="width:7%">Cust ₹</th><th class="ob" style="width:7%">RMP ₹</th><th class="cb" style="width:7%">Cust %</th><th class="ob" style="width:7%">RMP %</th><th style="width:8%">Loose ₹/tab <small>(empty = auto)</small></th><th style="width:5%">H1</th><th style="width:5%"></th></tr></thead><tbody id="p-rows"></tbody></table></div>
 <div class="bar"><button onclick="pRow()">+ Add drug</button><button class="wa" onclick="savePurchase()">Save Purchase to Stock</button></div>
 <h4>Inventory — latest invoice first</h4><div class="tbl"><table class="fx"><thead><tr><th style="width:11%">Distributor / Invoice</th><th style="width:12%">Drugs</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:9%">Expiry</th><th style="width:8%">Stock units (sheets×units)</th><th style="width:6%">MRP ₹</th><th style="width:6%">Cost ₹</th><th class="cb" style="width:6%">Cust ₹</th><th class="ob" style="width:6%">RMP ₹</th><th class="cb" style="width:6%">Cust %</th><th class="ob" style="width:6%">RMP %</th><th style="width:9%">Loose ₹/tab <small>(auto = MRP ÷ units)</small></th><th style="width:4%"></th></tr></thead><tbody id="inv-body"></tbody></table></div></div>
 
-<div id="t-wo" class="tc card"><h3>🔙 Return to Distributor / Write-off</h3><p class="muted">Pick the drug, then the exact batch (distributor and invoice are shown).</p>
+<div id="t-wo" class="tc card"><h3>🔙 Return to Distributor / Write-off</h3>
 <div class="g3"><div><label>Drug (search)</label><input id="w-name" list="allMeds" oninput="woBatches()" autocomplete="off"></div><div><label>Batch</label><select id="w-batch"></select></div><div><label>Units</label><input id="w-q" type="number" min="1" value="1"></div></div>
 <div class="g3"><div><label>Reason</label><select id="w-why"><option>Expired</option><option>Damaged</option><option>Return to distributor</option></select></div><div><label>Credit Note No (optional)</label><input id="w-cn"></div><div></div></div>
 <button class="or" onclick="writeOff()">Save</button><h4>Log</h4><div class="tbl"><table style="min-width:800px"><thead><tr><th>Time</th><th>Drug</th><th>Batch</th><th>Mfg</th><th>Distributor</th><th>Invoice</th><th>Units</th><th>Reason</th><th>Credit Note</th></tr></thead><tbody id="wo-body"></tbody></table></div></div>
@@ -350,10 +351,10 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div id="g-kpi" class="g3"></div><h4>Revenue</h4><div id="g-bar"></div>
 <div class="g2"><div><h4>Top medicines (revenue)</h4><div id="g-top"></div></div><div><h4>Customer vs RMP</h4><div id="g-mode"></div></div></div></div>
 
-<div id="t-h1" class="tc card"><h3 style="color:#dc2626">🚨 Schedule H1 Register</h3><p class="muted">Every H1 sale is logged automatically (patient and doctor are required).</p>
+<div id="t-h1" class="tc card"><h3 style="color:#dc2626">🚨 Schedule H1 Register</h3>
 <div class="tbl"><table><thead><tr><th>Date &amp; Time</th><th>Bill</th><th>Patient</th><th>Patient address</th><th>Doctor</th><th>Medicine</th><th>Mfg</th><th>Batch</th><th>Units</th></tr></thead><tbody id="h1-body"></tbody></table></div></div>
 
-<div id="t-cal" class="tc card"><h3>📅 Calendar &amp; Summary Reports</h3><p class="muted">Click a day to see its bills. Summary PDFs are saved in <b>C:\PHARMAMITRA\PDF</b> (Daily · Weekly · Monthly) - one file per day / week / month, saving again replaces it. Weeks: Week 1 = days 1–7, Week 2 = 8–14, Week 3 = 15–21, Week 4 = 22 to month end.</p>
+<div id="t-cal" class="tc card"><h3>📅 Calendar &amp; Summary Reports</h3>
 <div class="calnav"><button onclick="calGo(-1)">◀</button><b id="cal-t"></b><button onclick="calGo(1)">▶</button><button class="lk" onclick="calToday()">Today</button><button class="lk" onclick="PM_open('PDF')">📂 Open PDF folder</button></div>
 <div id="cal-g" class="calg"></div>
 <h4>Weekly &amp; Monthly summary PDF (for the month shown above)</h4><div id="cal-w" class="bar" style="margin:0 0 6px"></div>
@@ -364,7 +365,7 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="g3"><div><label>Name</label><input id="d-n"></div><div><label>Designation</label><input id="d-d"></div><div><label>Phone</label><input id="d-p" type="tel"></div></div>
 <button onclick="addDoc()">Add Doctor</button><div class="tbl"><table><thead><tr><th>Name</th><th>Designation</th><th>Phone</th><th></th></tr></thead><tbody id="doc-body"></tbody></table></div></div>
 
-<div id="t-ord" class="tc card"><h3>📝 Order Notes <span id="ordc"></span></h3><p class="muted">Made automatically from your stock: <b>low stock</b>, <b>near expiry</b> (within 6 months) and <b>expired</b> medicines. Nothing to type. It updates after every bill, purchase and write-off.</p><div id="ordl"></div>
+<div id="t-ord" class="tc card"><h3>📝 Order Notes <span id="ordc"></span></h3><div id="ordl"></div>
 <div class="bar"><button onclick="orderPDF()">📄 Save order list as PDF</button><button class="or" onclick="PM.openRoot('Orders')">📁 Open Orders folder</button></div></div>
 <div id="t-low" class="tc card"><h3>📉 Low Stock <span id="lowc"></span></h3><p class="muted">Medicines with <b><span id="lowlim">5</span> sheets or fewer</b> left (the limit is set in Settings).</p><div id="lowl"></div>
 <div class="bar"><button onclick="lowPDF()">📄 Save low-stock list as PDF</button></div></div>
@@ -374,7 +375,12 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <div class="g3"><input id="w-u" placeholder="Worker username"><input id="w-p" type="password" placeholder="Worker password (6+ characters)"><button onclick="addWorker()">Add Worker</button></div>
 <div class="tbl"><table><thead><tr><th>Username</th><th>Role</th><th></th></tr></thead><tbody id="usr-body"></tbody></table></div></div>
 
-<div id="t-stor" class="tc card"><h3>🗄️ Storage · Backup &amp; your data</h3>
+<div id="t-stor" class="tc card"><h3>🗄️ Storage</h3>
+<div id="mob-stor"><div class="stc"><h4>📁 Folder</h4><div id="ms-folder" class="muted"></div><div class="bar"><button onclick="safPick()">Select / Change Folder</button></div></div>
+<div class="stc"><h4>🛟 Backup</h4><div class="bar"><button class="wa" onclick="mobBackup()">⬇ Backup JSON now</button></div><div id="ms-msg" class="muted" style="font-weight:700"></div><div class="muted">Before installing an APK signed with a different key: Backup, uninstall, install, then Restore.</div></div>
+<div class="stc adm"><h4>♻ Restore from JSON</h4><label class="lk" style="display:block">📂 Choose backup file<input type="file" accept=".json,application/json" hidden onchange="mobRestore(this)"></label><div class="muted">A safety copy is saved first.</div></div>
+<div class="stc"><h4>📂 Open folders</h4><div class="bar"><button onclick="safOpen('Bills')">Bills</button><button onclick="safOpen('Backups')">Backups</button><button onclick="safOpen('Inventory')">Inventory</button></div></div>
+<div class="stc"><h4>📊 Usage</h4><div id="ms-use" class="muted">…</div></div></div>
 <p class="muted">PHARMAMITRA works completely offline. Everything is kept on this computer in <b id="st-root"></b>. <span id="fs"></span></p>
 <div class="stg">
 <div class="stc big"><h4>💾 Copy everything to a pen drive</h4><p class="muted">A full copy of ALL your data (bills, stock, reports, PDFs, backups) in one go. Plug in the pen drive, press the button and choose it. The next time only new or changed files are copied, so it is quick.</p><button class="wa" onclick="copyAllUI()">💾 Copy all data to pen drive</button><div id="cp-msg" class="muted" style="margin-top:6px"></div><div id="pen-last" class="muted"></div></div>
@@ -504,7 +510,7 @@ async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wron
 function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;localStorage.removeItem(SK);init()}
 function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
  $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';}
-function dash(){$('login').classList.add('hidden');$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
+function dash(){setTimeout(safOffer,2500);$('login').classList.add('hidden');$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
  const ad=me.role=='admin';$('role').textContent=(ad?'Admin: ':'Worker: ')+me.u;
  document.querySelectorAll('.adm').forEach(e=>e.style.display=ad?'':'none');
  sw('billing',document.querySelector('.tb'));refreshAll();fresh();updateLastBillDisp();fsUI();stUI()}
@@ -639,9 +645,27 @@ async function nativeShare(a,b){const items=Array.isArray(a)?a:[{name:a,data:b}]
   else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));b64=btoa(s)}
   const r=await F.writeFile({path:it.name,data:b64,directory:'CACHE'});uris.push(r.uri)}
  await S.share({title:items[0].name,files:uris,dialogTitle:'Save / send to the pen drive'});return'Shared: '+items.map(i=>i.name).join(', ')+' (choose Files / your pen drive)'}
+const SAF=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PharmaSaf;let safBound=null;
+async function safStatus(){const S=SAF();if(!S)return{bound:false};try{const r=await tmo(S.status(),4000);safBound=!!r.bound;return r}catch(e){return{bound:false}}}
+const b64Of=async d=>{if(typeof d=='string')return btoa(unescape(encodeURIComponent(d)));const u=new Uint8Array(d instanceof Blob?await d.arrayBuffer():d);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)};
+async function safPick(){const S=SAF();if(!S){alert('Folder picker is not in this build. Files are saved in Documents/Pharmamitra.');return}
+ try{const r=await S.pick();safBound=true;toast('✔ Folder ready: '+(r.name||'Pharmamitra'));await writeFolder(false)}catch(e){if(!/cancel/i.test(String((e&&e.message)||e)))alert('Could not use that folder: '+((e&&e.message)||e))}mobStUI()}
+async function safOffer(){const S=SAF();if(!S||localStorage.getItem('pm_saf_ask'))return;const st=await safStatus();if(st.bound)return;localStorage.setItem('pm_saf_ask','1');if(confirm('Choose the folder where PHARMAMITRA keeps bills and backups?\n\nTap OK, open Documents and press "Use this folder". A folder named Pharmamitra is made inside it.'))safPick()}
+async function safOpen(sub){const S=SAF();if(S&&safBound){try{await S.openFolder({sub});return}catch(e){}}alert('Open the Files app, then Documents, then Pharmamitra, then '+sub+'.')}
+async function mobCount(sub){try{const S=SAF();if(S&&safBound){const r=await S.list({sub});return r.names||[]}const r=await Capacitor.Plugins.Filesystem.readdir({path:'Pharmamitra/'+sub,directory:'DOCUMENTS'});return(r.files||[]).map(x=>x.name||x)}catch(e){return[]}}
+async function mobStUI(){const el=$('ms-folder');if(!el)return;if(!NATIVE){el.textContent='Browser mode: files download to your Downloads folder.';return}
+ const st=await safStatus();el.textContent=st.bound?'✔ Folder: '+(st.name||'Pharmamitra'):'Using Documents/Pharmamitra. Tap Select / Change Folder to choose another.';
+ const o=[];for(const sub of['Bills','Inventory','Backups']){const n=await mobCount(sub);o.push(sub+': '+n.filter(x=>/\.(png|jpg)$/i.test(x)).length+' images, '+n.filter(x=>/\.json$/i.test(x)).length+' JSON')}$('ms-use').textContent=o.join(' · ')}
+async function mobBackup(){const m=$('ms-msg');m.textContent='Saving…';try{const d=new Date(),st=today()+'_'+String(d.getHours()).padStart(2,'0')+'-'+String(d.getMinutes()).padStart(2,'0');
+ const r=await saveOut('Backups','PHARMAMITRA_Backup_'+st+'.json',snap(true),'application/json');try{await fput('Inventory','inventory.json',JSON.stringify(DB.inv),false)}catch(e){}markHandoff();markBk();m.textContent='✔ '+r}catch(e){m.textContent='Backup failed: '+((e&&e.message)||e)}mobStUI()}
+async function mobRestore(inp){if(!inp.files[0])return;try{await saveOut('Backups','PreRestore_'+today()+'_'+Date.now()+'.json',snap(true),'application/json')}catch(e){}restore(inp)}
+async function viewBill(b){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="mbox" style="width:96vw;max-height:94vh;overflow:auto;text-align:center"><div class="bar"><button class="lk" data-x="1">Close</button></div><p class="muted">Loading…</p></div>';document.body.appendChild(m);
+ m.onclick=e=>{if(e.target==m||(e.target.dataset&&e.target.dataset.x)){if(m._u)URL.revokeObjectURL(m._u);m.remove()}};
+ try{const bl=await rasterPNG(billInner(b));m._u=URL.createObjectURL(bl);const i=new Image();i.src=m._u;i.style.cssText='width:100%;height:auto';m.querySelector('p').replaceWith(i)}catch(e){m.querySelector('p').textContent='Could not show this bill.'}}
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 let fsPerm=false;
 async function nativeSave(sub,name,data){const F=Capacitor.Plugins.Filesystem;if(sub=='Data')sub='Backups';
+ const S=SAF();if(S){try{if(safBound===null)await safStatus();if(safBound){await tmo(S.write({sub,name,data:await b64Of(data),mime:/\.png$/i.test(name)?'image/png':/\.json$/i.test(name)?'application/json':'application/octet-stream'}),20000);return'Saved in Pharmamitra/'+sub+'/'+name}}catch(e){}}
  if(!fsPerm){fsPerm=true;try{await tmo(F.requestPermissions(),8000)}catch(e){}}
  const o={path:'Pharmamitra/'+sub+'/'+name,directory:'DOCUMENTS',recursive:true};
  if(typeof data=='string'){o.data=data;o.encoding='utf8'}
@@ -732,7 +756,7 @@ function addRow(d){const tr=document.createElement('tr');tr._m=null;tr._u=null;t
  if(d){tr.querySelector('.nm').value=d.n;tr.querySelector('.q').value=d.qty;tr._u={mrp:d.mrp,c:d.c,r:d.r};tr._pk=d.pk||1;tr._h1=d.h1;tr._bt=d.bt||null}
  const nm=tr.querySelector('.nm'),q=tr.querySelector('.q');
  let st=null;tr.querySelector('.x').onclick=()=>{clearTimeout(st);sugHide();tr.remove();if(!rows.children.length)addRow();calc()};
- nm.addEventListener('input',()=>{tr._bt=null;clearTimeout(st);if(MI.length>3000&&nm.value.trim().length>=2)sugMsg(nm,'Searching…');st=setTimeout(()=>{if(!tr.isConnected)return;fill(tr);calc();sugFor(tr,nm)},280)});
+ nm.addEventListener('input',()=>{tr._bt=null;clearTimeout(st);if(MI.length>3000&&nm.value.trim().length>=2)sugMsg(nm,'Searching…');st=setTimeout(()=>{if(!tr.isConnected)return;fill(tr);calc();sugFor(tr,nm)},250)});
  nm.addEventListener('focus',()=>sugFor(tr,nm));nm.addEventListener('blur',()=>setTimeout(()=>{if(sugTr===tr)sugHide()},200));
  nm.addEventListener('change',()=>{if(fill(tr)){calc();toast(alertLines(tr,true));q.focus();q.select()}});
  q.addEventListener('input',()=>{tr._bt=null;calc()});
@@ -846,9 +870,10 @@ function loadBill(b){rows.innerHTML='';$('billno').value=b.no;$('cname').value=b
 function renderH(){const q=$('hq').value.trim().toLowerCase(),dt=$('hd').value;$('hcount').textContent='('+DB.sales.length+')';const box=$('hl'),msg=$('bills-msg');box.innerHTML='';
  const L=DB.sales.filter(b=>(!dt||b.date==dt)&&(!q||(b.name+' '+b.ph+' '+b.no+' '+b.date+' '+dmy(b.date)+' '+b.time).toLowerCase().includes(q)));
  L.slice(0,100).forEach(b=>{const el=document.createElement('div');el.className='bc';
-  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="p">PDF</button></div>';
+  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="v">View</button><button type="button" data-a="p">Save PNG</button></div>';
   el.querySelector('[data-a=o]').onclick=()=>{loadBill(b);sw('billing',document.querySelector('.tb'))};
-  el.querySelector('[data-a=p]').onclick=async()=>{msg.textContent='Creating PDF…';try{msg.textContent=await saveBillFile(b)}catch(e){msg.textContent='PDF could not be created.'}};
+  el.querySelector('[data-a=p]').onclick=async()=>{msg.textContent='Saving PNG…';try{msg.textContent=await saveBillFile(b)}catch(e){msg.textContent='PNG could not be created.'}};
+  el.querySelector('[data-a=v]').onclick=()=>viewBill(b);el.querySelector('.bt').onclick=()=>viewBill(b);
   box.appendChild(el)});
  msg.textContent=!L.length?'No bills found.':(L.length>100?'Showing the latest 100 – search to narrow down.':'')}
 $('add').onclick=()=>addRow().querySelector('.nm').focus();
@@ -1244,7 +1269,7 @@ async function orderPDF(){const O=orderData(),s=DB.settings,h='<div style="paddi
  try{alert(await toPDF('Orders','Order_List_'+today()+'.pdf',h,'Order list '+today()))}catch(e){alert('PDF could not be created.')}}
 
 /* ---------- Storage tab: pen-drive copy and restore ---------- */
-function stUI(){autoStatus();{const m=$('mob-st');if(m){m.style.display=DESK?'none':'';const L=DB.meta;$('rev-info').textContent='Revision '+L.rev+' · last synced revision '+L.baseRev+(L.rev>L.baseRev?' · changes not yet on the pen drive':' · nothing new since last backup');}}const e=$('st-root');if(e)e.textContent=DESK?PM.info().root:'this browser (no folder)';const l=$('pen-last');if(l)l.textContent=DB.penLast?'Last pen-drive copy: '+DB.penLast:'No pen-drive copy has been made yet.';badge()}
+function stUI(){autoStatus();{const t=$('t-stor');if(t)t.classList.toggle('mob',!DESK);if(!DESK)mobStUI()}{const m=$('mob-st');if(m){m.style.display=DESK?'none':'';const L=DB.meta;$('rev-info').textContent='Revision '+L.rev+' · last synced revision '+L.baseRev+(L.rev>L.baseRev?' · changes not yet on the pen drive':' · nothing new since last backup');}}const e=$('st-root');if(e)e.textContent=DESK?PM.info().root:'this browser (no folder)';const l=$('pen-last');if(l)l.textContent=DB.penLast?'Last pen-drive copy: '+DB.penLast:'No pen-drive copy has been made yet.';badge()}
 async function copyAllUI(){const el=$('cp-msg');
  if(!DESK){el.textContent='The pen-drive copy works in the Windows program.';return}
  el.style.color='';el.textContent='Saving the latest backups…';await writeFolder(false);
@@ -1356,5 +1381,6 @@ async function bioLock(){const b=bioGet();if(!b||!me||b.u!=me.u)return;
  if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint not recognised – enter your password.';return}
  locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
 hydrate().then(()=>init());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&locked&&bioGet())bioLock()});
 if(!DESK&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
