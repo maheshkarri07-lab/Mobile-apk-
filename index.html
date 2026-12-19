@@ -503,7 +503,8 @@ async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wron
  if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
 function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;localStorage.removeItem(SK);init()}
 function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
- $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
+ $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';}
+function dash(){$('login').classList.add('hidden');$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
  const ad=me.role=='admin';$('role').textContent=(ad?'Admin: ':'Worker: ')+me.u;
  document.querySelectorAll('.adm').forEach(e=>e.style.display=ad?'':'none');
  sw('billing',document.querySelector('.tb'));refreshAll();fresh();updateLastBillDisp();fsUI();stUI()}
@@ -638,19 +639,20 @@ async function nativeShare(a,b){const items=Array.isArray(a)?a:[{name:a,data:b}]
   else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));b64=btoa(s)}
   const r=await F.writeFile({path:it.name,data:b64,directory:'CACHE'});uris.push(r.uri)}
  await S.share({title:items[0].name,files:uris,dialogTitle:'Save / send to the pen drive'});return'Shared: '+items.map(i=>i.name).join(', ')+' (choose Files / your pen drive)'}
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 let fsPerm=false;
 async function nativeSave(sub,name,data){const F=Capacitor.Plugins.Filesystem;if(sub=='Data')sub='Backups';
- if(!fsPerm){fsPerm=true;try{await F.requestPermissions()}catch(e){}}
+ if(!fsPerm){fsPerm=true;try{await tmo(F.requestPermissions(),8000)}catch(e){}}
  const o={path:'Pharmamitra/'+sub+'/'+name,directory:'DOCUMENTS',recursive:true};
  if(typeof data=='string'){o.data=data;o.encoding='utf8'}
  else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));o.data=btoa(t)}
- await F.writeFile(o);return'Saved in Documents/Pharmamitra/'+sub+'/'+name}
+ await tmo(F.writeFile(o),20000);return'Saved in Documents/Pharmamitra/'+sub+'/'+name}
 async function shareBk(full){const nm=full?'PHARMAMITRA_Full_'+today()+'.json':bkName(),t=snap(true),el=$('mob-msg');
  try{if(NATIVE){el.textContent='✔ '+await nativeSave('Backups',nm,t);markHandoff();markBk();stUI();return}
   const f=new File([t],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});markHandoff();markBk();el.textContent='✔ Shared: '+nm+'. In the list choose Files / your pen drive.';stUI();return}}
  catch(e){if(e&&(e.name=='AbortError'||/cancel/i.test(String(e.message||e)))){el.textContent='Cancelled. Nothing was saved.';return}if(NATIVE){el.textContent='Could not save: '+(e.message||e);return}}
  el.textContent=await saveOut('Backups',nm,t,'application/json');markHandoff();markBk();stUI()}
-async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}
+async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e0){try{return await nativeShare(name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}}
  if(await fput(sub,name,text,true))return'Saved in '+(DESK?PM.info().root+'\\':'PHARMAMITRA/')+sub+': '+name;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return'Downloaded: '+name}
 async function fsUI(){if(NATIVE){const e=$('fs');if(e)e.textContent='✔ Folder: Documents/Pharmamitra (Bills · Inventory · Backups)';return}const r=await rootDir(false),e=$('fs');if(e)e.textContent=r?'✔ Folder: '+r.name+' (Data · Bills · Backups · Excel)':'No folder yet – files will download instead'}
