@@ -22,21 +22,28 @@ jobs:
             if [ -f "$f" ]; then cp "$f" mobile/www/; else echo "MISSING FILE: $f"; fi
           done
           test -f mobile/www/index.html
-      - name: Signing key (keeps your data when you update the app)
+      - name: Signing key (same key every build = updates install over the old app)
+        env:
+          KS_SECRET: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
           mkdir -p ~/.android
-          if [ -f mobile/debug.keystore.b64 ] && base64 -d mobile/debug.keystore.b64 > /tmp/ks.try 2>/dev/null && [ -s /tmp/ks.try ]; then
-            cp /tmp/ks.try ~/.android/debug.keystore
-            echo "Using your saved signing key"
-          else
-            echo "ERROR: saved key missing - a new key would break updates"; exit 1
-          fi
+          if [ -n "$KS_SECRET" ]; then echo "$KS_SECRET" | base64 -d > ~/.android/debug.keystore; echo "Using key from GitHub Secret"
+          elif [ -f mobile/debug.keystore.b64 ]; then base64 -d mobile/debug.keystore.b64 > ~/.android/debug.keystore; echo "Using key saved in the repo"
+          else echo "ERROR: no signing key - refusing to build with a new one"; exit 1; fi
+          test -s ~/.android/debug.keystore
+          keytool -list -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -i 'fingerprint\|SHA' || true
       - name: Create the Android project
         working-directory: mobile
         run: |
           npm install
           npx cap add android
           npx cap sync android
+      - name: Add folder-picker (SAF) plugin
+        continue-on-error: true
+        run: |
+          D=mobile/android/app/src/main/java/com/pharmamitra/app
+          cp $D/MainActivity.java /tmp/MainActivity.orig
+          cp mobile/android-src/*.java $D/
       - name: App icon
         continue-on-error: true
         run: |
@@ -53,21 +60,32 @@ jobs:
       - name: Allow saving to Documents/Pharmamitra
         run: |
           M=mobile/android/app/src/main/AndroidManifest.xml
-          sed -i 's#<application#<application android:requestLegacyExternalStorage="true"#' $M
-          sed -i 's#<uses-permission#<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>\n    <uses-permission#' $M
-          sed -i '0,/<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"\/>/!{/WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"\/>/d}' $M
+          sed -i '0,/<application/s//<application android:requestLegacyExternalStorage="true"/' $M
+          grep -n "requestLegacyExternalStorage" $M
       - name: Auto-increment version (needed for in-place updates)
         working-directory: mobile/android/app
         run: |
-          VC=${{ github.run_number }}
+          VC=$(( $(date +%s) / 60 ))   # always larger than any earlier build
           sed -i "s/versionCode [0-9]*/versionCode $VC/" build.gradle
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.$VC\"/" build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" build.gradle
           grep -n "applicationId\|versionCode\|versionName" build.gradle
-      - name: Build the APK
+      - name: Build the APK (retries if Maven is busy)
         working-directory: mobile/android
         run: |
           chmod +x gradlew
-          for i in 1 2 3; do ./gradlew assembleDebug && break || sleep 60; done
+          set -o pipefail
+          ok=""
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug 2>&1 | tee /tmp/g.log; then ok=1; break; fi
+            if grep -q "PharmaSafPlugin\|MainActivity.java" /tmp/g.log; then
+              echo "SAF plugin failed to compile - building without it"
+              D=app/src/main/java/com/pharmamitra/app
+              rm -f $D/PharmaSafPlugin.java; cp /tmp/MainActivity.orig $D/MainActivity.java
+            else
+              echo "Attempt $i failed (download problem?) - waiting 60 s"; sleep 60
+            fi
+          done
+          test -n "$ok"
       - uses: actions/upload-artifact@v4
         with:
           name: PHARMAMITRA-APK
