@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0284c7"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHARMAMITRA</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#fbf9f5;--card:#fff;--tx:#1e293b;--mu:#475569;--bd:#cbd5e1;--bl:#0284c7;--or:#ea580c;--z:#f8fafc;--lab:#e0f2fe;--ac:#0284c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:12px}
+.container{max-width:1350px;margin:0 auto}.hidden{display:none!important}
+#setup,#login{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(420px,94vw);max-height:94vh;overflow:auto;margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px}
+.auth{max-width:400px;margin:60px auto;text-align:center}.auth label{text-align:left}
+input,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px;width:100%;min-width:0}
+label,.lbl{font-size:12px;font-weight:700;color:var(--ac);display:block;margin-bottom:3px}
+button,.lk{font:inherit;padding:10px 15px;border-radius:8px;border:0;color:#fff;cursor:pointer;font-weight:700;background:var(--bl);display:inline-block}
+.dg{background:#dc2626;padding:5px 11px;font-size:14px}.wa{background:#16a34a}.or{background:var(--or)}.lk{background:var(--mu);margin:0;font-size:14px;padding:8px 12px}
+.err{color:#dc2626;font-size:14px;margin-top:8px}
+.lay{display:flex;gap:16px;align-items:flex-start}.side{width:250px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.side h6{margin:6px 8px 0;font-size:12px;color:var(--mu);text-transform:uppercase}
+.tb{text-align:left;background:transparent;color:var(--tx);padding:11px 12px}.tb:hover{background:var(--z)}.tb.on{background:var(--ac);color:#fff}
+.main{flex:1;min-width:0}.tc{display:none}.tc.on{display:block}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sync{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:600}
+.head{background:var(--ac);color:#fff;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px}.head h1{margin:0;font-size:24px}.head p{margin:3px 0;font-size:14px}
+.ttl{display:inline-block;margin-top:6px;padding:2px 16px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0;padding:14px;border-radius:10px;background:var(--lab)}
+.g2,.g3{display:grid;gap:12px;margin-bottom:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+.tm{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ac);border-radius:8px;overflow:hidden;height:42px}.seg button{border-radius:0;background:var(--card);color:var(--mu)}
+#mc[aria-pressed=true]{background:#0284c7;color:#fff}#mr[aria-pressed=true]{background:#ea580c;color:#fff}
+.ibox,.pv{display:none}
+.tbl{overflow-x:auto;border-radius:10px;border:2px solid var(--ac);margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{background:var(--ac);color:#fff;font-size:13px;text-align:left;padding:9px 8px;border:1px solid var(--bd)}
+td{padding:5px 8px;border:1px solid var(--bd);font-size:15px}tbody tr:nth-child(even) td{background:var(--z)}
+td input,td select{border:none;padding:5px;background:transparent}
+td.n{text-align:center;font-weight:700;width:35px;color:var(--ac)}td.amt,td.rt{text-align:right}td.amt{font-weight:700;color:var(--ac)}td.rt input{text-align:right}
+tr.h1 td{background:#fef2f2!important}tr.h1 .nm{color:#dc2626;font-weight:700}
+tr.nx td{background:#fef08a!important}tr.ex td{background:#fecaca!important}
+td small{display:block;color:var(--mu);font-size:12px}
+input.cb{border:2px solid #0284c7;color:#0369a1;font-weight:700}input.ob{border:2px solid #ea580c;color:#c2410c;font-weight:700}
+th.cb{background:#0369a1}th.ob{background:#c2410c}td.cb{color:#0369a1;font-weight:700}td.ob{color:#c2410c;font-weight:700}
+td.lc{padding:0 6px;vertical-align:top}.ln{height:30px;line-height:30px;white-space:nowrap;border-bottom:1px dotted var(--bd);padding:0 4px}.ln.n{background:#fef08a}.ln.e{background:#fecaca}.ln small{display:inline}
+.x{background:none;color:#dc2626;font-size:22px;padding:0 6px}
+.tot{display:flex;justify-content:flex-end;margin-top:12px}.tot>div{min-width:320px}
+.r{display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:12px}.r input{width:100px;text-align:right;font-weight:700}
+.r.g{font-size:24px;font-weight:800;margin-top:6px;padding:10px 14px;border-radius:10px;background:var(--ac);color:#fff}
+.tot>div{min-width:420px;max-width:100%}.r.bigr{font-size:20px;font-weight:700;margin-top:6px;padding:8px 12px;border:2px solid var(--bd);border-radius:10px}.r.bigr input[type=number]{font-size:24px;font-weight:800;height:48px;width:160px}.r.bigr b{font-size:24px}.r.bigr.red{border-color:#dc2626;background:#fef2f2;color:#b91c1c}.r.g small{font-size:13px;font-weight:600;opacity:.9}.lpb{display:flex;align-items:center;gap:4px}.lpb input{width:70px;height:26px;padding:0 4px;font-size:12px}
+.foot{margin-top:14px;text-align:center;color:var(--ac);font-weight:700;border-top:1px dashed var(--bd);padding-top:10px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details{margin-top:14px;border-top:1px solid var(--bd);padding-top:8px}summary{cursor:pointer;font-weight:700;color:var(--ac)}
+.hl{margin-top:8px;display:grid;gap:6px;max-height:280px;overflow-y:auto}
+.hi{display:flex;justify-content:space-between;text-align:left;background:transparent;color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--bl);padding:8px 12px;font-weight:400}.hi small{display:block;color:var(--mu)}
+.bd{background:#fee2e2;color:#dc2626;padding:2px 7px;border-radius:4px;font-size:12px;font-weight:700}
+.ub{padding:3px 12px;border-radius:20px;font-weight:600;font-size:14px;background:#fee2e2;color:#991b1b}
+.muted{color:var(--mu);font-size:13px;margin:4px 0 14px}
+body{padding:0;font-size:13px}.container{max-width:none}
+.card{padding:6px 10px;margin:0 0 6px;border-radius:0}
+.hdr{padding:4px 10px;margin:0 0 2px}.hdr h2{font-size:15px!important}.hdr .muted{margin:0}
+.sync{padding:3px 10px;margin:0 0 4px;border-radius:0;font-size:12px}.sync button,.sync .lk{padding:3px 9px;font-size:12px}
+.lay{gap:6px;align-items:stretch}
+.side{width:76px;padding:4px;gap:2px;border-radius:0;position:sticky;top:0;height:calc(100vh - 74px);overflow-y:auto}
+.tb{display:flex;flex-direction:column;align-items:center;width:100%;font-size:11px;padding:6px 2px;text-align:center;line-height:1.2;border-radius:6px}.tb i{font-style:normal;font-size:22px;line-height:1.1}
+.main{min-width:0;max-height:calc(100vh - 74px);overflow-y:auto}
+h3{margin:0 0 2px;font-size:15px}h4{margin:8px 0 3px;font-size:14px}.muted{font-size:12px;margin:2px 0 6px}
+th{padding:4px 6px;font-size:12px}td{padding:2px 6px;font-size:13px}
+input,select{padding:5px 7px}button,.lk{padding:6px 12px}
+.tbl{border-radius:0;border-width:1px;margin-top:4px}table{min-width:0}
+.head{padding:6px;margin-bottom:6px}.head h1{font-size:18px}.head p{margin:1px 0;font-size:12px}
+.grid{padding:8px;gap:6px;margin:6px 0}.g2,.g3{gap:8px;margin-bottom:6px}
+.fx{table-layout:fixed;width:100%;min-width:1300px}.tbl>table{min-width:900px}.main{overflow-x:auto}.fx td,.fx th{overflow:hidden}.fx input{width:100%;min-width:0;padding:3px 4px}.fx input[type=checkbox]{width:auto}
+.fx input[type=number]{-moz-appearance:textfield}.fx input::-webkit-inner-spin-button{display:none}
+.pct{display:flex;align-items:center;gap:2px;font-weight:700}.pct.cb{color:#0369a1}.pct.ob{color:#c2410c}
+.ln{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.side{width:100%;height:auto;flex-direction:row;overflow-x:auto;position:static}.tb{width:70px;flex:none}.main{max-height:none}}
+@media print{.main{max-height:none!important;overflow:visible!important}}
+@media(max-width:700px){.grid,.g3{grid-template-columns:1fr 1fr}.lay{flex-direction:column}.side{width:100%}}
+@media print{body{background:#fff;padding:0}.no,.x,details,.side,.hdr,.sync{display:none!important}.card{border:none;padding:0}
+tr.blank{display:none}.ibox{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ac);margin:8px 0;font-size:13px}
+.ic{padding:5px 9px;border:1px solid #bae6fd;background:#f0f9ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ic b{display:block;font-size:11px;color:var(--ac);text-transform:uppercase}
+td input,td select{display:none!important}.pv{display:inline;font-weight:600}.tbl{overflow:visible}table{min-width:0}.r input{border:none;padding:0}
+.head,th,.r.g{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ---- v2 fixes: one scrollbar, no overlapping buttons, clear pointer ---- */
+.main{max-height:none;overflow:visible}
+@media(min-width:701px){.side{top:4px;height:calc(100vh - 8px)}}
+.fx{min-width:1080px}.fx .x{padding:0 3px;line-height:1}.fx .dg{padding:0 6px}
+.fx input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+button,.lk,.tb,summary,.hi,select,input[type=checkbox],input[type=file],label.lk{cursor:pointer}
+input[type=text],input:not([type]),input[type=number],input[type=date],input[type=tel],input[type=password]{cursor:text}
+button:disabled{cursor:not-allowed;opacity:.5}
+#gs{font-size:12px}
+.auth{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(400px,92vw);margin:0;max-height:94vh;overflow:auto}
+.lb{display:block;color:var(--mu);font-weight:700;font-size:12px;margin-top:3px;text-transform:none}
+.steps{display:flex;gap:6px;justify-content:center;margin:6px 0 10px}.steps span{font-size:12px;padding:3px 10px;border-radius:20px;background:#e2e8f0;color:var(--mu);font-weight:700}.steps span.on{background:var(--ac);color:#fff}
+.side{overflow-y:auto;overflow-x:hidden}.tb{flex:none;position:relative}.tb i{display:block;position:relative;z-index:1;pointer-events:none}
+.tb:hover:not(.on){background:#e0f2fe;color:#0369a1;filter:none}.tb.on:hover{filter:none;background:var(--ac);color:#fff}
+
+/* ---- bill look: RMP orange, H1 red (screen + print) ---- */
+tr.h1 td,tr.h1 td.amt,tr.h1 td.rt,tr.h1 .nm-pv,tr.h1 .ut-pv,tr.h1 .q-pv,tr.h1 .q,tr.h1 .ut{color:#dc2626!important;font-weight:700}
+html.rmp .ic{background:#fff7ed!important;border-color:#fed7aa!important}
+@media print{tr.h1 td{background:#fef2f2!important;color:#dc2626!important;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td,th,.ic,.head,.r.g,.ttl{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tbl{border:2px solid var(--ac)}tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ---- v3: H1 red, alerts, calendar ---- */
+tr.h1 input.nm,tr.h1 input.nm:focus,tr.h1 .nm-pv{color:#dc2626!important;-webkit-text-fill-color:#dc2626!important;font-weight:700!important}
+.alertbox{background:#fffbeb;border:1px solid #f59e0b;border-left:5px solid #f59e0b;border-radius:6px;padding:6px 10px;margin:8px 0;font-size:13px}.alertbox b.h{display:block;margin-bottom:2px}
+.toast{position:fixed;right:14px;top:14px;z-index:99;max-width:440px;background:#fffbeb;border:2px solid #f59e0b;border-radius:10px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px;font-weight:600;line-height:1.45}
+.calnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.calnav b{font-size:16px;min-width:170px;text-align:center}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calh{background:#16a34a;color:#fff;text-align:center;font-weight:700;font-size:12px;padding:4px;border-radius:4px}
+.cd{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;min-height:66px;padding:3px 5px;text-align:left;font-weight:400;font-size:11px;line-height:1.3;position:relative}
+.cd b{font-size:13px;display:block}.cd.t{border:2px solid #16a34a}.cd.s{background:#dcfce7;border-color:#16a34a}.cd.z{visibility:hidden}.cd:hover{background:#f0fdf4}
+.cd .a{color:#15803d;font-weight:700;display:block}.cd .dot{position:absolute;top:3px;right:5px;font-size:11px}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.kp4>div{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px;padding:6px 10px}.kp4 small{display:block;color:var(--mu);font-size:11px;font-weight:700;text-transform:uppercase}.kp4 b{font-size:17px;color:#15803d}
+.wpb:disabled{opacity:.4}.dg.wpb{padding:8px 12px;font-size:14px}
+
+.bigb{font-size:20px!important;padding:16px 24px!important;min-height:62px;border-radius:12px!important;letter-spacing:.2px}
+
+/* ---- v2.5: scrollbar on the far right only (never between the icons and the screen), compact tabs, modals ---- */
+.side{scrollbar-width:none;-ms-overflow-style:none;overflow-y:auto;overflow-x:hidden}
+.side::-webkit-scrollbar{width:0;height:0;display:none}
+.tb{padding:4px 2px;font-size:10.5px}.tb i{font-size:19px}
+html{overflow-y:scroll}
+::-webkit-scrollbar{width:13px;height:13px}::-webkit-scrollbar-track{background:#eef2f7}::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:7px;border:2px solid #eef2f7}::-webkit-scrollbar-thumb:hover{background:#64748b}
+.toast{pointer-events:none}
+.modal{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.mbox{background:var(--card);border-radius:14px;width:min(470px,96vw);max-height:94vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mbox h3{font-size:18px;margin:0 0 2px}
+.fld{margin:10px 0}.fld .w{position:relative}.fld .w input{padding-right:46px;font-size:15px;padding-top:9px;padding-bottom:9px}
+.eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);background:transparent;color:var(--mu);padding:4px 9px;font-size:16px;border-radius:6px}
+.sbar{height:6px;border-radius:4px;background:#e2e8f0;margin-top:6px;overflow:hidden}.sbar i{display:block;height:100%;width:0;transition:width .2s,background .2s}
+.hint{font-size:12px;margin-top:3px;color:var(--mu)}
+.wopt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--bd);border-radius:10px;margin:8px 0 0;cursor:pointer}.wopt input{width:auto;margin:0;flex:none}.wopt:has(input:checked){border-color:#16a34a;background:#f0fdf4}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:4px 0}.rl small{display:block;color:var(--mu)}.rl button{flex:none;padding:6px 12px}.rlh{font-weight:700;color:#15803d;margin:10px 0 2px}
+.pmsg{min-height:22px;font-size:14px;font-weight:600;margin:6px 0}.pm-ok{color:#15803d}.pm-bad{color:#dc2626}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.stc{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--card)}.stc h4{margin:0 0 4px;font-size:15px}
+.stc.big{border:2px solid #16a34a;background:#f0fdf4}.stc.big button{font-size:17px;padding:12px 18px}
+@media(max-width:900px){.stg{grid-template-columns:1fr}}
+.ftab{width:100%;min-width:0}.ftab td{font-size:12px;vertical-align:top}
+
+/* ===== MOBILE (Android) ===== */
+.mbar{display:none}
+@media(max-width:768px){
+html,body{max-width:100%;overflow-x:hidden;touch-action:manipulation}body{padding-bottom:70px}
+input,select,textarea{font-size:16px}
+button,.lk,select,input:not([type=checkbox]):not([type=radio]):not([type=file]){min-height:44px}
+input[type=checkbox],input[type=radio]{width:26px;height:26px;min-height:0}
+.container{padding:4px}.card{padding:10px;margin-bottom:10px}
+.lay{flex-direction:column;gap:6px}.side{width:100%!important;height:auto!important;flex-direction:row!important;overflow-x:auto;position:sticky;top:0;z-index:20;padding:4px;gap:4px}
+.tb{flex:0 0 auto;width:auto!important;min-width:78px;min-height:52px;padding:6px 8px}
+.main{max-height:none!important;overflow:visible!important;width:100%}
+.grid,.g2,.g3{grid-template-columns:1fr!important}
+.ibox{grid-template-columns:1fr 1fr!important}.ibox .ic{grid-column:span 1!important}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.fx{min-width:1100px}.tbl>table{min-width:760px}
+.tot{justify-content:stretch}.tot>div{min-width:0!important;width:100%}
+.r.bigr input[type=number]{width:120px}.r.g{font-size:21px}
+.bar{flex-wrap:wrap;gap:8px}.bigb{flex:1 1 46%!important;min-height:56px;font-size:17px!important;padding:10px!important}
+.seg{height:48px}.seg button{min-height:46px}
+.mbox,.modal>div{width:96vw!important;max-width:96vw!important;max-height:92vh;overflow:auto}
+.stg{grid-template-columns:1fr}.sync,.hdr{flex-wrap:wrap}
+.mbar{display:flex;position:sticky;bottom:0;z-index:30;justify-content:space-between;gap:6px;background:var(--ac);color:#fff;padding:10px 12px;border-radius:12px;font-size:15px;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+.mbar b{font-size:19px}.mbar .md{color:#fecaca}
+}
+
+/* ===== v3.3 : compact header, login, bills, mobile billing cards ===== */
+.hdr{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:flex-start!important;gap:8px;min-height:48px;padding:4px 10px!important;margin:0 0 4px!important}
+.hdr img{height:30px!important;width:30px!important;flex:none}
+.hdr h2{margin:0!important;font-size:16px!important;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{flex:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid #16a34a;background:#f0fdf4;color:#15803d;white-space:nowrap;cursor:pointer;line-height:1.4}
+.pill.warn{border-color:#ea580c;background:#fff7ed;color:#c2410c}
+.ib{flex:none;width:36px;height:36px;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--z);color:var(--mu);border:1px solid var(--bd)}
+.ib.out{color:#dc2626}
+.bio{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#16a34a;font-size:18px;padding:14px;border-radius:12px;min-height:58px;margin:8px 0 0}
+.need{border-color:#dc2626!important;background:#fef2f2!important}label.need{background:none!important;color:#dc2626}
+.bf{display:grid;grid-template-columns:1fr 150px;gap:6px;margin:6px 0}
+#hl{max-height:none}
+.bc{border:1px solid var(--bd);border-left:4px solid var(--bl);border-radius:10px;padding:8px 10px;background:var(--card)}
+.bc .bt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.bc small{display:block;color:var(--mu)}
+.bc .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.bc .ba button{padding:6px 4px;font-size:14px}
+#sug{position:fixed;z-index:8000;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#sug>div{padding:9px 12px;border-bottom:1px solid #eef2f7;cursor:pointer;font-size:15px}#sug>div:last-child{border:0}
+#sug small{display:block;color:var(--mu);font-size:12px}#sug .sl{color:var(--mu);cursor:default}#sug>div:active{background:#e0f2fe}
+@media screen and (max-width:768px){
+html,body{overflow-x:clip!important}body{padding-bottom:0!important}
+.hdr{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--bd);border-radius:0}
+.side{top:48px!important;scroll-behavior:smooth;scrollbar-width:none;background:var(--card);border-radius:0}.side::-webkit-scrollbar{display:none}
+.tb{min-height:46px!important;min-width:68px!important;padding:4px 8px!important}.tb i{font-size:18px!important}
+.container{padding:0!important}
+#login{padding:16px}
+#t-billing{padding:8px 8px 0!important}
+#t-billing .head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;margin-bottom:6px;text-align:left}
+#t-billing .head h1{font-size:16px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t-billing .head p{display:none}#t-billing .head .ttl{margin:0;padding:1px 10px;font-size:11px;flex:none}
+#t-billing .grid.no{display:grid;grid-template-columns:repeat(6,1fr)!important;gap:6px 8px;padding:8px;margin:0 0 6px}
+.grid.no>div{min-width:0}
+.grid.no>div:nth-child(1){grid-column:span 2!important;order:1}.grid.no>div:nth-child(2){grid-column:span 4!important;order:2}
+.grid.no>div:nth-child(3){grid-column:span 3!important;order:3}.grid.no>div:nth-child(10){grid-column:span 3!important;order:4}
+.grid.no>div:nth-child(4){grid-column:span 6!important;order:5}.grid.no>div:nth-child(5){grid-column:span 3!important;order:6}
+.grid.no>div:nth-child(6){grid-column:span 3!important;order:7}.grid.no>div:nth-child(7){grid-column:span 3!important;order:8}
+.grid.no>div:nth-child(9){grid-column:span 3!important;order:9}.grid.no>div:nth-child(8){grid-column:span 6!important;order:10}
+#t-billing .grid input,#t-billing .grid select{min-height:40px}
+#t-billing .seg{height:40px}#t-billing .seg button{min-height:36px}
+/* medicine table -> stacked cards (same DOM, so totals / PDF / print logic is untouched) */
+#t-billing .tbl{border:0;overflow:visible;margin-top:4px}
+#t-billing .tbl>table{min-width:0!important;display:block}
+#t-billing thead{display:none}#rows{display:block}
+#rows tr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px;position:relative;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px}
+#rows tr.h1{background:#fef2f2;border-color:#fca5a5}#rows tr.nx{background:#fef9c3}#rows tr.ex{background:#fee2e2}
+#rows td{display:block;border:0;padding:0;min-width:0;width:auto;text-align:left;font-size:14px;background:none!important;overflow:hidden}
+#rows td::before{display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase}
+#rows td.n{display:none}
+#rows td:nth-child(2){grid-column:1/-1;padding-right:42px;overflow:visible}
+#rows td:nth-child(2) input{border:1px solid var(--bd);background:#fff;font-weight:600}
+#rows td:nth-child(3)::before{content:'Qty'}#rows td:nth-child(4)::before{content:'Sheets'}#rows td:nth-child(5)::before{content:'Units'}#rows td:nth-child(6)::before{content:'Mfg'}
+#rows td:nth-child(7)::before{content:'Batch'}#rows td:nth-child(8)::before{content:'Expiry'}#rows td:nth-child(10)::before{content:'Price'}#rows td:nth-child(11)::before{content:'Amount'}
+#rows td:nth-child(3) input{border:1px solid var(--bd);background:#fff;text-align:left;font-weight:700;min-height:40px}
+#rows td:nth-child(4),#rows td:nth-child(5){padding-top:14px;font-size:16px;line-height:40px;padding-top:0}
+#rows td:nth-child(4)::before,#rows td:nth-child(5)::before{line-height:1.2}
+#rows td:nth-child(6),#rows td:nth-child(7),#rows td:nth-child(8){font-size:12px}
+#rows td:nth-child(9){display:none}
+#rows td:nth-child(7),#rows td:nth-child(8),#rows td:nth-child(10),#rows td:nth-child(11){border-top:1px dashed var(--bd);padding-top:4px;font-size:13px}
+#rows td.amt{font-weight:700}
+#rows td:nth-child(12){position:absolute;top:8px;right:6px;padding:0}
+#rows .x{width:38px;height:40px;min-height:0;padding:0;font-size:26px;line-height:1}
+#t-billing .bar.no{margin-top:4px}#t-billing #add{width:100%}
+#alerts{margin:4px 0}
+#t-billing .tot{margin-top:4px}
+#t-billing .r{padding:2px 0;font-size:14px}
+#t-billing .r.bigr{font-size:15px;padding:4px 10px;margin-top:4px}
+#t-billing .r.bigr input[type=number]{height:40px;min-height:40px;width:110px;font-size:18px}
+#t-billing .r.bigr b{font-size:18px}
+#t-billing .r.g{font-size:18px;padding:6px 12px;margin-top:4px}
+#t-billing .bar.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#t-billing .bar.act .bigb{flex:none!important;width:100%;min-height:48px;font-size:15px!important;padding:8px!important;border-radius:10px!important}
+#t-billing .foot{display:none}#bmsg{margin:4px 0}
+#t-billing .mbar{margin:10px -8px 0;border-radius:12px 12px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));bottom:0}
+}
+</style></head><body>
+<div class="container">
+
+<div id="setup" class="auth card hidden"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>Welcome to PHARMAMITRA</h2>
+<div class="steps"><span id="sd1" class="on">1 Login</span><span id="sd2">2 Pharmacy</span><span id="sd3">3 Folder</span></div>
+<div id="sp1"><p class="muted">Step 1 · Create the master (admin) login.</p>
+<div><label>Admin Username</label><input id="su"></div><br><div><label>Admin Password (at least 6 characters)</label><input type="password" id="sp"></div><br>
+<button onclick="setup()" style="width:100%">Create &amp; Continue</button><div id="se" class="err hidden">Enter a username and a password of at least 6 characters.</div><br>
+<label class="lk">📂 Restore from backup file (.json or .zip)<input type="file" accept=".json,.zip,application/json,application/zip" hidden onchange="restore(this)"></label><br><br><button type="button" class="wa" onclick="restorePen()">💾 New PC? Restore from pen drive</button></div>
+<div id="sp2" class="hidden"><p class="muted">Step 2 · Pharmacy details (optional – you can skip and add them later in Settings).</p>
+<div><label>Pharmacy Name</label><input id="su-n"></div><br><div><label>Licence / DL No</label><input id="su-dl"></div><br><div><label>Address &amp; Phone</label><input id="su-a"></div><br>
+<button onclick="setup2(false)" style="width:100%">Save &amp; Continue</button><br><br><button class="lk" onclick="setup2(true)">Skip for now</button></div>
+<div id="sp3" class="hidden"><p class="muted">Step 3 · Choose where PHARMAMITRA keeps your files (for example Documents). It creates one folder <b>PHARMAMITRA</b> with the sub folders <b>Data</b>, <b>Bills</b>, <b>Backups</b> and <b>Excel</b>.</p>
+<button onclick="setupFolder()" style="width:100%">📁 Choose location &amp; create folder</button><br><br><button class="lk" onclick="finishSetup()">Skip (files will download instead)</button></div></div>
+
+<div id="login" class="auth card hidden"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>PHARMAMITRA Login</h2>
+<div id="bio-grp" class="hidden"><button type="button" class="bio" onclick="bioUnlock()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><div class="muted" style="margin:8px 0 0">or sign in with your password <a href="#" onclick="bioRemove();return false" style="color:var(--mu)">(remove fingerprint)</a></div></div>
+<div class="fld"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none"></div>
+<div class="fld"><label>Password</label><div class="w"><input type="password" id="lp" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><button type="button" class="eye" onclick="pwEye('lp',this)" aria-label="Show or hide password">👁</button></div></div>
+<button onclick="login()" style="width:100%;margin-top:6px">Login</button><div id="le" class="err hidden">Invalid username or password.</div>
+</div>
+
+<div id="lockscr" class="hidden" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center"><div class="auth card" style="max-width:380px;width:92%;text-align:center"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>🔒 PHARMAMITRA is locked</h2><p class="muted" id="lk-u"></p><input type="password" id="lk-p" placeholder="Enter your password" onkeydown="if(event.key=='Enter')unlockNow()" style="width:100%"><br><br><button type="button" id="lk-bio" class="bio hidden" onclick="bioLock()" style="margin-bottom:10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button onclick="unlockNow()" style="width:100%">Unlock</button><div id="lk-e" class="err" style="margin-top:8px"></div><br><button class="lk" onclick="lockSwitch()">Sign in as a different user</button></div></div>
+<div id="dash" class="hidden">
+<div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logout()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
+<div class="lay">
+<div class="side">
+<button class="tb on" onclick="sw('billing',this)"><i>💳</i>Billing</button>
+<button class="tb" onclick="sw('bills',this)"><i>🧾</i>Bills</button>
+<button class="tb" onclick="sw('retb',this)"><i>🔄</i>Returns</button>
+<button class="tb" id="tb-kh" onclick="sw('khata',this)"><i>📒</i>Khata Book</button>
+<button class="tb" onclick="sw('inv',this)"><i>📦</i>Inventory</button>
+<button class="tb" onclick="sw('wo',this)"><i>🔙</i>Write-off</button>
+<button class="tb" onclick="sw('h1',this)"><i>🚨</i>H1 Register</button><button class="tb" onclick="sw('ord',this)"><i>📝</i>Order Notes</button><button class="tb" onclick="sw('low',this)"><i>📉</i>Low Stock</button>
+<button class="tb" onclick="sw('cal',this)"><i>📅</i>Calendar</button>
+<button class="tb" onclick="sw('graph',this)"><i>📈</i>Graphs</button>
+<button class="tb" onclick="sw('docs',this)"><i>👨‍⚕️</i>Doctors</button>
+<button class="tb adm" onclick="sw('users',this)"><i>👥</i>Users</button>
+<button class="tb adm" onclick="sw('set',this)"><i>⚙️</i>Settings</button>
+<button class="tb" id="tb-stor" onclick="sw('stor',this)"><i>🗄️</i>Storage</button>
+</div>
+<div class="main">
+
+<div id="t-billing" class="tc card on">
+<div class="head"><h1 id="sn"></h1><p id="l1"></p><p id="l2"></p><div class="ttl">CASH BILL</div></div>
+<div class="grid no">
+<div style="grid-column:span 1"><label>Bill No</label><input id="billno" inputmode="numeric"></div>
+<div style="grid-column:span 2"><label>Date</label><input id="date" type="date"></div>
+<div style="grid-column:span 3"><span class="lbl">Time</span><div class="tm"><select id="th"></select><span>:</span><select id="tmn"></select></div></div>
+<div style="grid-column:span 2"><label>Patient / Customer</label><input id="cname" autocomplete="off"></div>
+<div><label>Gender</label><select id="csex"><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Age</label><input id="cage" type="text" inputmode="decimal" maxlength="6" placeholder="e.g. 1.2" autocomplete="off" oninput="ageInput()" title="Years.Months: 1.2 = 1 year 2 months, 0.8 = 8 months, 1.11 = 1 year 11 months (months go up to 11). Plain 5 = 5 years. 10d = 10 days."><div id="cage-h" class="hint" style="min-height:0"></div></div>
+<div style="grid-column:span 2"><label>Phone</label><input id="cph" type="tel" autocomplete="off"></div>
+<div style="grid-column:span 3"><label id="lb-addr">Address</label><input id="caddr" autocomplete="off"></div>
+<div style="grid-column:span 3"><label>Referred By (Doctor)</label><input id="cref" list="doctorList" autocomplete="off"><datalist id="doctorList"></datalist></div>
+<div style="grid-column:span 3"><span class="lbl">Price Type</span><div class="seg"><button type="button" id="mc" aria-pressed="true">Customer</button><button type="button" id="mr" aria-pressed="false">RMP</button></div></div>
+</div>
+<div class="ibox"><div class="ic" style="grid-column:span 1"><b>Bill No</b><span id="i-no"></span></div><div class="ic" style="grid-column:span 2"><b>Date</b><span id="i-dt"></span></div><div class="ic" style="grid-column:span 3"><b>Time</b><span id="i-tm"></span></div>
+<div class="ic" style="grid-column:span 2"><b>Patient / Customer</b><span id="i-nm"></span></div><div class="ic"><b>Gender</b><span id="i-sex"></span></div><div class="ic"><b>Age</b><span id="i-age"></span></div><div class="ic" style="grid-column:span 2"><b>Phone</b><span id="i-ph"></span></div>
+<div class="ic" style="grid-column:span 6"><b>Referred By</b><span id="i-ref"></span></div></div>
+<div class="tbl"><table><thead><tr><th>#</th><th style="min-width:170px">Medicine</th><th style="width:80px;text-align:right">Qty</th><th style="width:70px;text-align:right">Sheets</th><th style="width:70px;text-align:right">Units</th><th style="min-width:90px">Mfg</th><th style="min-width:80px">Batch</th><th style="width:70px">Expiry</th><th style="width:90px;text-align:right">MRP ₹/sheet</th><th style="width:95px;text-align:right">Price ₹/sheet</th><th style="width:95px;text-align:right">Amount ₹</th><th class="no" style="width:35px"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="alerts" class="alertbox no hidden"></div>
+<div class="bar no"><button id="add" type="button">+ Add item</button></div>
+<div class="tot"><div>
+<div class="r"><span>Total MRP</span><b id="tmrp">0.00</b></div>
+<div class="r"><span>Sub Total</span><b id="sub">0.00</b></div>
+<div class="r bigr"><span>Discount ₹</span><input id="disc" type="number" min="0" value="0"></div>
+<div class="r" style="color:var(--ac);font-weight:700"><span>Total You Saved</span><span id="sav">0.00</span></div>
+<div class="r g"><span>Total Payable ₹</span><span id="grand">0.00</span></div>
+<div class="dueb no"><div id="od-row" class="r bigr red hidden"><span id="od-t"></span><label style="display:flex;gap:6px;align-items:center;white-space:nowrap;font-weight:800;font-size:18px"><input type="checkbox" id="od-inc" checked onchange="dueCalc()" style="width:26px;height:26px"> Add old due</label></div>
+<div id="pay-line" class="r g hidden"><span>Total to pay now ₹<br><small id="pay-bd"></small></span><span id="pay-v">0.00</span></div>
+<div class="r bigr"><span>Paid ₹</span><input id="paid" type="number" min="0" step="any" placeholder="Full" oninput="dueCalc()"></div>
+<div id="due-line" class="r bigr"><span>Due ₹</span><b id="due-v">0.00</b></div></div></div></div>
+<div class="foot">Thank you! Get well soon 🙏</div>
+<div class="bar no act"><button id="pdf" class="bigb" style="flex:2">💾 Save Bill</button><button class="bigb or" id="new" style="flex:1">➕ New Bill</button></div>
+<p class="muted no" id="bmsg"></p><div id="mbar" class="mbar no"><span>Bill <b id="mb-g">0</b></span><span>To pay <b id="mb-p">0</b></span><span class="md">Due <b id="mb-d">0</b></span></div>
+
+
+</div>
+
+<div id="t-bills" class="tc card"><h3>🧾 Bills <span id="hcount"></span></h3>
+<div class="bf"><input id="hq" placeholder="Search name, phone, bill no" autocomplete="off"><input id="hd" type="date" aria-label="Filter by date"></div>
+<div class="hl" id="hl"></div><p class="muted" id="bills-msg"></p></div>
+
+<div id="t-retb" class="tc card"><h3>🔄 Bill Returns &amp; Refunds</h3><p class="muted">Search the bill, search a drug inside it, set the return quantity. Stock is restored and the refund is calculated.</p>
+<div class="g3"><div><label>Bill No / Patient / Customer (search)</label><input id="rb-no" list="billList" oninput="rbLoad()" autocomplete="off"><datalist id="billList"></datalist></div><div><label>Search drug in this bill</label><input id="rb-q" oninput="rbFilter()"></div><div><label>Reason</label><select id="rb-why"><option>Customer returned</option><option>Wrong item</option><option>Damaged</option></select></div></div>
+<div class="tbl"><table><thead><tr><th>Drug</th><th>Type</th><th>Sold</th><th>Returned</th><th style="width:100px">Return Qty</th><th>Price ₹</th><th>Refund ₹</th></tr></thead><tbody id="rb-rows"></tbody></table></div>
+<div class="tot"><div><div class="r g"><span>Total Refund ₹</span><span id="rb-tot">0.00</span></div></div></div>
+<div class="bar"><button onclick="retBill()">Process Return</button></div>
+<h4>Returns Log</h4><div class="tbl"><table><thead><tr><th>Time</th><th>Bill</th><th>Drugs returned</th><th>Refund ₹</th></tr></thead><tbody id="retb-body"></tbody></table></div></div>
+
+<div id="t-khata" class="tc card"><h3>📒 Khata Book (Due / Udhaar)</h3><p class="muted">Every bill where the customer pays less than the total is added here automatically. When the same customer comes again (same phone, or same name if no phone), the old due is added to the new bill. A customer can also pay the due here without buying anything.</p>
+<div id="kh-top" class="kh-top"></div>
+<div class="g3"><div><label>Search name / phone / ID</label><input id="kh-q" oninput="khUI()" autocomplete="off"></div><div style="display:flex;align-items:flex-end"><label style="display:flex;gap:6px;align-items:center;margin:0 0 10px"><input type="checkbox" id="kh-all" onchange="khUI()" style="width:auto"> Show cleared customers too</label></div><div></div></div>
+<p id="kh-msg" style="font-weight:700;color:#16a34a;min-height:20px"></p>
+<div class="tbl"><table style="min-width:620px"><thead><tr><th>ID</th><th>Customer / family</th><th>Phone</th><th>Last entry</th><th style="text-align:right">Due ₹</th><th style="width:150px"></th></tr></thead><tbody id="kh-body"></tbody></table></div>
+<details style="margin-top:12px"><summary>➕ Add an old due by hand (from your paper khata)</summary><div class="g3" style="margin-top:8px"><div><label>Name</label><input id="kh-n" autocomplete="off"></div><div><label>Phone (optional)</label><input id="kh-p" type="tel" autocomplete="off"></div><div><label>Due ₹</label><input id="kh-a" type="number" min="1"></div></div><div class="bar"><button class="or" onclick="khAdd()">Add to Khata</button></div></details></div>
+
+<div id="t-inv" class="tc card"><h3>📦 Stock In &amp; Inventory</h3><p class="muted"><b>No. of sheets</b> = sheets (strips) ordered · <b>Units per sheet</b> = tablets in one sheet · price and % are linked (change one, the other updates) · near expiry (6 months) = yellow, expired = red.</p>
+<div class="g3"><div><label>Distributor</label><input id="p-dist" list="distList" oninput="distGst()" autocomplete="off"><datalist id="distList"></datalist><datalist id="mfgList"></datalist><datalist id="allMeds"></datalist></div><div><label>Distributor GST No</label><input id="p-gst"></div><div><label>Invoice No</label><input id="p-inv"></div></div>
+<div class="g3"><div><label>Invoice Date</label><input id="p-date" type="date"></div><div></div><div></div></div>
+<div class="tbl"><table class="fx"><thead><tr><th style="width:13%">Drug (search)</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:10%">Expiry</th><th style="width:7%">No. of sheets</th><th style="width:7%">Units / sheet</th><th style="width:7%">MRP ₹</th><th style="width:7%">Cost ₹</th><th class="cb" style="width:7%">Cust ₹</th><th class="ob" style="width:7%">RMP ₹</th><th class="cb" style="width:7%">Cust %</th><th class="ob" style="width:7%">RMP %</th><th style="width:8%">Loose ₹/tab <small>(empty = auto)</small></th><th style="width:5%">H1</th><th style="width:5%"></th></tr></thead><tbody id="p-rows"></tbody></table></div>
+<div class="bar"><button onclick="pRow()">+ Add drug</button><button class="wa" onclick="savePurchase()">Save Purchase to Stock</button></div>
+<h4>Inventory — latest invoice first</h4><div class="tbl"><table class="fx"><thead><tr><th style="width:11%">Distributor / Invoice</th><th style="width:12%">Drugs</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:9%">Expiry</th><th style="width:8%">Stock units (sheets×units)</th><th style="width:6%">MRP ₹</th><th style="width:6%">Cost ₹</th><th class="cb" style="width:6%">Cust ₹</th><th class="ob" style="width:6%">RMP ₹</th><th class="cb" style="width:6%">Cust %</th><th class="ob" style="width:6%">RMP %</th><th style="width:9%">Loose ₹/tab <small>(auto = MRP ÷ units)</small></th><th style="width:4%"></th></tr></thead><tbody id="inv-body"></tbody></table></div></div>
+
+<div id="t-wo" class="tc card"><h3>🔙 Return to Distributor / Write-off</h3><p class="muted">Pick the drug, then the exact batch (distributor and invoice are shown).</p>
+<div class="g3"><div><label>Drug (search)</label><input id="w-name" list="allMeds" oninput="woBatches()" autocomplete="off"></div><div><label>Batch</label><select id="w-batch"></select></div><div><label>Units</label><input id="w-q" type="number" min="1" value="1"></div></div>
+<div class="g3"><div><label>Reason</label><select id="w-why"><option>Expired</option><option>Damaged</option><option>Return to distributor</option></select></div><div><label>Credit Note No (optional)</label><input id="w-cn"></div><div></div></div>
+<button class="or" onclick="writeOff()">Save</button><h4>Log</h4><div class="tbl"><table style="min-width:800px"><thead><tr><th>Time</th><th>Drug</th><th>Batch</th><th>Mfg</th><th>Distributor</th><th>Invoice</th><th>Units</th><th>Reason</th><th>Credit Note</th></tr></thead><tbody id="wo-body"></tbody></table></div></div>
+
+<div id="t-graph" class="tc card"><h3>📈 Sales Graphs</h3><div class="g3"><select id="g-p" onchange="graph()"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last 12 months (monthly)</option><option value="0">All time</option></select><div></div><div></div></div>
+<div id="g-kpi" class="g3"></div><h4>Revenue</h4><div id="g-bar"></div>
+<div class="g2"><div><h4>Top medicines (revenue)</h4><div id="g-top"></div></div><div><h4>Customer vs RMP</h4><div id="g-mode"></div></div></div></div>
+
+<div id="t-h1" class="tc card"><h3 style="color:#dc2626">🚨 Schedule H1 Register</h3><p class="muted">Every H1 sale is logged automatically (patient and doctor are required).</p>
+<div class="tbl"><table><thead><tr><th>Date &amp; Time</th><th>Bill</th><th>Patient</th><th>Patient address</th><th>Doctor</th><th>Medicine</th><th>Mfg</th><th>Batch</th><th>Units</th></tr></thead><tbody id="h1-body"></tbody></table></div></div>
+
+<div id="t-cal" class="tc card"><h3>📅 Calendar &amp; Summary Reports</h3><p class="muted">Click a day to see its bills. Summary PDFs are saved in <b>C:\PHARMAMITRA\PDF</b> (Daily · Weekly · Monthly) - one file per day / week / month, saving again replaces it. Weeks: Week 1 = days 1–7, Week 2 = 8–14, Week 3 = 15–21, Week 4 = 22 to month end.</p>
+<div class="calnav"><button onclick="calGo(-1)">◀</button><b id="cal-t"></b><button onclick="calGo(1)">▶</button><button class="lk" onclick="calToday()">Today</button><button class="lk" onclick="PM_open('PDF')">📂 Open PDF folder</button></div>
+<div id="cal-g" class="calg"></div>
+<h4>Weekly &amp; Monthly summary PDF (for the month shown above)</h4><div id="cal-w" class="bar" style="margin:0 0 6px"></div>
+<div id="cal-msg" class="muted"></div>
+<div id="cal-day"></div></div>
+
+<div id="t-docs" class="tc card"><h3>Doctor Directory</h3>
+<div class="g3"><div><label>Name</label><input id="d-n"></div><div><label>Designation</label><input id="d-d"></div><div><label>Phone</label><input id="d-p" type="tel"></div></div>
+<button onclick="addDoc()">Add Doctor</button><div class="tbl"><table><thead><tr><th>Name</th><th>Designation</th><th>Phone</th><th></th></tr></thead><tbody id="doc-body"></tbody></table></div></div>
+
+<div id="t-ord" class="tc card"><h3>📝 Order Notes <span id="ordc"></span></h3><p class="muted">Made automatically from your stock: <b>low stock</b>, <b>near expiry</b> (within 6 months) and <b>expired</b> medicines. Nothing to type. It updates after every bill, purchase and write-off.</p><div id="ordl"></div>
+<div class="bar"><button onclick="orderPDF()">📄 Save order list as PDF</button><button class="or" onclick="PM.openRoot('Orders')">📁 Open Orders folder</button></div></div>
+<div id="t-low" class="tc card"><h3>📉 Low Stock <span id="lowc"></span></h3><p class="muted">Medicines with <b><span id="lowlim">5</span> sheets or fewer</b> left (the limit is set in Settings).</p><div id="lowl"></div>
+<div class="bar"><button onclick="lowPDF()">📄 Save low-stock list as PDF</button></div></div>
+<div id="t-users" class="tc card"><h3>Staff Accounts</h3>
+<div style="border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><h4 style="margin:0">🔑 My login (admin)</h4><p class="muted" style="margin:2px 0 0">Username: <b id="cu-show"></b></p></div><button onclick="pwOpen()">Change my username / password</button></div>
+<h4 style="margin:4px 0">Add a worker</h4>
+<div class="g3"><input id="w-u" placeholder="Worker username"><input id="w-p" type="password" placeholder="Worker password (6+ characters)"><button onclick="addWorker()">Add Worker</button></div>
+<div class="tbl"><table><thead><tr><th>Username</th><th>Role</th><th></th></tr></thead><tbody id="usr-body"></tbody></table></div></div>
+
+<div id="t-stor" class="tc card"><h3>🗄️ Storage · Backup &amp; your data</h3>
+<p class="muted">PHARMAMITRA works completely offline. Everything is kept on this computer in <b id="st-root"></b>. <span id="fs"></span></p>
+<div class="stg">
+<div class="stc big"><h4>💾 Copy everything to a pen drive</h4><p class="muted">A full copy of ALL your data (bills, stock, reports, PDFs, backups) in one go. Plug in the pen drive, press the button and choose it. The next time only new or changed files are copied, so it is quick.</p><button class="wa" onclick="copyAllUI()">💾 Copy all data to pen drive</button><div id="cp-msg" class="muted" style="margin-top:6px"></div><div id="pen-last" class="muted"></div></div>
+<div class="stc big" id="mob-st" style="display:none"><h4>📱 Pen drive (OTG) – Android</h4><p class="muted">Data is kept inside this phone (IndexedDB). To move it: press <b>Save / Share Master Backup</b>, choose <b>Files</b> and select the pen drive (it makes <b>PHARMAMITRA_Full_date_time.zip</b> with the PHARMAMITRA_Copy folders, and a .json). Every copy has a new name, so nothing is overwritten. On the other device use <b>Restore from backup file</b>. If both devices were changed, the program asks which copy to keep and saves a safety copy first.</p><div class="bar" style="flex-wrap:wrap"><button class="wa" onclick="shareMaster()">📦 Save / Share Master Backup (zip + json)</button><button onclick="shareBk(false)">📤 JSON only</button><button class="lk" onclick="undoRestore()">↩ Undo last restore</button></div><div id="mob-msg" class="muted" style="margin-top:6px;font-weight:700"></div><div id="rev-info" class="muted"></div></div>
+<div class="stc"><h4>🛟 Backup now (press at the end of the day)</h4><p class="muted">The program already saves your data after <b>every bill and stock change</b> and makes the summary PDFs a few seconds later. Press this button at the end of the day to be sure. It saves the full JSON backup, the Daily / Weekly / Monthly Records, the 3 summary PDFs <b>and an Excel file</b>.</p><button onclick="downloadBk()">⬇ Backup now (JSON + PDF + Excel)</button><div id="bk2" class="muted" style="margin-top:6px;font-weight:700"></div><div id="auto-st" class="muted" style="margin-top:2px"></div></div>
+</div>
+<div class="stg adm">
+<div class="stc" style="grid-column:1/-1"><h4>♻ Restore – bring old data back</h4><p class="muted">Use this on a new computer, or if the data on this computer is damaged. <b>It replaces ALL data on this computer.</b> A safety copy of the current data is saved first, and you are asked to confirm before anything changes.</p>
+<ol class="muted" style="margin:4px 0 8px 18px;padding:0;line-height:1.55">
+<li><b>From the pen drive (easiest):</b> plug it in, press the first button and choose the pen drive (for example <b>E:</b>). The program finds the folder <b>PHARMAMITRA_Copy</b> by itself – you do not have to select any file.</li>
+<li><b>From this computer's own backups:</b> press the second button. You see a list by date (newest first). Click <b>Restore</b> next to the day you want.</li>
+<li><b>From a file:</b> press the third button and choose <b>PHARMAMITRA_Full_&lt;date&gt;.json</b> (inside <i>PHARMAMITRA_Copy</i> on the pen drive) or <b>PHARMAMITRA_Backup_&lt;date&gt;.json</b> (inside <i>C:\PHARMAMITRA\Backups\Daily</i>). Always take the newest date.</li></ol>
+<div class="bar" style="margin:0"><button class="or" onclick="restorePen()">💾 1. Restore from pen drive</button><button onclick="restoreList()">🗓 2. Restore from this computer – choose a date</button><button class="lk" onclick="restoreBrowse()">📂 3. Browse for a backup file…</button></div></div>
+</div>
+<div class="stg adm">
+<div class="stc"><h4>📁 Open folders</h4><div class="bar" style="margin:0"><button onclick="pickFolder()">📁 Data folder</button><button onclick="PM_open('Bills')">🧾 Bills</button><button onclick="PM_open('Records')">📂 Records</button><button onclick="PM_open('PDF')">📄 PDF</button><button onclick="PM_open('Excel')">📊 Excel</button><button onclick="PM_open('Backups')">🛟 Backups</button><button onclick="PM_open('Logs')">📝 Logs</button></div></div>
+<div class="stc"><h4>🔄 Rebuild the period files</h4><p class="muted">Rewrites the Daily / Weekly / Monthly Records files from your data.</p><button class="wa" onclick="rebuildRecords()">🔄 Rebuild now</button><div id="rbm" class="muted"></div></div>
+</div>
+<h4>How your data is saved (in small pieces)</h4>
+<p class="muted">Your data is not one big file. It is saved in small files, and after every change only the piece that changed is rewritten. A problem in one month can never damage another month, and a new day only ever writes its own files – older days are never touched.</p>
+<div class="tbl"><table class="ftab"><thead><tr><th style="width:34%">File</th><th>What is inside</th></tr></thead><tbody>
+<tr><td><b>Data\core.json</b></td><td>logins, pharmacy details, doctors, settings</td></tr>
+<tr><td><b>Data\stock.json</b></td><td>stock and purchases</td></tr>
+<tr><td><b>Data\Months\2026-11.json</b></td><td>all bills, returns, write-offs and H1 entries of that month (one file per month)</td></tr>
+<tr><td><b>Data\Prev\…</b></td><td>the previous version of each of the files above (a safety net)</td></tr>
+<tr><td><b>Backups\Daily · Weekly · Monthly</b></td><td>a full copy of ALL data, one file per day / week / month (kept after every change). This is what Restore uses.</td></tr>
+<tr><td><b>Records\Daily · Weekly · Monthly</b></td><td>only that day's / week's / month's bills, returns, write-offs and H1 entries (.json)</td></tr>
+<tr><td><b>PDF\Daily · Weekly · Monthly</b></td><td>summary PDFs – made automatically about 20 seconds after a bill, and by <i>Backup now</i></td></tr>
+<tr><td><b>Excel</b></td><td>one Excel file with bills, stock, purchases, returns, write-offs and the H1 register – made by <i>Backup now</i></td></tr>
+<tr><td><b>Bills · Orders</b></td><td>one PDF per bill, order lists</td></tr>
+<tr><td><b>Logs\app_log.txt</b></td><td>if a PNG, PDF or Excel step fails, the reason is written here</td></tr>
+</tbody></table></div></div>
+
+<div id="t-set" class="tc card"><h3>Pharmacy Details &amp; Settings</h3>
+<div class="g2"><div><label>Pharmacy Name</label><input id="st-n" placeholder="optional"></div><div><label>Licence line</label><input id="st-dl"></div></div>
+<div style="margin-bottom:12px"><label>Address &amp; Contact</label><input id="st-a"></div><div style="margin:12px 0"><label>Low-stock alert limit (sheets / packs)</label><input id="st-low" type="number" min="0" style="max-width:160px"><div class="muted">While billing, a warning shows when a medicine has this many sheets (or fewer) left, so you can write it in your order notebook. Default 5.</div></div><div style="margin:12px 0"><label>Auto-lock when nobody touches the computer</label><select id="st-lock" onchange="setLock()" style="max-width:220px"><option value="0">Never</option><option value="1">After 1 minute</option><option value="2">After 2 minutes</option><option value="5">After 5 minutes</option><option value="10">After 10 minutes</option><option value="15">After 15 minutes</option><option value="30">After 30 minutes</option></select><div class="muted">The screen locks and the password is needed to open it again. The bill you were making stays as it is. You can also press the Lock button or Ctrl+L.</div></div><div style="margin:12px 0"><label>Which batch is sold first (billing)</label><select id="st-fifo" onchange="setFifo()" style="max-width:420px"><option value="exp">Earliest expiry first, then oldest purchase (recommended)</option><option value="buy">Oldest purchase first (strict first-in-first-out)</option></select><div class="muted">The Mfg, Batch and Expiry columns in billing fill by themselves with the batch chosen by this rule. If the quantity is more than one batch has, the next batch is added automatically.</div></div><button onclick="saveSet()">Save Settings</button>
+<h4 style="color:#dc2626">🧹 Fresh start (when testing is finished)</h4><p class="muted">Before anything is deleted, a full safety backup <b>PHARMAMITRA_BeforeWipe_….json</b> is saved in the Backups folder. Bill numbers start again from 1. Logins, doctors and pharmacy details are kept. The Records, PDF and Bills files are emptied too.</p>
+<div class="g3"><div><label>Type DELETE (capital letters) to unlock the buttons</label><input id="wp" autocomplete="off" oninput="wpLock()"></div><div></div><div></div></div>
+<div class="bar" style="margin:0 0 6px"><button class="dg wpb" disabled onclick="wipe(false)">Delete all bills, returns, write-offs &amp; H1 register (keep stock)</button><button class="dg wpb" disabled onclick="wipe(true)">Delete EVERYTHING incl. stock &amp; purchases</button></div><div id="wpm" class="muted"></div></div>
+
+</div></div></div></div>
+
+
+<div id="pwm" class="modal hidden" onkeydown="if(event.key=='Escape')pwClose()"><div class="mbox">
+<h3 id="pw-t">🔑 My account</h3><p class="muted" id="pw-who"></p>
+<div class="fld" id="pw-su"><label>Username</label><div class="w"><input id="pw-u" autocomplete="off" onkeydown="if(event.key=='Enter')pwSave()"></div></div>
+<div class="fld" id="pw-sc"><label>Current password <span style="font-weight:400;color:var(--mu)">(to confirm it is you)</span></label><div class="w"><input id="pw-cur" type="password" autocomplete="off" onkeydown="if(event.key=='Enter')pwSave()"><button type="button" class="eye" onclick="pwEye('pw-cur',this)" title="Show / hide">👁</button></div></div>
+<div class="fld"><label id="pw-nl">New password <span style="font-weight:400;color:var(--mu)">(leave empty to keep the old one)</span></label><div class="w"><input id="pw-new" type="password" autocomplete="off" oninput="pwCheck()" onkeydown="if(event.key=='Enter')pwSave()"><button type="button" class="eye" onclick="pwEye('pw-new',this)" title="Show / hide">👁</button></div><div class="sbar"><i id="pw-bar"></i></div><div class="hint" id="pw-str">At least 6 characters. Letters and numbers together are stronger.</div></div>
+<div class="fld"><label>Repeat new password</label><div class="w"><input id="pw-new2" type="password" autocomplete="off" oninput="pwCheck()" onkeydown="if(event.key=='Enter')pwSave()"><button type="button" class="eye" onclick="pwEye('pw-new2',this)" title="Show / hide">👁</button></div><div class="hint" id="pw-mt"></div></div>
+<div id="pw-msg" class="pmsg"></div>
+<div class="bar" style="margin:0"><button id="pw-ok" class="wa" onclick="pwSave()">✔ Save</button><button class="lk" onclick="pwClose()">Cancel</button></div>
+</div></div>
+<div id="rlm" class="modal hidden" onkeydown="if(event.key=='Escape')$('rlm').classList.add('hidden')"><div class="mbox" style="width:min(640px,96vw)"><h3>🗓 Choose the backup to restore</h3><p class="muted">Newest first. Pick the day you want to go back to. Nothing changes until you confirm on the next screen.</p><div id="rl-body"></div><div class="bar" style="margin:10px 0 0"><button class="lk" onclick="$('rlm').classList.add('hidden')">Close</button></div></div></div>
+<div id="khm" class="modal hidden" onkeydown="if(event.key=='Escape')$('khm').classList.add('hidden')"><div class="mbox" style="width:min(520px,96vw)"><h3 id="kh-h"></h3><p class="muted" id="kh-sub"></p><div class="g3" style="grid-template-columns:1fr 1fr"><div><label>Amount ₹</label><input id="kh-amt" type="number" min="1" step="any"></div><div><label>Paid by (family member)</label><input id="kh-by" autocomplete="off" placeholder="who paid"></div><div style="grid-column:span 2"><label>Note (optional)</label><input id="kh-note" autocomplete="off"></div></div><div id="kh-e" class="err" style="min-height:18px"></div><div class="bar" style="margin:6px 0"><button class="wa" onclick="khPay(false)">✔ Receive payment</button><button class="or" onclick="khPay(true)">Waive (forgive)</button><button class="lk" onclick="$('khm').classList.add('hidden')">Close</button></div><h4>History</h4><div id="kh-hist"></div></div></div>
+<datalist id="meds"></datalist><div id="toast" class="toast no hidden"></div>
+<script>
+document.addEventListener('wheel',e=>{const a=document.activeElement;if(a&&a.type=='number'&&e.target===a)a.blur()},{passive:true});
+const $=i=>document.getElementById(i),K='PM1',SK='PM_SESSION';
+const DESK=!!window.PM;
+let MEM=null,IDBH=null;
+/* Android / browser: the whole DB lives in IndexedDB; MEM is the in-memory copy that keeps rawGet/rawSet synchronous */
+async function hydrate(){if(DESK)return;
+ try{IDBH=await new Promise((ok,no)=>{const r=indexedDB.open('pharmamitra',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('safety'))d.createObjectStore('safety')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  MEM=await new Promise(ok=>{const q=IDBH.transaction('kv').objectStore('kv').get(K);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){IDBH=null}
+ if(MEM==null){try{MEM=localStorage.getItem(K);if(MEM&&IDBH)idbPut(MEM)}catch(e){}}   /* first start after update: move the old localStorage data into IndexedDB */
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+function idbPut(x){if(!IDBH)return false;try{IDBH.transaction('kv','readwrite').objectStore('kv').put(x,K);return true}catch(e){return false}}
+function rawGet(){if(DESK){try{const t=PM.loadSync();if(t){const o=JSON.parse(t);return JSON.stringify(o.data||o)}}catch(e){}}return MEM}
+function rawSet(x){if(DESK){PM.saveSync('{"app":"pharmacy","v":12,"at":"'+new Date().toISOString()+'","data":'+x+'}');return}
+ MEM=x;if(!idbPut(x)){try{localStorage.setItem(K,x)}catch(e){}}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>(n<10?'0':'')+n,f=n=>(Math.round(n*100)/100).toFixed(2);
+/* LOOSE TABLETS: up to HALF a sheet = MRP per tablet (or the loose price typed in Inventory); more than half = our special price per tablet. Always rounded UP to the next rupee. */
+const looseAmt=(un,p,pk,mrp,lp)=>{if(un<=0)return 0;const rate=un<=Math.floor(pk/2)?(lp>0?lp:mrp/pk):p/pk;return cl(un*rate)};
+const lamt=x=>x.amt!=null?x.amt:x.p*x.q,cl=n=>Math.ceil(Math.round(n*100)/100); /* cl = loose-tablet round-off: ANY paise goes up to the next rupee (14.10 -> 15), no MRP cap */
+const dmy=s=>{const p=(s||'').split('-');return p.length==3?p[2]+'-'+p[1]+'-'+p[0]:s};
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date()),lim6=()=>{const d=new Date();d.setMonth(d.getMonth()+6);return ds(d)};
+const xs=i=>i.exp<today()?'e':i.exp<=lim6()?'n':'';
+const byExp=(a,b)=>a.exp<b.exp?-1:1;
+/* which batch is sold first: 'exp' = earliest expiry first, then oldest purchase (default, safest) | 'buy' = oldest purchase first (strict first-in-first-out) */
+const byFifo=(a,b)=>{const t=(a.id||0)-(b.id||0),S=(DB&&DB.settings)||{};if(S.fifo=='buy')return t||(a.exp<b.exp?-1:a.exp>b.exp?1:0);return a.exp<b.exp?-1:a.exp>b.exp?1:t};
+const expF=e=>e?String(e).slice(5,7)+'/'+String(e).slice(0,4):'-';
+let DB,me=null,mode='c',loadedNo=null,rows;
+
+function load(){let d=null;try{d=JSON.parse(rawGet())}catch(e){}
+ if(!d)d={users:[],settings:{name:'',dl:'',addr:''},inv:[],sales:[],rets:[],wo:[],h1:[],docs:[],bk:{last:null,n:0},last:0};
+ {const om=d.meta||{};d.meta={rev:om.rev||1,baseRev:om.baseRev!=null?om.baseRev:0,device:DESK?'pc':'mobile',updatedAt:om.updatedAt||''}}
+ d.purch=d.purch||[];d.dues=d.dues||[];d.kids=d.kids||{};d.dists=d.dists||{};d.seed2=1;d.docs=d.docs||[];d.settings=d.settings||{name:'',dl:'',addr:''};
+ DB=d}
+function save(){DB.meta.rev++;DB.meta.updatedAt=new Date().toISOString();DB.meta.device=DESK?'pc':'mobile';rawSet(JSON.stringify(DB));DB.bk.n++;badge();clearTimeout(tmr);tmr=setTimeout(()=>writeFolder(false),1500)}
+let tmr;
+async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ph:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'x'+btoa(unescape(encodeURIComponent(s)))}}
+
+/* ---------- auth ---------- */
+let locked=false,lastAct=Date.now(),lkTries=0,lkUntil=0;
+const isAdm=()=>!!me&&me.role=='admin';
+const lockMin=()=>{const v=DB&&DB.settings?DB.settings.lock:undefined;return v===undefined?5:v};
+function lockNow(){if(!me||locked)return;try{pwClose()}catch(e){}locked=true;$('dash').inert=true;$('lk-u').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;$('lk-p').value='';$('lk-e').textContent='';$('lockscr').classList.remove('hidden');bioShowLock();setTimeout(()=>{if(!bioOn())$('lk-p').focus()},50)}
+async function unlockNow(){if(!me)return;if(Date.now()<lkUntil){$('lk-e').textContent='Too many wrong tries. Wait '+Math.ceil((lkUntil-Date.now())/1000)+' seconds.';return}
+ const h=await H($('lk-p').value.trim());
+ if(h==me.h){locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
+ else{lkTries++;$('lk-p').value='';if(lkTries>=5){lkTries=0;lkUntil=Date.now()+30000;$('lk-e').textContent='Too many wrong tries. Wait 30 seconds.'}else $('lk-e').textContent='Wrong password.'}}
+function lockSwitch(){logout()}
+['mousemove','mousedown','keydown','wheel','touchstart'].forEach(e=>document.addEventListener(e,()=>{if(!locked)lastAct=Date.now()},true));
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()=='l'){e.preventDefault();lockNow()}});
+setInterval(()=>{const m=lockMin();if(me&&!locked&&m>0&&Date.now()-lastAct>m*60000)lockNow()},10000);
+function setFifo(){if(!isAdm())return;DB.settings=Object.assign({},DB.settings,{fifo:$('st-fifo').value});save();calc();alert('Saved.')}
+function setLock(){if(!isAdm())return;DB.settings=Object.assign({},DB.settings,{lock:parseInt($('st-lock').value)});save();alert('Auto-lock saved.')}
+function init(){const th=$('th'),tmn=$('tmn');th.innerHTML=tmn.innerHTML='';
+ for(let h=0;h<24;h++)th.add(new Option(pad(h)));for(let m=0;m<60;m++)tmn.add(new Option(pad(m)));
+ rows=$('rows');load();shop();badge();
+ ['dash','setup','login'].forEach(i=>$(i).classList.add('hidden'));
+ if(!DB.users.length){$('setup').classList.remove('hidden');stp(1);return}
+ localStorage.removeItem(SK);me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;$('login').classList.remove('hidden');bioShow();setTimeout(()=>{try{if(!bioOn())$('lu').focus()}catch(e){}},50)}
+function stp(n){[1,2,3].forEach(i=>{$('sp'+i).classList.toggle('hidden',i!=n);$('sd'+i).classList.toggle('on',i==n)})}
+async function setup(){const u=$('su').value.trim(),p=$('sp').value.trim();if(!u||p.length<6){$('se').classList.remove('hidden');return}
+ DB.users.push({u,h:await H(p),role:'admin'});save();stp(2)}
+function setup2(skip){if(!skip){DB.settings={name:$('su-n').value.trim(),dl:$('su-dl').value.trim(),addr:$('su-a').value.trim()};save();shop()}if(DESK)finishSetup();else stp(3)}
+async function setupFolder(){const r=await makeRoot();if(r)finishSetup()}
+function finishSetup(){me=DB.users[0];lastAct=Date.now();dash()}
+let lgTries=0,lgUntil=0;
+async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wrong tries. Wait '+Math.ceil((lgUntil-Date.now())/1000)+' seconds.';$('le').classList.remove('hidden');return}
+ const u=$('lu').value.trim(),h=await H($('lp').value.trim()),x=DB.users.find(y=>y.u==u&&y.h==h);
+ if(!x){lgTries++;$('lp').value='';if(lgTries>=5){lgTries=0;lgUntil=Date.now()+30000;$('le').textContent='Too many wrong tries. Wait 30 seconds.'}else $('le').textContent='Invalid username or password.'}else lgTries=0;
+ if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
+function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;localStorage.removeItem(SK);init()}
+function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
+ $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
+ const ad=me.role=='admin';$('role').textContent=(ad?'Admin: ':'Worker: ')+me.u;
+ document.querySelectorAll('.adm').forEach(e=>e.style.display=ad?'':'none');
+ sw('billing',document.querySelector('.tb'));refreshAll();fresh();updateLastBillDisp();fsUI();stUI()}
+function sw(t,b){if((t=='set'||t=='users')&&!isAdm())return;window.scrollTo(0,0);document.querySelectorAll('.tc').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.tb').forEach(e=>e.classList.remove('on'));$('t-'+t).classList.add('on');if(t=='graph')graph();if(t=='cal')calUI();if(t=='stor')stUI();if(t=='khata')khUI();if(t=='bills')renderH();if(b){b.classList.add('on');try{const sd=b.parentNode;sd.scrollTo({left:b.offsetLeft-sd.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}catch(e){}}}
+function goStor(){sw('stor',$('tb-stor'))}
+function refreshAll(){khUI();invUI();h1UI();retUI();docUI();usrUI();meds();renderH();updateLastBillDisp();orderUI();calUI();renderAlerts()}
+
+/* ---------- backup / restore ---------- */
+function snap(h){const D=h?Object.assign({},DB,{meta:Object.assign({},DB.meta,{baseRev:DB.meta.rev})}):DB;return JSON.stringify({app:'pharmacy',v:12,at:new Date().toISOString(),data:D})}
+function markHandoff(){DB.meta.baseRev=DB.meta.rev;rawSet(JSON.stringify(DB))}   /* called only AFTER a backup/pen-drive file was really written */
+const hhmmss=()=>{const d=new Date();return pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())}
+/* ===== PHARMAMITRA_Copy master bundle (Android): chunk split / join, ZIP writer and reader ===== */
+const MONTH_KEYS=['sales','rets','wo','h1'],CORE_SKIP=['inv','purch'].concat(MONTH_KEYS);
+function ymOf(x){const t=String((x&&(x.date||x.d||x.dt||x.t))||'');let m=t.match(/(\d{4})-(\d{2})-\d{2}/);if(m)return m[1]+'-'+m[2];m=t.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);if(m)return m[3]+'-'+(m[2].length<2?'0':'')+m[2];return'undated'}
+function splitChunks(db){const out={},core={};Object.keys(db).forEach(k=>{if(!CORE_SKIP.includes(k))core[k]=db[k]});
+ out['core.json']=JSON.stringify(core);out['stock.json']=JSON.stringify({inv:db.inv||[],purch:db.purch||[]});const mo={};
+ MONTH_KEYS.forEach(key=>(db[key]||[]).forEach(x=>{const m=ymOf(x);(mo[m]=mo[m]||{sales:[],rets:[],wo:[],h1:[]})[key].push(x)}));
+ Object.keys(mo).forEach(m=>out['Months/'+m+'.json']=JSON.stringify(mo[m]));return out}
+function joinChunks(P){const db=JSON.parse(P['core.json']),st=JSON.parse(P['stock.json']);db.inv=st.inv||[];db.purch=st.purch||[];MONTH_KEYS.forEach(k=>db[k]=[]);
+ Object.keys(P).filter(f=>f.startsWith('Months/')).sort().reverse().forEach(f=>{const m=JSON.parse(P[f]);MONTH_KEYS.forEach(k=>{if(Array.isArray(m[k]))db[k].push(...m[k])})});return db}
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){const te=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF,tm=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF;
+ files.forEach(f=>{const nb=te.encode(f.name),db=typeof f.data=='string'?te.encode(f.data):(f.data||new Uint8Array(0)),crc=crc32(db),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,crc,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,db);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length});
+ let cs=0;cd.forEach(x=>cs+=x.length);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
+async function unzipAll(ab){const dv=new DataView(ab),u8=new Uint8Array(ab);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},td=new TextDecoder();
+ for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=td.decode(u8.subarray(p+46,p+46+nl)).replace(/\\/g,'/');
+  const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(ds,ds+cs);
+  if(!name.endsWith('/')){if(m===0)out[name]=raw;else if(m===8){const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));out[name]=new Uint8Array(await new Response(s).arrayBuffer())}}
+  p+=46+nl+el+cl}return out}
+function dbFromZipMap(z){const td=new TextDecoder(),ks=Object.keys(z),core=ks.find(k=>/(^|\/)Data\/core\.json$/.test(k));
+ if(core){const pre=core.slice(0,-9),P={};ks.forEach(k=>{if(k.startsWith(pre)){const r=k.slice(pre.length);if(r=='core.json'||r=='stock.json'||/^Months\/[^\/]+\.json$/.test(r))P[r]=td.decode(z[k])}});if(P['core.json']&&P['stock.json'])return joinChunks(P)}
+ const fk=ks.filter(k=>/PHARMAMITRA_(Full|Backup)_[^\/]*\.json$/.test(k)).sort().pop();if(fk){const o=JSON.parse(td.decode(z[fk]));return o.data||o}
+ throw new Error('nodata')}
+async function readBackupFile(fl){if(/\.zip$/i.test(fl.name))return dbFromZipMap(await unzipAll(await fl.arrayBuffer()));const o=JSON.parse(await fl.text());return o.data||o}
+/* same folder layout the Windows program writes into PHARMAMITRA_Copy */
+function masterFiles(D,fullText){const R='PHARMAMITRA_Copy/',F=[],p2=n=>(n<10?'0':'')+n,d=new Date(),y=d.getFullYear(),m=p2(d.getMonth()+1),day=d.getDate(),w=day<=7?1:day<=14?2:day<=21?3:4,last=new Date(y,d.getMonth()+1,0).getDate(),a=(w-1)*7+1,b=w==4?last:w*7;
+ ['Data/Months','Data/Prev','Backups/Daily','Backups/Weekly','Backups/Monthly','Bills','Records/Daily','Records/Weekly','Records/Monthly','PDF/Daily','PDF/Weekly','PDF/Monthly','Orders','Excel','Logs'].forEach(x=>F.push({name:R+x+'/'}));
+ const P=splitChunks(D);Object.keys(P).forEach(k=>F.push({name:R+'Data/'+k,data:P[k]}));
+ F.push({name:R+'Backups/Daily/PHARMAMITRA_Backup_'+y+'-'+m+'-'+p2(day)+'.json',data:fullText},{name:R+'Backups/Weekly/PHARMAMITRA_Backup_'+y+'-'+m+'_Week'+w+'_days_'+p2(a)+'-'+p2(b)+'.json',data:fullText},{name:R+'Backups/Monthly/PHARMAMITRA_Backup_'+y+'-'+m+'.json',data:fullText});
+ F.push({name:R+'PHARMAMITRA_Full_'+today()+'.json',data:fullText});
+ F.push({name:R+'HOW_TO_RESTORE.txt',data:'PHARMAMITRA master copy (made on the phone)\r\n\r\nPhone: Storage > Restore from backup file > choose the .zip or .json.\r\nComputer: Storage > Restore from pen drive (choose the pen drive or this PHARMAMITRA_Copy folder) or Browse for a backup file (.json or .zip).\r\nUse only ONE device at a time and always make a new copy before you switch devices.\r\n'});
+ return F}
+
+const metaSum=d=>{const s=d.sales||[],last=s.map(b=>b.date).sort().pop(),kb=Math.round((d.dues||[]).reduce((t,e)=>t+(e.type=='due'?e.amt:-e.amt),0)*100)/100,m=d.meta||{};
+ return'Device: '+(m.device||'unknown')+'\nRevision: '+(m.rev||'-')+'\nSaved: '+(m.updatedAt?new Date(m.updatedAt).toLocaleString('en-IN'):'-')+'\nBills: '+s.length+'\nLatest bill: '+(last?dmy(last):'-')+'\nKhata due total: ₹'+f(kb)};
+function askConflict(loc,inc,label){return new Promise(res=>{const m=document.createElement('div');m.className='modal';
+ m.innerHTML='<div class="mbox" style="width:min(640px,96vw)"><h3>⚠ Both copies were changed</h3><p>This device has changes that are not in the backup, and the backup is not the version this device started from. Nothing is replaced until you choose.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><div style="flex:1;min-width:230px;border:2px solid #0284c7;border-radius:10px;padding:8px"><b>THIS DEVICE (local)</b><pre style="white-space:pre-wrap;margin:4px 0">'+esc(loc)+'</pre></div><div style="flex:1;min-width:230px;border:2px solid #ea580c;border-radius:10px;padding:8px"><b>BACKUP (incoming)</b><br><small>'+esc(label||'')+'</small><pre style="white-space:pre-wrap;margin:4px 0">'+esc(inc)+'</pre></div></div><div class="bar" style="flex-wrap:wrap;margin-top:8px"><button class="or" data-a="incoming">Keep Incoming Backup</button><button class="wa" data-a="local">Keep Local Data</button><button class="lk" data-a="cancel">Cancel</button></div></div>';
+ m.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a){m.remove();res(a)}};document.body.appendChild(m)})}
+function idbSafety(nm,text){return new Promise(ok=>{if(!IDBH)return ok(false);try{const tx=IDBH.transaction('safety','readwrite'),s=tx.objectStore('safety');s.put(text,nm);const q=s.getAllKeys();q.onsuccess=()=>{const k=q.result.sort();k.slice(0,Math.max(0,k.length-5)).forEach(x=>s.delete(x))};tx.oncomplete=()=>ok(true);tx.onerror=tx.onabort=()=>ok(false)}catch(e){ok(false)}})}
+function idbSafetyLast(){return new Promise(ok=>{if(!IDBH)return ok(null);try{const s=IDBH.transaction('safety').objectStore('safety'),q=s.getAllKeys();q.onsuccess=()=>{const k=q.result.filter(n=>/Before/.test(n)).sort();if(!k.length)return ok(null);const g=s.get(k[k.length-1]);g.onsuccess=()=>ok({name:k[k.length-1],text:g.result});g.onerror=()=>ok(null)};q.onerror=()=>ok(null)}catch(e){ok(null)}})}
+/* Safety copy BEFORE anything is overwritten. PC: file in Backups\ (restore is cancelled if it fails). Phone: inside the app (IndexedDB) + a file through the share sheet. */
+async function safetyCopy(kind,text){const nm='PHARMAMITRA_'+(DESK?'':'Safety')+kind+'_'+today()+'_'+hhmmss()+'.json';
+ if(DESK){let ok=false;try{ok=await PM.put('Backups',nm,text)}catch(e){}if(!ok){alert('The safety copy could not be saved, so NOTHING was changed.');return false}return nm}
+ const slot=await idbSafety(nm,text);let sh='';try{sh=await saveOut('Backups',nm,text,'application/json')}catch(e){sh='Not saved'}
+ if(!slot&&/^(Not saved|Cancelled)/.test(sh)){alert('The safety copy could not be saved, so NOTHING was changed.');return false}
+ if(/^(Not saved|Cancelled)/.test(sh))alert('Warning: the safety file was not saved to the phone storage. A copy is kept inside the app (Storage > Undo last restore).');
+ return nm}
+const snapOf=d=>JSON.stringify({app:'pharmacy',v:12,at:new Date().toISOString(),data:d});
+/* Decision rules. LOC = this device, IN = the backup being restored. Returns {go,mo} (mo = new meta after applying). */
+async function syncGuard(d,label){const L=DB.meta,I=d.meta||{},R=I.rev||0;
+ if(!DB.users||!DB.users.length)return{go:true,mo:{rev:R||1,baseRev:R||1}};                       /* 1. empty device */
+ const clean=L.rev===L.baseRev;
+ if(clean&&R>L.rev){if(!await safetyCopy('BeforeRestore',snap()))return{go:false};return{go:true,mo:{rev:R,baseRev:R}}}   /* 2. clean hand-over */
+ if(clean){                                                                                          /* 3. older / identical, no local edits */
+  if(!confirm('This backup is older than (or the same as) the data on this device and nothing was changed here since the last sync.\n\nTHIS DEVICE\n'+metaSum(DB)+'\n\nBACKUP '+(label||'')+'\n'+metaSum(d)+'\n\nRoll back to the backup? A safety copy of the current data is saved first.'))return{go:false};
+  if(!await safetyCopy('BeforeRestore',snap()))return{go:false};return{go:true,mo:{rev:L.rev+1,baseRev:R}}}
+ if(R!==L.baseRev){                                                                                  /* 4. diverged: ask */
+  const c=await askConflict(metaSum(DB),metaSum(d),label);
+  if(c=='incoming'){if(!await safetyCopy('BeforeConflictOverwrite',snap()))return{go:false};return{go:true,mo:{rev:R,baseRev:R}}}
+  if(c=='local'){if(!await safetyCopy('RejectedIncoming',snapOf(d)))return{go:false};DB.meta.rev++;DB.meta.updatedAt=new Date().toISOString();rawSet(JSON.stringify(DB));stUI();
+   alert('This device\'s data was kept. The backup you chose was saved as a safety file. Now make a fresh master backup from this device.');return{go:false}}
+  return{go:false}}
+ /* 5. the backup is exactly the version this device started from, but this device has newer edits */
+ if(!confirm('This backup is the version this device started from, and this device has newer changes. If you restore it those changes are lost.\n\nTHIS DEVICE\n'+metaSum(DB)+'\n\nBACKUP '+(label||'')+'\n'+metaSum(d)+'\n\nRestore anyway? A safety copy of the current data is saved first.'))return{go:false};
+ if(!await safetyCopy('BeforeRestore',snap()))return{go:false};return{go:true,mo:{rev:L.rev+1,baseRev:R}}}
+async function undoRestore(){if(DESK)return;const s=await idbSafetyLast();if(!s){alert('No safety copy is stored inside the app yet.');return}
+ if(!confirm('Go back to the data from before the last restore?\n\n'+s.name+'\n\nThe current data will be replaced.'))return;
+ try{const o=JSON.parse(s.text),d=o.data||o,m=d.meta||{};applyBackup(JSON.stringify({data:d}),true,{rev:Math.max(DB.meta.rev,m.rev||0)+1,baseRev:m.baseRev||0});alert('Done. Please log in.');init()}catch(e){alert('The safety copy could not be read.')}}
+async function shareMaster(){const el=$('mob-msg');el.textContent='Making the master copy…';
+ try{const st=today()+'_'+hhmmss().slice(0,4),t=snap(true),D=JSON.parse(t).data,items=[{name:'PHARMAMITRA_Full_'+st+'.zip',data:makeZip(masterFiles(D,t))},{name:'PHARMAMITRA_Full_'+st+'.json',data:t}];
+  if(NATIVE)await nativeShare(items);
+  else{const fs=items.map(i=>new File([i.data],i.name,{type:i.name.endsWith('zip')?'application/zip':'application/json'}));
+   if(navigator.canShare&&navigator.canShare({files:fs}))await navigator.share({files:fs,title:'PHARMAMITRA master copy'});
+   else items.forEach(i=>{const a=document.createElement('a');a.href=URL.createObjectURL(i.data instanceof Blob?i.data:new Blob([i.data]));a.download=i.name;document.body.appendChild(a);a.click();a.remove()})}
+  markHandoff();markBk();stUI();el.textContent='✔ Master copy ready: PHARMAMITRA_Full_'+st+'.zip (folders PHARMAMITRA_Copy/Data, Backups…) and a .json. Save them to the pen drive from the share list (Files).'}
+ catch(e){el.textContent=(e&&(e.name=='AbortError'||/cancel/i.test(String(e.message||e))))?'Cancelled. Nothing was saved.':'Could not make the copy: '+((e&&e.message)||e)}}
+
+function bkName(){const d=new Date();return'PHARMAMITRA_Backup_'+today()+'_'+pad(d.getHours())+pad(d.getMinutes())+'.json'}
+function badge(){if(!DB)return;const n=DB.bk.n,l=DB.bk.last,d=l?String(l).split(',')[0].split('/').slice(0,2).join('/'):'never';
+ $('bk').textContent='Backup: '+d+' • '+(n?n+' pending':'saved');$('bk').classList.toggle('warn',!!n);
+ const b2=$('bk2');if(b2){b2.textContent='💾 Last backup: '+(l||'never')+(n?' · '+n+' change(s) not backed up':' · all saved');b2.style.color=n?'#ea580c':'#16a34a'}}
+function markBk(){DB.bk.last=new Date().toLocaleString();DB.bk.n=0;rawSet(JSON.stringify(DB));badge()}
+let bkBusy=false;
+async function downloadBk(){
+ if(!DESK){const m=await saveOut('Backups',bkName(),snap(true),'application/json');markHandoff();markBk();alert(m);return}
+ if(bkBusy)return;bkBusy=true;const st=$('auto-st'),say=t=>{if(st){st.textContent=t;st.style.color=''}};
+ try{
+  say('⏳ Saving the JSON backup…');
+  const r=await PM.backup(snap(true));if(!(r&&r.ok)){say('');alert('Backup could not be saved. Look in the Logs folder (app_log.txt).');return}
+  markHandoff();markBk();say('⏳ Saving the Records (daily / weekly / monthly)…');await writeRecords();
+  say('⏳ Making the PDF summaries…');let pr={made:0,failed:1};try{pr=await makePDFsFor([today()])}catch(e){}
+  say('⏳ Making the Excel file…');const ex=await makeExcel();
+  const bad=pr.failed>0||!ex;
+  alert((bad?'⚠ Backup finished, but something did not work:\n\n':'✔ Backup finished.\n\n')
+   +'JSON backup (all data):\n  Backups\\Daily\\'+r.files.daily+'\n  Backups\\Weekly\\'+r.files.weekly+'\n  Backups\\Monthly\\'+r.files.monthly+'\n\n'
+   +'PDF summaries: '+(pr.failed?'⚠ '+pr.made+' made, '+pr.failed+' FAILED':'✔ today, this week and this month (PDF folder)')+'\n'
+   +'Excel file: '+(ex?'✔ Excel\\'+ex:'⚠ could not be created')+'\n'
+   +(bad?'\nThe reason is written in Logs\\app_log.txt (Storage > Logs).\n':'')
+   +'\nSame day / week / month = the old file is replaced, nothing piles up.')
+ }finally{bkBusy=false;autoStatus()}}
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('ph',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=no});
+async function idbGet(k){const d=await idb();return new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok()})}
+async function idbSet(k,v){const d=await idb();d.transaction('k','readwrite').objectStore('k').put(v,k)}
+const SUBS=['Data','Bills','Backups','Excel'];
+async function rootDir(ask){try{const h=await idbGet('root');if(!h)return null;const o={mode:'readwrite'};if(await h.queryPermission(o)=='granted')return h;if(ask&&await h.requestPermission(o)=='granted')return h}catch(e){}return null}
+async function makeRoot(){if(!window.showDirectoryPicker){alert('Folder creation works in Chrome or Edge on a computer. On this device files will download to your Downloads folder.');return null}
+ try{const p=await window.showDirectoryPicker({mode:'readwrite',id:'pharmamitra',startIn:'documents'});const r=p.name.toUpperCase()=='PHARMAMITRA'?p:await p.getDirectoryHandle('PHARMAMITRA',{create:true});
+  for(const x of SUBS)await r.getDirectoryHandle(x,{create:true});await idbSet('root',r);fsUI();await writeFolder(true);return r}catch(e){return null}}
+async function fput(sub,name,text,ask){if(NATIVE){try{await nativeSave(sub,name,text);return true}catch(e){return false}}const r=await rootDir(ask);if(!r)return false;try{const d=await r.getDirectoryHandle(sub,{create:true}),w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(text);await w.close();return true}catch(e){return false}}
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+/* Android app (Capacitor): save the file in the app cache and open the Android share sheet (choose Files / pen drive) */
+async function nativeShare(a,b){const items=Array.isArray(a)?a:[{name:a,data:b}],F=Capacitor.Plugins.Filesystem,S=Capacitor.Plugins.Share,uris=[];
+ for(const it of items){const data=it.data;let b64;
+  if(typeof data=='string')b64=btoa(unescape(encodeURIComponent(data)));
+  else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));b64=btoa(s)}
+  const r=await F.writeFile({path:it.name,data:b64,directory:'CACHE'});uris.push(r.uri)}
+ await S.share({title:items[0].name,files:uris,dialogTitle:'Save / send to the pen drive'});return'Shared: '+items.map(i=>i.name).join(', ')+' (choose Files / your pen drive)'}
+let fsPerm=false;
+async function nativeSave(sub,name,data){const F=Capacitor.Plugins.Filesystem;if(sub=='Data')sub='Backups';
+ if(!fsPerm){fsPerm=true;try{await F.requestPermissions()}catch(e){}}
+ const o={path:'Pharmamitra/'+sub+'/'+name,directory:'DOCUMENTS',recursive:true};
+ if(typeof data=='string'){o.data=data;o.encoding='utf8'}
+ else{const u=new Uint8Array(data instanceof Blob?await data.arrayBuffer():data);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));o.data=btoa(t)}
+ await F.writeFile(o);return'Saved in Documents/Pharmamitra/'+sub+'/'+name}
+async function shareBk(full){const nm=full?'PHARMAMITRA_Full_'+today()+'.json':bkName(),t=snap(true),el=$('mob-msg');
+ try{if(NATIVE){el.textContent='✔ '+await nativeSave('Backups',nm,t);markHandoff();markBk();stUI();return}
+  const f=new File([t],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm});markHandoff();markBk();el.textContent='✔ Shared: '+nm+'. In the list choose Files / your pen drive.';stUI();return}}
+ catch(e){if(e&&(e.name=='AbortError'||/cancel/i.test(String(e.message||e)))){el.textContent='Cancelled. Nothing was saved.';return}if(NATIVE){el.textContent='Could not save: '+(e.message||e);return}}
+ el.textContent=await saveOut('Backups',nm,t,'application/json');markHandoff();markBk();stUI()}
+async function saveOut(sub,name,text,type){if(NATIVE){try{return await nativeSave(sub,name,text)}catch(e){return /cancel/i.test(String((e&&e.message)||e))?'Cancelled.':'Not saved: '+((e&&e.message)||e)}}
+ if(await fput(sub,name,text,true))return'Saved in '+(DESK?PM.info().root+'\\':'PHARMAMITRA/')+sub+': '+name;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();return'Downloaded: '+name}
+async function fsUI(){if(NATIVE){const e=$('fs');if(e)e.textContent='✔ Folder: Documents/Pharmamitra (Bills · Inventory · Backups)';return}const r=await rootDir(false),e=$('fs');if(e)e.textContent=r?'✔ Folder: '+r.name+' (Data · Bills · Backups · Excel)':'No folder yet – files will download instead'}
+async function pickFolder(){if(NATIVE){alert('Everything is saved in Documents/Pharmamitra on this phone (Bills, Inventory, Backups). Copy that folder to a pen drive or PC any time.');return}const r=await makeRoot();if(r)alert('Folder ready: '+r.name+'. Data, bills, backups and Excel files are saved there automatically.')}
+async function writeFolder(ask){const t=snap();if(!await fput('Data','pharmamitra_data.json',t,ask))return false;await fput('Backups','PHARMAMITRA_Backup_'+today()+'.json',t,false);if(NATIVE)await fput('Inventory','inventory.json',JSON.stringify(DB.inv),false);markBk();return true}
+function applyBackup(txt,quiet,mo){const o=JSON.parse(txt),d=o.data||o;if(!d.users||!d.inv||!d.sales)throw 0;
+ if(!quiet&&DB.users.length&&!confirm('This REPLACES all data on this device with the backup. Continue?'))return false;
+ {const rv=mo?mo.rev:((d.meta&&d.meta.rev)||1),bv=mo?mo.baseRev:rv;d.meta={rev:rv,baseRev:bv,device:DESK?'pc':'mobile',updatedAt:new Date().toISOString()}}
+ d.bk={last:new Date().toLocaleString(),n:0};rawSet(JSON.stringify(d));localStorage.removeItem(SK);me=null;return true}
+function restore(inp){if(DB.users.length&&!isAdm()){inp.value='';return}const fl=inp.files[0];if(!fl)return;inp.value='';
+ (async()=>{let d;try{d=await readBackupFile(fl);if(!d.users||!d.inv||!d.sales)throw 0}catch(e){alert('This is not a PHARMAMITRA backup.\n\nChoose PHARMAMITRA_Full_….json, PHARMAMITRA_Backup_….json or a PHARMAMITRA_Full_….zip.');return}
+  const G=await syncGuard(d,fl.name);if(!G.go)return;
+  try{applyBackup(JSON.stringify({data:d}),true,G.mo)}catch(e){alert('The backup could not be read.');return}
+  alert('Backup restored. Please log in.');init()})()}
+
+/* ---------- Khata Book (due / udhaar) ---------- */
+const nk=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' '),r2x=n=>Math.round(n*100)/100;
+const nextDueId=()=>DB.dues.reduce((m,e)=>Math.max(m,e.id||0),0)+1;
+const dueMatch=(e,nm,ph)=>!!((ph&&e.ph===ph)||(nm&&e.nm===nm&&(!ph||!e.ph)));
+function balOf(nm,ph){nm=nk(nm);ph=(ph||'').trim();if(!nm&&!ph)return 0;return Math.max(0,r2x(DB.dues.reduce((t,e)=>t+(dueMatch(e,nm,ph)?(e.type=='due'?e.amt:-e.amt):0),0)))}
+function dueState(g){const nm=$('cname').value.trim(),ph=$('cph').value.trim(),old=balOf(nm,ph),inc=old>0&&$('od-inc').checked,
+ P=r2x(g+(inc?old:0)),pv=$('paid').value.trim(),paid=pv===''?P:Math.max(0,r2x(parseFloat(pv)||0)),
+ toBill=Math.min(paid,g),due=r2x(g-toBill),toOld=r2x(Math.max(0,Math.min(paid-toBill,inc?old:0)));
+ return{nm,ph,old,inc,P,paid,toBill:r2x(toBill),due,toOld,bad:paid>P+0.004,bal:r2x(old+due-toOld)}}
+const mb=(g,p,d)=>{if($('mb-g')){$('mb-g').textContent=f(g);$('mb-p').textContent=f(p);$('mb-d').textContent=f(d)}};
+function dueCalc(g){if(!$('paid'))return;if(g===undefined)g=parseFloat($('grand').textContent)||0;
+ const od=$('od-row'),pl=$('pay-line'),dl=$('due-line');
+ if(loadedNo){const b=DB.sales.find(s=>s.no==loadedNo)||{};od.classList.add('hidden');pl.classList.add('hidden');$('paid').disabled=true;$('od-inc').disabled=true;
+  $('paid').value=f(b.pd!=null?b.pd:(b.total||0));$('due-v').textContent=f(b.due||0);dl.classList.toggle('red',(b.due||0)>0);mb(b.total||0,b.total||0,b.due||0);return}
+ $('paid').disabled=false;$('od-inc').disabled=false;
+ const S=dueState(g);
+ if(S.old>0){const A=accounts().find(x=>dueMatch(x,nk(S.nm),S.ph));od.classList.remove('hidden');$('od-t').innerHTML='⚠ <b>Old due ₹'+f(S.old)+'</b> <small>(Khata '+esc(A?A.id+' · '+aName(A):'')+(S.ph?' · phone match':' · name match only')+')</small>'}else od.classList.add('hidden');
+ if(S.inc){pl.classList.remove('hidden');$('pay-v').textContent=f(S.P);$('pay-bd').textContent='Bill ₹'+f(g)+' + Old due ₹'+f(S.old)}else pl.classList.add('hidden');
+ $('due-v').textContent=f(S.bad?0:S.due);mb(g,S.P,S.bad?0:S.due);dl.classList.toggle('red',!S.bad&&S.due>0);
+ $('paid').style.borderColor=S.bad?'#dc2626':''}
+function accounts(){const A=[];DB.dues.forEach(e=>{let a=A.find(x=>dueMatch(e,x.nm,x.ph));
+ if(!a){a={nm:e.nm,ph:e.ph||'',name:e.name||'',bal:0,ent:[],mem:[]};A.push(a)}
+ if(!a.ph&&e.ph)a.ph=e.ph;if(!a.name&&e.name)a.name=e.name;a.ent.push(e);if(e.by&&!a.mem.includes(e.by))a.mem.push(e.by);a.bal=r2x(a.bal+(e.type=='due'?e.amt:-e.amt))});
+ let nw=0;A.forEach(a=>{let id=(a.ph&&DB.kids[a.ph])||DB.kids[a.nm];
+  if(!id){const px=((a.name||'').replace(/[^A-Za-z]/g,'').slice(0,3)||'CUS').toUpperCase(),n=Object.values(DB.kids).filter(v=>v.startsWith(px)).length+1;id=px+String(n).padStart(2,'0');nw++}
+  a.id=id;DB.kids[a.nm]=id;if(a.ph)DB.kids[a.ph]=id});
+ if(nw&&me)save();return A}
+const aName=a=>a.name||(a.nm&&a.nm[0]=='#'?'No name (Bill '+a.nm.slice(1)+')':a.ph||'No name');
+let KA=[],khAcc=null;
+function khUI(){if(!$('kh-body'))return;KA=accounts();const q=($('kh-q').value||'').trim().toLowerCase(),all=$('kh-all').checked,pend=KA.filter(a=>a.bal>0.004);
+ $('kh-top').innerHTML='<div><small>Total pending</small><b>₹'+f(pend.reduce((t,a)=>t+a.bal,0))+'</b></div><div><small>Customers with due</small><b>'+pend.length+'</b></div>';
+ const L=KA.map((a,i)=>[a,i]).filter(([a])=>(all||a.bal>0.004)&&(!q||(aName(a)+' '+a.ph+' '+a.id+' '+a.mem.join(' ')).toLowerCase().includes(q))).sort((x,y)=>y[0].bal-x[0].bal);
+ $('kh-body').innerHTML=L.length?L.map(([a,i])=>{const l=a.ent[a.ent.length-1];return'<tr><td><b>'+esc(a.id)+'</b></td><td><b>'+esc(aName(a))+'</b>'+(a.mem.filter(x=>nk(x)!=a.nm).length?'<small class="muted" style="display:block;margin:0">also: '+esc(a.mem.filter(x=>nk(x)!=a.nm).join(', '))+'</small>':'')+'</td><td>'+esc(a.ph||'-')+'</td><td>'+dmy(l.d)+' <small class="muted">'+(l.type=='due'?'due':'paid')+' ₹'+f(l.amt)+'</small></td><td class="rt" style="font-weight:800;color:'+(a.bal>0.004?'#dc2626':'#16a34a')+'">'+f(a.bal)+'</td><td><button type="button" class="wa" onclick="khOpen('+i+')">'+(a.bal>0.004?'Receive / History':'History')+'</button></td></tr>'}).join(''):'<tr><td colspan="6">'+(DB.dues.length?'No customer with a pending due. 🎉':'No due yet. When a customer pays less than the bill, the balance comes here.')+'</td></tr>'}
+function khOpen(i){const a=KA[i];if(!a)return;khAcc={nm:a.nm,ph:a.ph};$('kh-h').textContent='📒 '+aName(a);
+ $('kh-sub').innerHTML='ID <b>'+esc(a.id)+'</b> · '+(a.ph?'Phone '+esc(a.ph)+' · ':'')+(a.mem.length?'Family: '+esc(a.mem.join(', '))+' · ':'')+'Pending due: <b style="color:#dc2626">₹'+f(a.bal)+'</b>';$('kh-amt').value=a.bal>0?a.bal:'';$('kh-note').value='';$('kh-by').value='';$('kh-e').textContent='';
+ $('kh-hist').innerHTML=a.ent.slice().reverse().map(e=>'<div class="khr"><span>'+dmy(e.d)+' '+esc(e.t||'')+' <small class="muted">'+esc(e.note||(e.no?'Bill #'+e.no:''))+'</small>'+(e.by?' <small style="font-weight:700">· '+(e.type=='due'?'taken by ':'paid by ')+esc(e.by)+'</small>':'')+'</span><b style="color:'+(e.type=='due'?'#dc2626':'#16a34a')+'">'+(e.type=='due'?'+':'−')+' ₹'+f(e.amt)+(!e.no&&isAdm()?' <button class="lk" style="padding:0 8px;margin-left:6px" onclick="khUndo('+e.id+')">↩ Undo</button>':'')+'</b></div>').join('');
+ $('khm').classList.remove('hidden');setTimeout(()=>$('kh-amt').select(),50)}
+function khPay(waive){const a=accounts().find(x=>khAcc&&x.nm==khAcc.nm&&x.ph==khAcc.ph);if(!a)return;const amt=r2x(parseFloat($('kh-amt').value)||0);
+ if(amt<=0){$('kh-e').textContent='Enter the amount.';return}if(amt>a.bal+0.004){$('kh-e').textContent='Amount is more than the pending due (₹'+f(a.bal)+').';return}
+ if(waive&&!confirm('Waive (forgive) ₹'+f(amt)+' of '+aName(a)+'? This reduces the due without receiving money.'))return;
+ const d=new Date();DB.dues.push({id:nextDueId(),d:today(),t:pad(d.getHours())+':'+pad(d.getMinutes()),type:'pay',amt,no:'',nm:a.nm,name:a.name,ph:a.ph,by:$('kh-by').value.trim(),note:(waive?'Waived. ':'Payment received. ')+$('kh-note').value.trim()});
+ save();refreshAll();dueCalc();$('khm').classList.add('hidden');$('kh-msg').textContent=(waive?'✔ ₹'+f(amt)+' waived for ':'✔ ₹'+f(amt)+' received from ')+aName(a)+'. Pending now: ₹'+f(Math.max(0,r2x(a.bal-amt)))}
+function khUndo(id){if(!isAdm())return;const e=DB.dues.find(x=>x.id==id);if(!e||e.no)return;
+ if(!confirm('Undo this entry?\n\n'+dmy(e.d)+'  '+(e.type=='due'?'+':'−')+' ₹'+f(e.amt)+'  '+(e.note||'')+'\n\nThe entry is removed and the due goes back to what it was before.'))return;
+ DB.dues=DB.dues.filter(x=>x.id!=id);save();refreshAll();dueCalc();$('khm').classList.add('hidden');$('kh-msg').textContent='✔ Entry undone. The Khata balance is restored.'}
+function khAdd(){const name=$('kh-n').value.trim(),ph=$('kh-p').value.trim(),amt=r2x(parseFloat($('kh-a').value)||0);
+ if(!name&&!ph)return alert('Enter the name or phone number.');if(ph&&!/^\d{10}$/.test(ph))return alert('Phone number must be 10 digits.');if(amt<=0)return alert('Enter the due amount.');
+ const d=new Date();DB.dues.push({id:nextDueId(),d:today(),t:pad(d.getHours())+':'+pad(d.getMinutes()),type:'due',amt,no:'',nm:nk(name),name,ph,by:name,note:'Old due added by hand'});
+ ['kh-n','kh-p','kh-a'].forEach(i=>$(i).value='');save();refreshAll();dueCalc();$('kh-msg').textContent='✔ Due ₹'+f(amt)+' added for '+(name||ph)+'.'}
+
+/* ---------- billing ---------- */
+let MI=[],MC=new Map(),sugTr=null;
+function meds(){const seen={},t=today();DB.inv.forEach(i=>{if(i.qty>0&&i.exp>=t){const k=i.name.toLowerCase(),o=seen[k]||(seen[k]={n:i.name,l:k,s:0,mrp:i.mrp,h1:false});o.s+=i.qty;if(i.h1)o.h1=true}});
+ MI=Object.values(seen).sort((x,y)=>x.l<y.l?-1:1);MC.clear()}
+const isH1=n=>DB.inv.some(i=>i.h1&&i.name.toLowerCase()==String(n).toLowerCase());
+function pick(n){n=(n||'').trim().toLowerCase();return DB.inv.filter(i=>i.name.toLowerCase()==n&&i.qty>0&&i.exp>=today()).sort(byFifo)[0]||null}
+function fill(tr){const m=pick(tr.querySelector('.nm').value);if(!m){tr._m=null;tr._u=null;tr._pk=1;tr._h1=false;return false}
+ tr._m=m;tr._pk=m.pack||1;tr._u={mrp:m.mrp,c:m.c,r:m.r,lp:m.lp||0};tr._h1=!!(m.h1||isH1(m.name));return true}
+function addRow(d){const tr=document.createElement('tr');tr._m=null;tr._u=null;tr._h1=false;
+ tr.innerHTML='<td class="n"></td><td><input class="nm" placeholder="Medicine name" autocomplete="off" autocapitalize="off"><span class="pv nm-pv"></span></td><td class="rt"><input class="q" type="number" min="1" step="1" value="1"><span class="pv q-pv"></span></td><td class="rt shc" style="font-weight:700">0</td><td class="rt unc" style="font-weight:700">0</td><td class="mfc" style="font-size:12px">-</td><td class="btc" style="font-size:12px">-</td><td class="exc" style="font-size:12px">-</td><td class="rt mrp">0.00</td><td class="rt p">0.00</td><td class="amt">0.00</td><td class="no"><button class="x" type="button" aria-label="Remove">×</button></td>';
+ rows.appendChild(tr);
+ if(d){tr.querySelector('.nm').value=d.n;tr.querySelector('.q').value=d.qty;tr._u={mrp:d.mrp,c:d.c,r:d.r};tr._pk=d.pk||1;tr._h1=d.h1;tr._bt=d.bt||null}
+ const nm=tr.querySelector('.nm'),q=tr.querySelector('.q');
+ let st=null;tr.querySelector('.x').onclick=()=>{clearTimeout(st);sugHide();tr.remove();if(!rows.children.length)addRow();calc()};
+ nm.addEventListener('input',()=>{tr._bt=null;clearTimeout(st);if(MI.length>3000&&nm.value.trim().length>=2)sugMsg(nm,'Searching…');st=setTimeout(()=>{if(!tr.isConnected)return;fill(tr);calc();sugFor(tr,nm)},280)});
+ nm.addEventListener('focus',()=>sugFor(tr,nm));nm.addEventListener('blur',()=>setTimeout(()=>{if(sugTr===tr)sugHide()},200));
+ nm.addEventListener('change',()=>{if(fill(tr)){calc();toast(alertLines(tr,true));q.focus();q.select()}});
+ q.addEventListener('input',()=>{tr._bt=null;calc()});
+ q.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();(tr.nextElementSibling||addRow()).querySelector('.nm').focus()}});
+ calc();return tr}
+/* which batch(es) FIFO will pick for each row (rows share the same stock, like saveBill does) */
+function allocPreview(){const tmp={},out=new Map();DB.inv.forEach(i=>tmp[i.id]=i.qty);
+ [...rows.children].forEach(tr=>{const m=tr._m,q=parseFloat(tr.querySelector('.q').value)||0,L=[];
+  if(m&&q>0){let left=q;DB.inv.filter(i=>i.name.toLowerCase()==m.name.toLowerCase()&&i.exp>=today()&&tmp[i.id]>0).sort(byFifo).forEach(i=>{if(left<=0)return;const x=Math.min(left,tmp[i.id]);tmp[i.id]-=x;left-=x;L.push({mfg:i.mfg||'',batch:i.batch,exp:i.exp,u:x})})}
+  out.set(tr,L)});return out}
+const btCells=L=>L.length?[L.map(a=>esc(a.mfg||'-')).join('<br>'),L.map(a=>esc(a.batch||'-')+(L.length>1?' <small>('+a.u+')</small>':'')).join('<br>'),L.map(a=>expF(a.exp)).join('<br>')]:['-','-','-'];
+function calc(){let sub=0,tm=0,i=0;const AP=allocPreview();
+ [...rows.children].forEach(tr=>{i++;
+  {const L=(tr._bt&&tr._bt.length)?tr._bt:(AP.get(tr)||[]),c=btCells(L);tr.querySelector('.mfc').innerHTML=c[0];tr.querySelector('.btc').innerHTML=c[1];tr.querySelector('.exc').innerHTML=c[2]}tr.querySelector('.n').textContent=i;
+  const u=tr._u,q=parseFloat(tr.querySelector('.q').value)||0,nm=tr.querySelector('.nm').value.trim(),pk=tr._pk||1;
+  const p=u?Math.round((mode=='c'?u.c:u.r)*100)/100:0,mrp=u?Math.round(u.mrp*100)/100:0;
+  const sh=Math.floor(q/pk),un=q-sh*pk,pu=Math.round(p/pk*100)/100,mu=Math.round(mrp/pk*100)/100,la=looseAmt(un,p,pk,mrp,(u&&u.lp)||0),a=Math.round((sh*p+la)*100)/100;
+  tr._p=p;tr._la=la;sub+=a;tm+=sh*mrp+un*mu;
+  tr.querySelector('.mrp').textContent=f(mrp);tr.querySelector('.p').textContent=f(p);tr.querySelector('.amt').textContent=f(a);
+  tr.querySelector('.shc').textContent=sh;tr.querySelector('.unc').textContent=un;
+  tr.querySelector('.nm-pv').textContent=nm;tr.querySelector('.q-pv').textContent=q;
+  tr.classList.toggle('h1',!!tr._h1);tr.classList.toggle('blank',!nm&&!a)});
+ const d=Math.min(parseFloat($('disc').value)||0,sub),g=Math.max(0,sub-d);
+ {const hh=[...rows.children].some(t=>t._h1&&t.querySelector('.nm').value.trim());$('caddr').classList.toggle('need',hh);$('lb-addr').classList.toggle('need',hh)}
+ $('tmrp').textContent=f(tm);$('sub').textContent=f(sub);$('sav').textContent=f(Math.max(0,tm-g));$('grand').textContent=f(g);info();renderAlerts();dueCalc(g);return{sub,g}}
+/* AGE: one box. 5 = 5 years | 1.2 = 1 year 2 months (months 0-11 after the point, like the tablet quantity) | 0.8 = 8 months | 10d = 10 days */
+const AGE_PARTIAL=/^(\d{0,3}(\.\d{0,2})?|\d{1,3}d)$/;
+function ageParse(raw){const s=String(raw==null?'':raw).trim().toLowerCase().replace(',','.');if(!s)return{ok:true,age:'',ageu:'Y'};
+ let m=s.match(/^(\d{1,3})d$/);if(m)return{ok:true,age:String(+m[1]),ageu:'D'};
+ m=s.match(/^(\d{1,3})(?:\.(\d{0,2}))?$/);if(!m)return{ok:false,msg:'Age: type years (5), or years.months (1.2 = 1 year 2 months), or days (10d).'};
+ if(!m[2])return{ok:true,age:String(+m[1]),ageu:'Y'};
+ const mo=+m[2];if(mo>11)return{ok:false,msg:'Months go from 0 to 11 after the point (1.11 = 1 year 11 months, not 1.12).'};
+ return{ok:true,age:(+m[1])+'.'+mo,ageu:'YM'}}
+function ageInput(){const el=$('cage'),h=$('cage-h');let s=el.value.toLowerCase().replace(/,/g,'.').replace(/[^0-9.d]/g,''),msg='';
+ while(s&&!AGE_PARTIAL.test(s))s=s.slice(0,-1);
+ const m=s.match(/\.(\d+)$/);if(m&&+m[1]>11){s=s.slice(0,-1);msg='Months can only be 0 to 11 after the point (1.11 = 1 year 11 months).'}
+ el.value=s;h.textContent=msg;h.style.color=msg?'#dc2626':'';h.style.minHeight=msg?'':'0'}
+const ageLbl=(a,u)=>{if(u=='YM'){const p=String(a).split('.'),y=+p[0]||0,mo=+p[1]||0,o=[];if(y)o.push(y+(y==1?' yr':' yrs'));if(mo)o.push(mo+(mo==1?' month':' months'));return o.join(' ')||'0 months'}
+ return a+(u=='M'?' months':u=='D'?' days':' yrs')},ageT=b=>b.age?ageLbl(b.age,b.ageu):'';
+/* bring a saved bill's age back into the one box (old bills used a number + Years/Months/Days list) */
+function ageToBox(b){const a=String(b.age||'').trim(),u=b.ageu||'Y';if(!a)return'';if(u=='D')return a+'d';if(u=='M'){const n=parseInt(a,10)||0;return Math.floor(n/12)+'.'+(n%12)}return a}
+function ageShown(){const r=ageParse($('cage').value);return r.ok&&r.age?ageLbl(r.age,r.ageu):'-'}
+function info(){const v=i=>$(i).value;$('i-no').textContent=v('billno')||'-';$('i-dt').textContent=dmy(v('date'))||'-';$('i-tm').textContent=v('th')+':'+v('tmn');
+ $('i-nm').textContent=v('cname').trim()||'-';$('i-sex').textContent=v('csex');$('i-age').textContent=ageShown();$('i-ph').textContent=v('cph').trim()||'-';$('i-ref').textContent=v('cref').trim()||'Self'}
+function setMode(m){mode=m;$('mc').setAttribute('aria-pressed',m=='c');$('mr').setAttribute('aria-pressed',m=='r');
+ document.documentElement.style.setProperty('--ac',m=='c'?'#0284c7':'#ea580c');document.documentElement.classList.toggle('rmp',m=='r');calc()}
+function nextNo(){
+  let m = 0;
+  if(DB && DB.sales && DB.sales.length > 0) {
+    DB.sales.forEach(s => {
+      const n = parseInt(s.no, 10);
+      if(!isNaN(n) && n > m) m = n;
+    });
+  }
+  if(DB && DB.last && DB.last > m) {
+    m = DB.last;
+  }
+  return m + 1;
+}
+
+function updateLastBillDisp(){
+  let last = '-';
+  if(DB && DB.sales && DB.sales.length > 0){
+    let sorted = [...DB.sales].sort((a,b)=>parseInt(b.no,10)-parseInt(a.no,10));
+    last = sorted[0].no;
+  }
+  const el = document.getElementById('lastbill-disp');
+  if(el) el.textContent = 'Last Bill No: ' + last;
+}
+
+function fresh(){rows.innerHTML='';['cname','cph','cage','caddr'].forEach(i=>$(i).value='');$('cage-h').textContent='';$('cref').value='Self';$('disc').value='0';$('csex').value='Male';$('paid').value='';$('od-inc').checked=true;
+ loadedNo=null;document.getElementById('billno').value=nextNo();updateLastBillDisp();const d=new Date();$('date').value=ds(d);$('th').value=pad(d.getHours());$('tmn').value=pad(d.getMinutes());setMode('c');addRow()}
+
+function saveBill(){
+ const no=$('billno').value.trim();if(!no){alert('Enter a bill number.');return false}
+ if(DB.sales.some(s=>s.no==no)){if(loadedNo==no)return true;alert('Bill No '+no+' is already used. Click New bill or change the number.');return false}
+ const name=$('cname').value.trim(),ref=$('cref').value.trim(),ph=$('cph').value.trim(),addr=$('caddr').value.trim(),AG=ageParse($('cage').value);
+ if(!AG.ok){alert(AG.msg);$('cage').focus();return false}
+ if(ph&&!/^\d{10}$/.test(ph)){alert('Phone number must be 10 digits.');return false}
+ const t=calc(),tmp={},items=[];DB.inv.forEach(i=>tmp[i.id]=i.qty);
+ for(const tr of rows.children){const nm=tr.querySelector('.nm').value.trim();if(!nm)continue;
+  const q=parseFloat(tr.querySelector('.q').value)||0;
+  if(!tr._m){alert('"'+nm+'" is not available in stock (or all batches are expired).');return false}
+  if(q<=0||q%1){alert('Quantity must be a whole number above 0 for '+nm);return false}
+  const m=tr._m,pk=m.pack||1,sh=Math.floor(q/pk),un=q-sh*pk,parts=[];
+  if(sh>0)parts.push(['Sheet',sh,tr._p,tr._u.mrp,tr._u.c,tr._u.r,Math.round(sh*tr._p*100)/100]);
+  if(un>0)parts.push(['Unit',un,tr._la/un,Math.round(Math.round(tr._u.mrp*100)/100/pk*100)/100,tr._u.c/pk,tr._u.r/pk,tr._la]);
+  for(const [ut,qq,p,mrp,c,r,am] of parts){let left=qq*(ut=='Sheet'?m.pack:1);const b=[];
+   DB.inv.filter(i=>i.name.toLowerCase()==m.name.toLowerCase()&&i.exp>=today()&&tmp[i.id]>0).sort(byFifo).forEach(i=>{if(left<=0)return;const x=Math.min(left,tmp[i.id]);tmp[i.id]-=x;left-=x;b.push([i.id,x])});
+   if(left>0){alert('Not enough stock for '+nm+'.');return false}
+   items.push({n:m.name,ut,q:qq,pk:m.pack,mrp:Math.round(mrp*100)/100,c,r,p,amt:am,h1:!!tr._h1,b,bt:b.map(([id,u])=>{const iv=DB.inv.find(i=>i.id==id);return{batch:iv.batch,exp:iv.exp,mfg:iv.mfg||'',u}})})}}
+ if(!items.length){alert('Add at least one medicine.');return false}
+ if(items.some(x=>x.h1)&&(!name||!ref||ref=='Self'||!addr)){alert('Schedule H1 medicine: patient name, patient address and doctor are required.');return false}
+ const DS=dueState(t.g);
+ if(DS.bad){alert('Amount paid (₹'+f(DS.paid)+') is more than the amount payable (₹'+f(DS.P)+'). Enter the correct amount paid.');$('paid').focus();return false}
+ if(DS.due>0){const who=name||(ph?ph:'This customer');
+  if(!confirm('💰 DUE ALERT\n\n'+who+' has ₹'+f(DS.due)+' DUE on this bill.\n\nBill amount: ₹'+f(t.g)+(DS.inc?'\nOld due added: ₹'+f(DS.old):'')+'\nAmount paid: ₹'+f(DS.paid)+'\nNew due: ₹'+f(DS.due)+'\nTotal Khata balance after this bill: ₹'+f(DS.bal)+((!name&&!ph)?'\n\n⚠ No name / phone on this bill – this due will NOT be added automatically when the customer comes again. It will be listed in the Khata Book as \"No name\".':'')+'\n\nSave the bill with this due?'))return false}
+ const time=$('th').value+':'+$('tmn').value,date=$('date').value;
+ items.forEach(x=>x.b.forEach(([id,u])=>{const inv=DB.inv.find(i=>i.id==id);inv.qty-=u;
+  if(x.h1)DB.h1.unshift({d:date,dt:dmy(date)+' '+time,no,pt:name,addr,doc:ref,drug:x.n,mfg:inv.mfg||'',batch:inv.batch,exp:inv.exp,u})}));
+ DB.sales.unshift({no,name,sex:$('csex').value,age:AG.age,ageu:AG.ageu,ph,addr,ref:ref||'Self',date,time,mode,disc:parseFloat($('disc').value)||0,sub:t.sub,total:t.g,rows:items,pd:DS.toBill+DS.toOld,due:DS.due,od:DS.inc?DS.old:0,bal:DS.bal});
+ {const kn=nk(name)||(ph?'':'#'+no),mk=(type,amt,note)=>DB.dues.push({id:nextDueId(),d:date,t:time,type,amt,no,nm:kn,name,ph,note,by:name||''});
+  if(DS.due>0)mk('due',DS.due,'Bill #'+no);if(DS.toOld>0)mk('pay',DS.toOld,'Paid with bill #'+no)}
+ const n=parseInt(no,10);if(!isNaN(n))DB.last=Math.max(DB.last||0,n);
+ loadedNo=no;pdfTouch(date);save();refreshAll();dueCalc();return true}
+function loadBill(b){rows.innerHTML='';$('billno').value=b.no;$('cname').value=b.name;$('csex').value=b.sex||'Male';$('cage').value=ageToBox(b);$('cage-h').textContent='';$('cph').value=b.ph;$('caddr').value=b.addr||'';$('cref').value=b.ref||'Self';
+ $('date').value=b.date;[$('th').value,$('tmn').value]=b.time.split(':');$('disc').value=b.disc;
+ const mg2=[];b.rows.forEach(x=>{const pk=x.pk||1,sheet=x.ut=='Sheet',u=sheet?x.q*pk:x.q,l=mg2[mg2.length-1];
+  if(l&&l.n==x.n&&!!l.h1==!!x.h1){l.qty+=u;l.bt=l.bt.concat(x.bt||[])}else mg2.push({n:x.n,qty:u,pk,mrp:sheet?x.mrp:x.mrp*pk,c:sheet?x.c:x.c*pk,r:sheet?x.r:x.r*pk,h1:x.h1,bt:(x.bt||[]).slice()})});
+ mg2.forEach(d=>{if(!d.bt.length)d.bt=[{mfg:'',batch:'',exp:'',u:0}];addRow(d)});loadedNo=b.no;setMode(b.mode);window.scrollTo(0,0)}
+function renderH(){const q=$('hq').value.trim().toLowerCase(),dt=$('hd').value;$('hcount').textContent='('+DB.sales.length+')';const box=$('hl'),msg=$('bills-msg');box.innerHTML='';
+ const L=DB.sales.filter(b=>(!dt||b.date==dt)&&(!q||(b.name+' '+b.ph+' '+b.no+' '+b.date+' '+dmy(b.date)+' '+b.time).toLowerCase().includes(q)));
+ L.slice(0,100).forEach(b=>{const el=document.createElement('div');el.className='bc';
+  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="o">Open</button><button type="button" data-a="p">PDF</button></div>';
+  el.querySelector('[data-a=o]').onclick=()=>{loadBill(b);sw('billing',document.querySelector('.tb'))};
+  el.querySelector('[data-a=p]').onclick=async()=>{msg.textContent='Creating PDF…';try{msg.textContent=await saveBillFile(b)}catch(e){msg.textContent='PDF could not be created.'}};
+  box.appendChild(el)});
+ msg.textContent=!L.length?'No bills found.':(L.length>100?'Showing the latest 100 – search to narrow down.':'')}
+$('add').onclick=()=>addRow().querySelector('.nm').focus();
+$('cref').addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))return;e.preventDefault();
+ const L=['Self'].concat(DB.docs.map(d=>d.n+(d.d?' ('+d.d+')':'')));let i=L.findIndex(x=>x.toLowerCase()==$('cref').value.trim().toLowerCase());if(i<0)i=0;
+ i=(k=='ArrowRight'||k=='ArrowDown')?(i+1)%L.length:(i-1+L.length)%L.length;$('cref').value=L[i];$('cref').select();info()});
+$('cref').addEventListener('focus',()=>$('cref').select());
+$('mc').onclick=()=>setMode('c');$('mr').onclick=()=>setMode('r');$('disc').oninput=calc;$('hq').oninput=renderH;$('hd').oninput=renderH;
+['billno','date','cname','csex','cage','cph','cref','th','tmn'].forEach(i=>{$(i).addEventListener('input',info);$(i).addEventListener('change',info)});
+['cname','cph'].forEach(i=>$(i).addEventListener('input',()=>dueCalc()));
+window.addEventListener('beforeprint',calc);
+const san=s=>String(s).trim().replace(/[^\w\u0C00-\u0C7F]+/g,'_').replace(/^_|_$/g,'');
+function billFile(b){return['Bill',b.no,san(b.name||'Customer'),dmy(b.date),b.time.replace(':','-')].join('_')}
+function billHTML(b){const s=DB.settings,rr=b.rows.map((x,k)=>'<tr><td>'+(k+1)+'</td><td>'+esc(x.n)+'</td><td>'+x.ut+'</td><td align=right>'+x.q+'</td><td align=right>'+f(x.mrp)+'</td><td align=right>'+f(x.p)+'</td><td align=right>'+f(lamt(x))+'</td></tr>').join('');
+ return'<!DOCTYPE html><meta charset="utf-8"><title>'+esc(billFile(b))+'</title><body style="font:15px system-ui;max-width:760px;margin:20px auto"><h2 style="text-align:center;margin:0">'+esc(s.name||'PHARMAMITRA')+'</h2><p style="text-align:center;margin:2px">'+esc(s.dl)+'<br>'+esc(s.addr)+'</p><hr><p><b>Bill No:</b> '+esc(b.no)+' &nbsp; <b>Date:</b> '+dmy(b.date)+' '+b.time+' &nbsp; <b>Type:</b> '+(b.mode=='r'?'RMP':'Customer')+'<br><b>Patient:</b> '+esc(b.name||'-')+' ('+esc(b.sex||'')+', '+esc(ageT(b)||'-')+') &nbsp; <b>Phone:</b> '+esc(b.ph||'-')+'<br><b>Referred by:</b> '+esc(b.ref)+'</p><table border=1 cellpadding=5 style="border-collapse:collapse;width:100%"><tr><th>#</th><th>Medicine</th><th>Type</th><th>Qty</th><th>MRP</th><th>Price</th><th>Amount</th></tr>'+rr+'</table><p align=right>Discount: '+f(b.disc||0)+'<br><b style="font-size:20px">Total Payable: ₹'+f(b.total)+'</b>'+((b.due>0||b.od>0)?'<br>'+(b.od>0?'Previous due: ₹'+f(b.od)+'<br>':'')+'Amount paid: ₹'+f(b.pd)+'<br><b style="color:#dc2626">Balance due: ₹'+f(b.bal)+'</b>':'')+'</p><p align=center>Thank you! Get well soon 🙏</p></body>'}
+function billInner(b){const s=DB.settings,rmp=b.mode=='r',AC=rmp?'#ea580c':'#0284c7',LT=rmp?'#fff7ed':'#f0f9ff',LB=rmp?'#fed7aa':'#bae6fd',BD='#cbd5e1',
+ name=s.name||'PHARMAMITRA',td='padding:4px 5px;border:1px solid '+BD+';font-size:12px;',R=td+'text-align:right;';
+ let tm=0;b.rows.forEach(x=>tm+=x.mrp*x.q);const saved=Math.max(0,tm-b.total),sub=b.sub!=null?b.sub:b.rows.reduce((a,x)=>a+lamt(x),0);
+ const rr=b.rows.map((x,k)=>{const bt=(x.bt&&x.bt.length)?x.bt:[{}],mf=bt.map(a=>esc(a.mfg||'-')).join('<br>'),ba=bt.map(a=>esc(a.batch||'-')).join('<br>'),ex=bt.map(a=>expF(a.exp)).join('<br>'),h=x.h1,st=h?'background:#fef2f2;color:#dc2626;font-weight:700;':(k%2?'background:#f8fafc;':'');
+  return'<tr><td style="'+td+'text-align:center;color:'+(h?'#dc2626':AC)+';font-weight:700;'+st+'">'+(k+1)+'</td><td style="'+td+st+'">'+esc(x.n)+(h?' <span style="font-size:11px;border:1px solid #dc2626;border-radius:4px;padding:0 4px">H1</span>':'')+'</td><td style="'+td+st+'">'+mf+'</td><td style="'+td+st+'">'+ba+'</td><td style="'+td+st+'">'+ex+'</td><td style="'+td+st+'">'+x.ut+'</td><td style="'+R+st+'">'+x.q+'</td><td style="'+R+st+'">'+f(x.mrp)+'</td><td style="'+R+st+'">'+f(x.p)+'</td><td style="'+R+st+(h?'':'color:'+AC+';font-weight:700;')+'">'+f(lamt(x))+'</td></tr>'}).join('');
+ const th='padding:5px 5px;border:1px solid '+BD+';background:'+AC+';color:#fff;font-size:12px;',
+  ic=(l,v,sp)=>'<div style="grid-column:span '+sp+';padding:5px 9px;border:1px solid '+LB+';background:'+LT+'"><div style="font-size:11px;font-weight:700;color:'+AC+';text-transform:uppercase">'+l+'</div><div style="font-size:14px;min-height:20px">'+v+'</div></div>',
+  line=(l,v,c)=>'<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15px;'+(c?'color:'+c+';font-weight:700;':'')+'"><span>'+l+'</span><b>'+v+'</b></div>';
+ return'<div style="padding:16px 18px;color:#1e293b;background:#fff;font-family:Arial,sans-serif">'
+ +'<div style="background:'+AC+';color:#fff;border-radius:10px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:700">'+esc(name)+'</div>'+(s.dl?'<div style="font-size:14px;margin-top:3px">'+esc(s.dl)+'</div>':'')+(s.addr?'<div style="font-size:14px;margin-top:2px">'+esc(s.addr)+'</div>':'')
+ +'<div style="display:inline-block;margin-top:8px;padding:2px 18px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700">CASH BILL</div></div>'
+ +'<div style="display:grid;grid-template-columns:repeat(6,1fr);border:2px solid '+AC+';margin:10px 0">'
+ +ic('Bill No',esc(b.no),1)+ic('Date',dmy(b.date),2)+ic('Time',esc(b.time),3)+ic('Patient / Customer',esc(b.name||'-'),2)+ic('Gender',esc(b.sex||'-'),1)+ic('Age',esc(ageT(b)||'-'),1)+ic('Phone',esc(b.ph||'-'),2)+ic('Referred By',esc(b.ref||'Self'),b.addr?3:6)+(b.addr?ic('Patient address',esc(b.addr),3):'')+'</div>'
+ +'<table style="width:100%;border-collapse:collapse;border:2px solid '+AC+'"><thead><tr><th style="'+th+'width:34px">#</th><th style="'+th+'text-align:left">Medicine</th><th style="'+th+'text-align:left">Mfg</th><th style="'+th+'text-align:left">Batch</th><th style="'+th+'text-align:left;width:52px">Exp</th><th style="'+th+'text-align:left;width:46px">Type</th><th style="'+th+'text-align:right;width:50px">Qty</th><th style="'+th+'text-align:right;width:80px">MRP ₹</th><th style="'+th+'text-align:right;width:80px">Price ₹</th><th style="'+th+'text-align:right;width:90px">Amount ₹</th></tr></thead><tbody>'+rr+'</tbody></table>'
+ +'<div style="display:flex;justify-content:flex-end;margin-top:12px"><div style="width:340px">'+line('Total MRP',f(tm))+line('Sub Total',f(sub))+line('Extra Round-off Disc ₹',f(b.disc||0))+line('Total You Saved',f(saved),AC)
+ +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:10px 14px;border-radius:10px;background:'+AC+';color:#fff;font-size:24px;font-weight:800"><span>Total Payable ₹</span><span>'+f(b.total)+'</span></div>'+((b.due>0||b.od>0)?(b.od>0?line('Previous Due ₹',f(b.od))+line('Total to pay (bill + previous due) ₹',f(b.total+b.od),AC):'')+line('Amount Paid ₹',f(b.pd))+line('Balance Due ₹',f(b.bal),'#dc2626'):'')+'</div></div>'
+ +'<div style="margin-top:16px;text-align:center;color:'+AC+';font-weight:700;border-top:1px dashed '+BD+';padding-top:10px">Thank you! Get well soon 🙏</div></div>'}
+function mkPDF(jp){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const b=typeof x=='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(n,body)=>{offs[n]=len;push(n+' 0 obj\n'+body+'\nendobj\n')};
+ const strm=(n,dict,bytes)=>{offs[n]=len;push(n+' 0 obj\n<<'+dict+'/Length '+bytes.length+'>>\nstream\n');push(bytes);push('\nendstream\nendobj\n')};
+ push('%PDF-1.4\n');const n=jp.length,PW=595.28,PHt=841.89;
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+jp.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']/Count '+n+'>>');
+ jp.forEach((j,i)=>{const p=3+i*3,hh=PW*j.h/j.w;
+  obj(p,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PHt+']/Resources<</XObject<</Im0 '+(p+2)+' 0 R>>>>/Contents '+(p+1)+' 0 R>>');
+  strm(p+1,'',enc.encode('q '+PW+' 0 0 '+hh.toFixed(2)+' 0 '+(PHt-hh).toFixed(2)+' cm /Im0 Do Q'));
+  strm(p+2,'/Type/XObject/Subtype/Image/Width '+j.w+'/Height '+j.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode',j.u)});
+ const N=3+n*3,xr=len;let x='xref\n0 '+N+'\n0000000000 65535 f \n';for(let i=1;i<N;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ push(x+'trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+ const out=new Uint8Array(len);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length});return out}
+async function rasterPNG(html){const W=794,S=2;
+ const m=document.createElement('div');m.style.cssText='position:fixed;left:-9999px;top:0;width:'+W+'px;font:15px Arial,sans-serif';m.innerHTML=html;document.body.appendChild(m);const H=Math.max(Math.ceil(m.scrollHeight),200);m.remove();
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*S+'" height="'+H*S+'" viewBox="0 0 '+W+' '+H+'"><foreignObject width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;font:15px Arial,sans-serif;background:#fff">'+html+'</div></foreignObject></svg>';
+ const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,W*S,H*S);
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'))}
+async function saveBillFile(b){const nm=billFile(b),r=await saveOut('Bills',nm+'.png',await rasterPNG(billInner(b)),'image/png');try{await fput('Bills',nm+'.json',JSON.stringify(b),false)}catch(e){}return r}
+const curBill=()=>DB.sales.find(s=>s.no==$('billno').value.trim());
+$('pdf').onclick=async()=>{if(!saveBill())return;info();const b=curBill();if(!b)return;$('bmsg').textContent='Saving bill…';
+ try{$('bmsg').textContent='✔ Bill saved. '+await saveBillFile(b)}catch(e){$('bmsg').textContent='Bill saved, but the PNG could not be created.'}};
+let pdfTitle='';
+window.addEventListener('beforeprint',()=>{if(pdfTitle)document.title=pdfTitle});
+window.addEventListener('afterprint',()=>{if(pdfTitle){document.title='PHARMAMITRA';pdfTitle=''}});
+$('new').onclick=()=>{if(confirm('Start a new bill? Current items will be cleared.'))fresh()};
+
+/* ---------- inventory / purchases ---------- */
+const mg=(p,c)=>c>0?Math.round((p-c)/c*100)+'%':'-';
+function distGst(){const g=DB.dists[$('p-dist').value.trim()];if(g)$('p-gst').value=g}
+function pc(tr,src){const q=c=>tr.querySelector(c);{const pk=parseInt(q('.pk').value)||0,mrp=parseFloat(q('.pm').value)||0;if(pk>0&&mrp>0){q('.lp').placeholder=String(Math.round(mrp/pk*100)/100);const v=parseFloat(q('.lp').value),r=v>0?v:mrp/pk;q('.lps').textContent='sheet ₹'+f(r*pk)+(v>0&&r*pk>mrp+0.004?' ⚠ above MRP':'')}}
+ const cost=parseFloat(q('.pc').value)||0,fx=x=>String(Math.round(x*10)/10);
+ q('.tu').textContent='= '+((parseInt(q('.ps').value)||0)*(parseInt(q('.pk').value)||0))+' units';
+ if(cost<=0)return;
+ [['cp','cq'],['rp','rq']].forEach(([p,m])=>{const P=q('.'+p),M=q('.'+m),pv=P.value!=='',mv=M.value!=='';
+  if(src==m){if(mv)P.value=f(cost*(1+parseFloat(M.value)/100))}
+  else if(src==p){if(pv)M.value=fx((parseFloat(P.value)-cost)/cost*100)}
+  else if(src=='pc'){if(pv)M.value=fx((parseFloat(P.value)-cost)/cost*100);else if(mv)P.value=f(cost*(1+parseFloat(M.value)/100))}})}
+function pRow(){const tr=document.createElement('tr');
+ tr.innerHTML='<td><input class="pn" list="allMeds" placeholder="Search drug"></td><td><input class="pmf" list="mfgList" placeholder="Manufacturer" autocomplete="off"></td><td><input class="pb"></td><td><input class="pe" type="date"></td><td><input class="ps" type="number" min="1" value="10"><small class="tu"></small></td><td><input class="pk" type="number" min="1" value="10"></td><td><input class="pm" type="number" step="0.01"></td><td><input class="pc" type="number" step="0.01"></td><td><input class="cp cb" type="number" step="0.01"></td><td><input class="rp ob" type="number" step="0.01"></td><td><span class="pct cb"><input class="cq cb" type="number" step="0.1">%</span></td><td><span class="pct ob"><input class="rq ob" type="number" step="0.1">%</span></td><td><input class="lp" type="number" step="0.01" min="0"><small class="lps"></small></td><td><input class="ph" type="checkbox"></td><td><button class="x" type="button">×</button></td>';
+ $('p-rows').appendChild(tr);const q=c=>tr.querySelector(c);
+ q('.x').onclick=()=>{tr.remove();if(!$('p-rows').children.length)pRow()};
+ q('.pn').addEventListener('change',()=>{const m=[...DB.inv].reverse().find(i=>i.name.toLowerCase()==q('.pn').value.trim().toLowerCase());
+  if(m){if(m.mfg)q('.pmf').value=m.mfg;q('.pk').value=m.pack;q('.pm').value=m.mrp;q('.lp').value=m.lp||'';q('.ph').checked=m.h1;if(m.cost)q('.pc').value=m.cost;pc(tr,'pc')}});
+ ['pc','cp','cq','rp','rq','ps','pk','pm','lp'].forEach(c=>q('.'+c).addEventListener('input',()=>pc(tr,c)));pc(tr,'ps')}
+function savePurchase(){const dist=$('p-dist').value.trim(),inv=$('p-inv').value.trim(),gst=$('p-gst').value.trim(),date=$('p-date').value||today();
+ if(!dist||!inv)return alert('Enter distributor name and invoice number.');
+ const it=[];let bad='';
+ [...$('p-rows').children].forEach(tr=>{const q=c=>tr.querySelector(c),n=q('.pn').value.trim();if(!n)return;
+  const o={n,mfg:q('.pmf').value.trim(),batch:q('.pb').value.trim(),exp:q('.pe').value,sh:parseInt(q('.ps').value),pack:parseInt(q('.pk').value),cost:parseFloat(q('.pc').value),mrp:parseFloat(q('.pm').value),c:parseFloat(q('.cp').value),r:parseFloat(q('.rp').value),lp:parseFloat(q('.lp').value)||0,h1:q('.ph').checked};
+  if(!o.mfg||!o.batch||!o.exp||!(o.sh>0)||!(o.pack>0)||isNaN(o.cost)||isNaN(o.mrp)||isNaN(o.c)||isNaN(o.r))bad=n+': fill manufacturer, batch, expiry, no. of sheets, units per sheet, MRP, cost, customer price and RMP price.';
+  else if(o.c>o.mrp||o.r>o.mrp)bad=n+': a price is higher than MRP.';
+  else if(o.lp>0&&o.lp*o.pack>o.mrp+0.004)bad=n+': loose price per tablet x units is higher than the sheet MRP.';
+  it.push(o)});
+ if(bad)return alert(bad);if(!it.length)return alert('Add at least one drug.');
+ if(DB.purch.some(p=>p.dist==dist&&p.inv==inv)&&!confirm('This invoice is already entered. Add again?'))return;
+ if(it.some(o=>o.exp<today())&&!confirm('Some expiry dates are in the past. Continue?'))return;
+ it.forEach(o=>{const ex=DB.inv.find(i=>i.name.toLowerCase()==o.n.toLowerCase()&&i.batch.toLowerCase()==o.batch.toLowerCase()&&i.dist==dist);
+  if(ex){ex.qty+=o.sh*o.pack;Object.assign(ex,{lp:o.lp>0?o.lp:undefined,mfg:o.mfg,mrp:o.mrp,c:o.c,r:o.r,cost:o.cost,exp:o.exp,invno:inv,pack:o.pack,h1:o.h1})}
+  else DB.inv.push({id:Date.now()+Math.floor(Math.random()*1e3),name:o.n,mfg:o.mfg,batch:o.batch,dist,gst,invno:inv,exp:o.exp,qty:o.sh*o.pack,pack:o.pack,cost:o.cost,mrp:o.mrp,c:o.c,r:o.r,h1:o.h1,lp:o.lp>0?o.lp:undefined})});
+ DB.purch.unshift({id:Date.now()+5000,dist,gst,inv,date,items:it});if(gst)DB.dists[dist]=gst;
+ $('p-rows').innerHTML='';['p-dist','p-gst','p-inv'].forEach(i=>$(i).value='');pRow();save();refreshAll();alert('Purchase saved. These drugs are now in stock and available in Billing.')}
+function looseCell(i){const pk=i.pack||1,r=i.lp>0?i.lp:i.mrp/pk;return f(r)+' <small>(sheet ₹'+f(r*pk)+')</small>'}
+function setMfg(id,v){const it=DB.inv.find(i=>i.id==id);if(it&&isAdm()){it.mfg=String(v).trim();save()}}
+function delInv(id){if(confirm('Delete this batch?')){DB.inv=DB.inv.filter(i=>i.id!=id);save();refreshAll()}}
+function groups(){const m={};DB.inv.forEach(i=>{const k=(i.dist||'')+'|'+(i.invno||''),g=m[k]=m[k]||{dist:i.dist||'',gst:i.gst||'',inv:i.invno||'',items:[],t:0};g.items.push(i);g.t=Math.max(g.t,i.id)});
+ return Object.values(m).map(g=>{const p=DB.purch.find(x=>x.dist==g.dist&&x.inv==g.inv);g.date=p?p.date:'';if(p)g.t=Math.max(g.t,p.id);g.items.sort((a,b)=>a.name.localeCompare(b.name)||byExp(a,b));return g}).sort((a,b)=>b.t-a.t)}
+function invUI(){if(!$('p-rows').children.length){pRow();$('p-date').value=today()}
+ $('mfgList').innerHTML=[...new Set(DB.inv.map(i=>i.mfg).filter(Boolean))].sort().map(m=>'<option value="'+esc(m)+'">').join('');
+ $('distList').innerHTML=Object.keys(DB.dists).map(d=>'<option value="'+esc(d)+'">').join('');
+ $('allMeds').innerHTML=[...new Set(DB.inv.map(i=>i.name))].map(n=>'<option value="'+esc(n)+'">').join('');
+ const gs=groups(),ad=me&&me.role=='admin';
+ $('inv-body').innerHTML=gs.length?gs.map(g=>{const L=(fn,c)=>'<td class="lc'+(c?' '+c:'')+'">'+g.items.map(i=>{const s=xs(i);return'<div class="ln '+(s||'')+'">'+fn(i,s)+'</div>'}).join('')+'</td>';
+  return'<tr><td style="vertical-align:top;overflow:hidden"><b>'+esc(g.dist||'No distributor')+'</b><small>Invoice: '+esc(g.inv||'-')+'</small><small>GST: '+esc(g.gst||'-')+'</small><small>'+(g.date?dmy(g.date):'')+'</small></td>'
+  +L(i=>'<b>'+esc(i.name)+'</b>'+(i.h1?' <span class="bd">H1</span>':''))+L(i=>ad?'<input value="'+esc(i.mfg||'')+'" list="mfgList" placeholder="add name" onchange="setMfg('+i.id+',this.value)" style="width:100%;height:26px;padding:0 4px;font-size:12px">':esc(i.mfg||'-'))+L(i=>esc(i.batch))
+  +L((i,s)=>i.exp+(s=='n'?' <span class="bd">NEAR</span>':s=='e'?' <span class="bd">EXPIRED</span>':''))
+  +L(i=>i.qty+' <small>('+Math.floor(i.qty/i.pack)+'×'+i.pack+')</small>')+L(i=>f(i.mrp))+L(i=>i.cost?f(i.cost):'-')
+  +L(i=>f(i.c),'cb')+L(i=>f(i.r),'ob')+L(i=>mg(i.c,i.cost),'cb')+L(i=>mg(i.r,i.cost),'ob')
+  +L(i=>looseCell(i))+L(i=>ad?'<button class="dg" style="padding:0 7px" onclick="delInv('+i.id+')">✕</button>':'')+'</tr>'}).join(''):'<tr><td colspan="14">No stock yet.</td></tr>'}
+function woBatches(){const n=$('w-name').value.trim().toLowerCase();
+ $('w-batch').innerHTML=DB.inv.filter(i=>i.name.toLowerCase()==n).sort(byExp).map(i=>'<option value="'+i.id+'">'+esc((i.mfg?i.mfg+' · ':'')+(i.dist||'-')+' · '+(i.invno||'-')+' · '+i.batch+' · exp '+i.exp+' · stock '+i.qty)+'</option>').join('')||'<option value="">No batch found</option>'}
+function writeOff(){const it=DB.inv.find(i=>i.id==$('w-batch').value),q=parseInt($('w-q').value)||0;
+ if(!it)return alert('Select a drug and batch.');if(q<=0||q>it.qty)return alert('Only '+it.qty+' units in that batch.');
+ it.qty-=q;DB.wo.unshift({d:today(),t:new Date().toLocaleString(),med:it.name,mfg:it.mfg||'',batch:it.batch,dist:it.dist||'',invno:it.invno||'',q,why:$('w-why').value,cn:$('w-cn').value.trim()});
+ $('w-name').value=$('w-cn').value='';woBatches();pdfTouch(today());save();refreshAll()}
+
+/* ---------- bill returns ---------- */
+const ri=x=>x.items||[{n:x.med,ut:'',q:x.q,amt:x.amt}];
+function rbDone(no,r){let d=0;DB.rets.forEach(x=>{if(x.no==no)ri(x).forEach(i=>{if(i.n.toLowerCase()==r.n.toLowerCase()&&(!i.ut||i.ut==r.ut))d+=i.q})});return d}
+let rbS=null;
+function rbLoad(){const no=$('rb-no').value.trim().split(' ')[0];rbS=DB.sales.find(x=>x.no==no)||null;const t=$('rb-rows');
+ if(!rbS){t.innerHTML='<tr><td colspan="7">Type or select a saved bill number.</td></tr>';rbCalc();return}
+ const k=rbS.sub?rbS.total/rbS.sub:1;
+ t.innerHTML=rbS.rows.map((r,i)=>{const d=rbDone(rbS.no,r),m=r.q-d;return'<tr data-i="'+i+'" data-n="'+esc(r.n.toLowerCase())+'"><td><b>'+esc(r.n)+'</b></td><td>'+r.ut+'</td><td class="rt">'+r.q+'</td><td class="rt">'+d+'</td><td class="rt"><input class="rq" type="number" min="0" max="'+m+'" value="0" '+(m>0?'':'disabled')+' oninput="rbCalc()"></td><td class="rt">'+f(r.p*k)+'</td><td class="amt">0.00</td></tr>'}).join('');rbCalc()}
+function rbCalc(){let t=0;[...$('rb-rows').children].forEach(tr=>{if(!rbS||!tr.dataset.i)return;const r=rbS.rows[tr.dataset.i],k=rbS.sub?rbS.total/rbS.sub:1,a=r.p*k*(parseFloat(tr.querySelector('.rq').value)||0);tr.querySelector('.amt').textContent=f(a);t+=a});$('rb-tot').textContent=f(t)}
+function rbFilter(){const q=$('rb-q').value.trim().toLowerCase();[...$('rb-rows').children].forEach(tr=>tr.style.display=!q||(tr.dataset.n||'').includes(q)?'':'none')}
+function retBill(){if(!rbS)return alert('Select a saved bill first.');const k=rbS.sub?rbS.total/rbS.sub:1,list=[];let bad=0;
+ [...$('rb-rows').children].forEach(tr=>{const q=parseFloat(tr.querySelector('.rq').value)||0;if(q<=0)return;const r=rbS.rows[tr.dataset.i];if(q>r.q-rbDone(rbS.no,r)||q%1)bad=1;list.push({r,q})});
+ if(bad)return alert('A return quantity is more than what is left on the bill (whole numbers only).');if(!list.length)return alert('Enter a return quantity for at least one drug.');
+ let tot=0;const items=list.map(({r,q})=>{const amt=r.p*k*q,mu=r.ut=='Sheet'?r.pk:1;tot+=amt;let skip=rbDone(rbS.no,r)*mu,back=q*mu;
+  for(const [id,u] of r.b){if(back<=0)break;let cap=u;if(skip>0){const z=Math.min(skip,cap);cap-=z;skip-=z}const x=Math.min(back,cap),b=DB.inv.find(i=>i.id==id);if(x>0&&b){b.qty+=x;back-=x}}
+  if(back>0){const b=r.b[0]&&DB.inv.find(i=>i.id==r.b[0][0]);if(b)b.qty+=back}
+  return{n:r.n,ut:r.ut,q,amt}});
+ let adj=0;if((rbS.due||0)>0){const kn=nk(rbS.name)||(rbS.ph?'':'#'+rbS.no);adj=Math.max(0,r2x(Math.min(tot,(rbS.due||0)-(rbS.dueAdj||0),balOf(kn,rbS.ph))));
+  if(adj>0){rbS.dueAdj=r2x((rbS.dueAdj||0)+adj);const d=new Date();DB.dues.push({id:nextDueId(),d:today(),t:pad(d.getHours())+':'+pad(d.getMinutes()),type:'pay',amt:adj,no:rbS.no,nm:kn,name:rbS.name,ph:rbS.ph,note:'Return of bill #'+rbS.no+' cut from due'})}}
+ DB.rets.unshift({d:today(),t:new Date().toLocaleString(),no:rbS.no,why:$('rb-why').value,items,total:tot});
+ $('rb-no').value='';rbLoad();pdfTouch(today());save();refreshAll();alert('Return done. Refund to customer: ₹'+f(tot-adj)+(adj>0?'\n(₹'+f(adj)+' of the return was cut from this customer\'s Khata due.)':''))}
+function retUI(){$('billList').innerHTML=DB.sales.slice(0,300).map(b=>'<option value="'+esc(b.no+' — '+(b.name||'Customer'))+'">').join('');
+ $('retb-body').innerHTML=DB.rets.length?DB.rets.map(x=>'<tr><td>'+esc(x.t)+'</td><td>#'+esc(x.no)+'</td><td>'+ri(x).map(i=>esc(i.n)+' × '+i.q).join(', ')+'</td><td>'+f(x.total!=null?x.total:ri(x).reduce((a,i)=>a+i.amt,0))+'</td></tr>').join(''):'<tr><td colspan="4">No returns yet.</td></tr>';
+ $('wo-body').innerHTML=DB.wo.length?DB.wo.map(r=>'<tr><td>'+esc(r.t)+'</td><td>'+esc(r.med)+'</td><td>'+esc(r.batch)+'</td><td>'+esc(r.mfg||'-')+'</td><td>'+esc(r.dist||'-')+'</td><td>'+esc(r.invno||'-')+'</td><td>'+r.q+'</td><td>'+esc(r.why||'')+'</td><td>'+esc(r.cn||'')+'</td></tr>').join(''):'<tr><td colspan="9">No entries yet.</td></tr>'}
+function h1UI(){$('h1-body').innerHTML=DB.h1.length?DB.h1.map(l=>'<tr><td>'+esc(l.dt)+'</td><td>#'+esc(l.no)+'</td><td>'+esc(l.pt)+'</td><td>'+esc(l.addr||'-')+'</td><td>'+esc(l.doc)+'</td><td style="color:#dc2626;font-weight:700">'+esc(l.drug)+'</td><td>'+esc(l.mfg||'-')+'</td><td>'+esc(l.batch)+'</td><td>'+l.u+'</td></tr>').join(''):'<tr><td colspan="9">No H1 sales yet.</td></tr>'}
+
+/* ---------- admin ---------- */
+function addDoc(){const n=$('d-n').value.trim();if(!n)return alert('Enter doctor name.');DB.docs.push({n,d:$('d-d').value.trim(),ph:$('d-p').value.trim()});['d-n','d-d','d-p'].forEach(i=>$(i).value='');save();docUI()}
+function delDoc(i){DB.docs.splice(i,1);save();docUI()}
+function docUI(){$('doctorList').innerHTML='<option value="Self">'+DB.docs.map(d=>'<option value="'+esc(d.n+(d.d?' ('+d.d+')':''))+'">').join('');
+ $('doc-body').innerHTML=DB.docs.length?DB.docs.map((d,i)=>'<tr><td><b>'+esc(d.n)+'</b></td><td>'+esc(d.d)+'</td><td>'+esc(d.ph)+'</td><td><button class="dg" onclick="delDoc('+i+')">Remove</button></td></tr>').join(''):'<tr><td colspan="4">No doctors.</td></tr>'}
+async function addWorker(){if(!isAdm())return;const u=$('w-u').value.trim(),p=$('w-p').value.trim();if(!u||!p)return alert('Enter username and password.');if(p.length<6)return alert('The password must be at least 6 characters.');
+ if(DB.users.some(x=>x.u==u))return alert('Username already exists.');DB.users.push({u,h:await H(p),role:'worker'});$('w-u').value=$('w-p').value='';save();usrUI()}
+function delUser(u){if(!isAdm())return;if(confirm('Delete '+u+'?')){DB.users=DB.users.filter(x=>!(x.u==u&&x.role=='worker'));save();usrUI()}}
+/* ---------- account window: change username / password (everyone), reset a worker's password (admin) ---------- */
+let pwT=null,pwTries=0,pwUntil=0,pwTm=null;
+const $v=i=>$(i).value;
+function pwOpen(target){if(!me)return;pwT=target||null;clearTimeout(pwTm);
+ ['pw-cur','pw-new','pw-new2'].forEach(i=>{$(i).value='';$(i).type='password'});document.querySelectorAll('#pwm .eye').forEach(b=>b.textContent='👁');
+ $('pw-msg').textContent='';$('pw-msg').className='pmsg';$('pw-ok').disabled=false;
+ if(pwT){ // admin resets a worker (no current password needed, the admin is already signed in)
+  $('pw-t').textContent='🔑 Reset password';$('pw-who').innerHTML='Worker: <b>'+esc(pwT)+'</b>. Type a new password and tell it to the worker.';
+  $('pw-su').classList.add('hidden');$('pw-sc').classList.add('hidden');$('pw-nl').textContent='New password for '+pwT}
+ else{
+  $('pw-t').textContent='🔑 My account';$('pw-who').innerHTML=(isAdm()?'Admin: ':'Worker: ')+'<b>'+esc(me.u)+'</b>';
+  $('pw-su').classList.toggle('hidden',!isAdm());$('pw-sc').classList.remove('hidden');$('pw-u').value=me.u;
+  $('pw-nl').innerHTML='New password <span style="font-weight:400;color:var(--mu)">(leave empty to keep the old one)</span>'}
+ pwCheck();$('pwm').classList.remove('hidden');setTimeout(()=>{try{(pwT?$('pw-new'):$('pw-cur')).focus()}catch(e){}},50)}
+function pwClose(){clearTimeout(pwTm);$('pwm').classList.add('hidden');['pw-cur','pw-new','pw-new2'].forEach(i=>$(i).value='');pwT=null}
+function pwEye(id,b){const e=$(id);e.type=e.type=='password'?'text':'password';b.textContent=e.type=='password'?'👁':'🙈'}
+function pwScore(p){if(!p)return 0;let n=0;if(p.length>=6)n++;if(p.length>=9)n++;if(/[a-z]/i.test(p)&&/\d/.test(p))n++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p)||/[^A-Za-z0-9]/.test(p))n++;return p.length<6?1:Math.max(1,n)}
+function pwCheck(){const p=$v('pw-new').trim(),p2=$v('pw-new2').trim(),bar=$('pw-bar'),st=$('pw-str'),mt=$('pw-mt');
+ const sc=pwScore(p),L=['','Too short','Weak','Good','Strong','Very strong'],C=['#e2e8f0','#dc2626','#f59e0b','#84cc16','#16a34a','#15803d'];
+ if(!p){bar.style.width='0';st.textContent='At least 6 characters. Letters and numbers together are stronger.';st.style.color=''}
+ else{const k=p.length<6?1:Math.min(5,sc+1);bar.style.width=(k*20)+'%';bar.style.background=C[k];st.textContent=p.length<6?'Too short – at least 6 characters ('+p.length+' so far)':L[k];st.style.color=C[k]}
+ if(!p2){mt.textContent='';mt.style.color=''}else if(p==p2){mt.textContent='✔ Both passwords match';mt.style.color='#15803d'}else{mt.textContent='✖ The two passwords do not match yet';mt.style.color='#dc2626'}}
+function pwMsg(t,ok){const e=$('pw-msg');e.textContent=t;e.className='pmsg '+(ok?'pm-ok':'pm-bad')}
+async function pwSave(){if(!me)return;
+ if(Date.now()<pwUntil){pwMsg('Too many wrong tries. Wait '+Math.ceil((pwUntil-Date.now())/1000)+' seconds.');return}
+ const np=$v('pw-new').trim(),np2=$v('pw-new2').trim();
+ if(pwT){ // reset a worker
+  if(!isAdm())return;const w=DB.users.find(x=>x.u==pwT&&x.role=='worker');if(!w){pwMsg('That worker no longer exists.');return}
+  if(np.length<6){pwMsg('The new password must be at least 6 characters.');return}
+  if(np!=np2){pwMsg('The two passwords do not match.');return}
+  w.h=await H(np);save();usrUI();$('pw-ok').disabled=true;pwMsg('✔ Password changed for '+w.u+'.',true);pwTm=setTimeout(pwClose,1500);return}
+ const cur=$v('pw-cur').trim();
+ if(!cur){pwMsg('Type your current password first.');$('pw-cur').focus();return}
+ if(await H(cur)!=me.h){pwTries++;$('pw-cur').value='';$('pw-cur').focus();if(pwTries>=5){pwTries=0;pwUntil=Date.now()+30000;pwMsg('Too many wrong tries. Wait 30 seconds.')}else pwMsg('The current password is wrong.');return}
+ pwTries=0;
+ const nu=isAdm()?$v('pw-u').trim():me.u;
+ if(!nu){pwMsg('The username cannot be empty.');return}
+ if(DB.users.some(x=>x!==me&&x.u.toLowerCase()==nu.toLowerCase())){pwMsg('That username is already used.');return}
+ if(!np&&nu==me.u){pwMsg('Nothing to change. Type a new password or a new username.');return}
+ if(np){if(np.length<6){pwMsg('The new password must be at least 6 characters.');return}
+  if(np==cur){pwMsg('The new password must be different from the current one.');return}
+  if(np!=np2){pwMsg('The two new passwords do not match.');return}}
+ const un=nu!=me.u;me.u=nu;if(np)me.h=await H(np);save();$('role').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;usrUI();
+ $('pw-ok').disabled=true;pwMsg('✔ Saved. '+(np&&un?'Use the new username and password next time.':np?'Use the new password next time.':'Use the new username next time.'),true);pwTm=setTimeout(pwClose,1800)}
+function usrUI(){if(me&&$('cu-show'))$('cu-show').textContent=me.u;$('usr-body').innerHTML=DB.users.map(w=>'<tr><td><b>'+esc(w.u)+'</b></td><td>'+w.role+'</td><td>'+(w.role=='worker'?'<button class="lk" data-u="'+esc(w.u)+'" onclick="pwOpen(this.dataset.u)">🔑 Reset password</button> <button class="dg" data-u="'+esc(w.u)+'" onclick="delUser(this.dataset.u)">Remove</button>':'')+'</td></tr>').join('')}
+function saveSet(){if(!isAdm())return;const lw=parseInt($('st-low').value);DB.settings=Object.assign({},DB.settings,{name:$('st-n').value.trim(),dl:$('st-dl').value.trim(),addr:$('st-a').value.trim(),low:isNaN(lw)||lw<0?5:lw});save();shop();refreshAll();alert('Saved.')}
+
+/* ---------- Sales graphs ---------- */
+function graph(){const p=+$('g-p').value;let un=p==365?'m':'d',n=p==365?12:p;const keys=[],lab=[],now=new Date();
+ if(p==0){const first=DB.sales.reduce((m,b)=>b.date&&b.date<m?b.date:m,today()),y0=+first.slice(0,4),m0=+first.slice(5,7),mths=(now.getFullYear()-y0)*12+now.getMonth()+1-m0+1;
+  if(mths<=24){un='m';n=Math.max(mths,2)}else{un='y';n=now.getFullYear()-y0+1}}
+ const mo=un!='d';
+ for(let i=0;i<n;i++){const d=new Date();
+  if(un=='y'){const k=String(now.getFullYear()-(n-1-i));keys.push(k);lab.push(k)}
+  else if(un=='m'){d.setDate(1);d.setMonth(d.getMonth()-(n-1-i));const k=ds(d).slice(0,7);keys.push(k);lab.push(k.slice(5)+'/'+k.slice(2,4))}
+  else{d.setDate(d.getDate()-(n-1-i));const k=ds(d);keys.push(k);lab.push(k.slice(8)+'-'+k.slice(5,7))}}
+ const key=b=>un=='y'?b.date.slice(0,4):mo?b.date.slice(0,7):b.date,list=DB.sales.filter(b=>keys.includes(key(b))),vals=keys.map(k=>list.filter(b=>key(b)==k).reduce((a,b)=>a+b.total,0));
+ const tot=vals.reduce((a,b)=>a+b,0),kp=(l,v)=>'<div class="card" style="margin:0;text-align:center"><div class="muted" style="margin:0">'+l+'</div><div style="font-size:24px;font-weight:800;color:var(--ac)">'+v+'</div></div>';
+ $('g-kpi').innerHTML=kp('Revenue','₹'+f(tot))+kp('Bills',list.length)+kp('Average bill','₹'+f(list.length?tot/list.length:0));
+ if(!list.length){$('g-bar').innerHTML='<p class="muted">No sales in this period yet.</p>';$('g-top').innerHTML=$('g-mode').innerHTML='';return}
+ const W=700,Hh=200,bw=W/n,mxv=Math.max(1,...vals);
+ $('g-bar').innerHTML='<svg viewBox="0 0 700 250" style="width:100%">'+vals.map((v,i)=>{const h=v/mxv*Hh,x=i*bw+bw*.15,c=x+bw*.35;
+  return'<rect x="'+x+'" y="'+(Hh-h+20)+'" width="'+bw*.7+'" height="'+h+'" fill="var(--ac)" rx="3"><title>'+lab[i]+': ₹'+f(v)+'</title></rect>'+(n<=14&&v?'<text x="'+c+'" y="'+(Hh-h+14)+'" font-size="10" text-anchor="middle" fill="#475569">'+Math.round(v)+'</text>':'')+(n<=14||i%5==0?'<text x="'+c+'" y="238" font-size="10" text-anchor="middle" fill="#475569">'+lab[i]+'</text>':'')}).join('')+'</svg>';
+ const bars=(o,fmt)=>{const m=Math.max(1,...o.map(x=>x[1]));return o.map(x=>'<div style="display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px"><span style="width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x[0])+'</span><div style="flex:1;background:var(--z);border-radius:4px"><div style="height:16px;border-radius:4px;background:'+(x[2]||'var(--ac)')+';width:'+x[1]/m*100+'%"></div></div><b>'+fmt(x[1])+'</b></div>').join('')};
+ const t={};list.forEach(b=>b.rows.forEach(r=>t[r.n]=(t[r.n]||0)+lamt(r)));
+ $('g-top').innerHTML=bars(Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,6),v=>'₹'+Math.round(v));
+ const cu=list.filter(b=>b.mode!='r').reduce((a,b)=>a+b.total,0);
+ $('g-mode').innerHTML=bars([['Customer',cu,'#0284c7'],['RMP',tot-cu,'#ea580c']],v=>'₹'+Math.round(v));}
+/* ================= v3 additions ================= */
+function PM_open(sub){if(DESK)PM.openRoot(sub)}
+
+/* ---------- periods: day / week 1-4 / month ---------- */
+const WK=d=>{const n=+d.slice(8,10);return n<=7?1:n<=14?2:n<=21?3:4};
+const dim=(y,m)=>new Date(y,m,0).getDate(); /* m = 1..12 */
+function wkRange(ym,w){const y=+ym.slice(0,4),m=+ym.slice(5,7);return[ym+'-'+pad((w-1)*7+1),ym+'-'+pad(w==4?dim(y,m):w*7)]}
+function toISO(t){t=String(t||'');let m=t.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];
+ m=t.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);return m?m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]):''}
+const rdate=x=>x.d||toISO(x.dt||x.t)||today();
+const retAmt=x=>x.total!=null?x.total:ri(x).reduce((a,i)=>a+i.amt,0);
+function DAYS(){const m={},g=d=>m[d]=m[d]||{sales:[],rets:[],wo:[],h1:[]};
+ DB.sales.forEach(b=>{if(b.date)g(b.date).sales.push(b)});DB.rets.forEach(x=>g(rdate(x)).rets.push(x));DB.wo.forEach(x=>g(rdate(x)).wo.push(x));DB.h1.forEach(x=>g(rdate(x)).h1.push(x));return m}
+function periodData(from,to,map){map=map||DAYS();const P={sales:[],rets:[],wo:[],h1:[]};
+ Object.keys(map).filter(d=>d>=from&&d<=to).sort().forEach(d=>['sales','rets','wo','h1'].forEach(k=>{P[k]=P[k].concat(map[d][k])}));
+ P.sales.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)||(parseInt(a.no)-parseInt(b.no)));return P}
+function summarize(P,from,to,map){const S={bills:P.sales.length,rev:0,mrp:0,disc:0,cu:0,cuN:0,rm:0,rmN:0,items:0,h1N:P.h1.length,woU:0},med={};
+ P.sales.forEach(b=>{S.rev+=b.total;S.disc+=b.disc||0;b.rows.forEach(x=>{S.mrp+=x.mrp*x.q;S.items++;const m=med[x.n]=med[x.n]||{n:x.n,sh:0,un:0,amt:0,h1:false};if(x.ut=='Sheet')m.sh+=x.q;else m.un+=x.q;m.amt+=lamt(x);if(x.h1)m.h1=true});
+  if(b.mode=='r'){S.rm+=b.total;S.rmN++}else{S.cu+=b.total;S.cuN++}});
+ S.saved=Math.max(0,S.mrp-S.rev);S.ref=P.rets.reduce((a,x)=>a+retAmt(x),0);S.refN=P.rets.length;S.net=S.rev-S.ref;S.woU=P.wo.reduce((a,x)=>a+(+x.q||0),0);
+ S.med=Object.values(med).sort((a,b)=>b.amt-a.amt);
+ S.days=[];if(map){const a=new Date(from+'T00:00:00'),z=new Date(to+'T00:00:00');for(let d=new Date(a);d<=z;d.setDate(d.getDate()+1)){const k=ds(d),g=map[k]||{sales:[],rets:[]},rv=g.sales.reduce((t,b)=>t+b.total,0),rf=g.rets.reduce((t,x)=>t+retAmt(x),0);S.days.push({d:k,n:g.sales.length,rev:rv,ref:rf})}}
+ return S}
+const r2=n=>Math.round(n*100)/100;
+
+/* ---------- Records: daily / weekly / monthly JSON files ---------- */
+function chunkJson(type,label,from,to,map){const P=periodData(from,to,map),S=summarize(P,from,to,type=='day'?null:map);
+ const o={app:'PHARMAMITRA',period:type,label,from,to,summary:{bills:S.bills,sales:r2(S.rev),customerBills:S.cuN,customerSales:r2(S.cu),rmpBills:S.rmN,rmpSales:r2(S.rm),totalMRP:r2(S.mrp),roundOffDiscount:r2(S.disc),customerSaved:r2(S.saved),returns:S.refN,refunds:r2(S.ref),netSales:r2(S.net),writeOffUnits:S.woU,h1Entries:S.h1N}};
+ if(type!='day')o.dayWise=S.days.map(d=>({date:d.d,bills:d.n,sales:r2(d.rev),refunds:r2(d.ref),net:r2(d.rev-d.ref)}));
+ o.sales=P.sales;o.returns=P.rets;o.writeOffs=P.wo;o.h1Register=P.h1;return JSON.stringify(o,null,1)}
+function recFiles(){const map=DAYS(),out=[],wk=new Set(),mo=new Set();
+ Object.keys(map).sort().forEach(d=>{out.push(['Records/Daily',d+'.json',chunkJson('day',d,d,d,map)]);wk.add(d.slice(0,7)+'|'+WK(d));mo.add(d.slice(0,7))});
+ wk.forEach(k=>{const[ym,w]=k.split('|'),[f,t]=wkRange(ym,+w);out.push(['Records/Weekly',ym+'_Week'+w+'.json',chunkJson('week',ym+' Week '+w,f,t,map)])});
+ mo.forEach(ym=>out.push(['Records/Monthly',ym+'.json',chunkJson('month',ym,ym+'-01',ym+'-'+pad(dim(+ym.slice(0,4),+ym.slice(5,7))),map)]));return out}
+async function writeRecords(){if(!DESK)return 0;try{const r=await PM.putMany(recFiles());return r&&r.ok?r.written:0}catch(e){return 0}}
+async function rebuildRecords(){const e=$('rbm');e.textContent='Working…';const n=await writeRecords();e.textContent='✔ Done. '+n+' file(s) written/updated in the Records folder (Daily · Weekly · Monthly).';e.style.color='#16a34a'}
+
+/* ---------- PDF (sharp vector PDF made by Chromium; old picture-PDF only as a browser fallback) ---------- */
+const PDFCSS='@page{size:A4;margin:9mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Arial,"Segoe UI",sans-serif;color:#1e293b}table{border-collapse:collapse}thead{display:table-header-group}tr{page-break-inside:avoid}';
+const pdfDoc=(title,inner)=>'<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+PDFCSS+'</style></head><body>'+inner+'</body></html>';
+async function toPDF(sub,name,inner,title){
+ if(DESK){const p=await PM.pdf(sub,name,pdfDoc(title,inner));if(!p)throw new Error('pdf');return'Saved: '+p}
+ return saveOut(sub,name,await rasterPDF(inner),'application/pdf')}
+
+/* ---------- Automatic PDFs: made a few seconds after a bill / return / write-off, and for any recent day that has none ---------- */
+const pdfDirty=new Set();let pdfTmr=null,pdfBusy=false,PDFSTAT=null,JSONSTAT=null;
+function pdfTouch(d){if(!DESK)return;pdfDirty.add(d||today());clearTimeout(pdfTmr);pdfTmr=setTimeout(autoPDFs,20000)}
+async function autoPDFs(){if(pdfBusy||bkBusy){clearTimeout(pdfTmr);pdfTmr=setTimeout(autoPDFs,10000);return}
+ if(!pdfDirty.size)return;const dates=[...pdfDirty];pdfDirty.clear();pdfBusy=true;
+ try{const r=await makePDFsFor(dates);PDFSTAT={at:new Date(),made:r.made,failed:r.failed}}catch(e){PDFSTAT={at:new Date(),made:0,failed:1}}
+ finally{pdfBusy=false;autoStatus()}}
+async function catchUpPDFs(){if(!DESK)return;try{const have=new Set(await PM.list('PDF/Daily')),map=DAYS(),t=new Date();
+ for(let i=0;i<7;i++){const d=new Date(t);d.setDate(d.getDate()-i);const k=ds(d);if(map[k]&&map[k].sales.length&&!have.has('Daily_Summary_'+k+'.pdf'))pdfDirty.add(k)}
+ if(pdfDirty.size){clearTimeout(pdfTmr);pdfTmr=setTimeout(autoPDFs,8000)}}catch(e){}}
+function autoStatus(){const e=$('auto-st');if(!e||bkBusy)return;const t=d=>d.toLocaleTimeString();e.style.color=PDFSTAT&&PDFSTAT.failed?'#dc2626':'';
+ e.textContent='Automatic saving: JSON '+(JSONSTAT?'✔ '+t(JSONSTAT):'– starts with the next change')+' · PDFs '+(PDFSTAT?(PDFSTAT.failed?'⚠ '+PDFSTAT.failed+' failed (see Logs folder) '+t(PDFSTAT.at):'✔ '+t(PDFSTAT.at)):'– made a few seconds after the next bill')}
+
+/* ---------- Excel file (Backup now) ---------- */
+function excelSheets(){const n2=x=>Math.round((+x||0)*100)/100,no=x=>/^\d+$/.test(String(x))?+x:String(x==null?'':x);
+ const day={};DB.sales.forEach(b=>{const d=day[b.date]=day[b.date]||{n:0,s:0,r:0};d.n++;d.s+=+b.total||0});
+ DB.rets.forEach(x=>{const k=rdate(x),d=day[k]=day[k]||{n:0,s:0,r:0};d.r+=+retAmt(x)||0});
+ const S=[];
+ S.push({name:'Day-wise',rows:[['Date','Bills','Sales ₹','Returns ₹','Net ₹']].concat(Object.keys(day).sort().map(k=>[dmy(k),day[k].n,n2(day[k].s),n2(day[k].r),n2(day[k].s-day[k].r)]))});
+ S.push({name:'Bills',rows:[['Bill No','Date','Time','Patient / Customer','Gender','Age','Phone','Address','Referred by','Type','Items','Discount ₹','Total ₹','Paid ₹','Due ₹']].concat(DB.sales.map(b=>[no(b.no),dmy(b.date),b.time,b.name||'',b.sex||'',ageT(b),b.ph||'',b.addr||'',b.ref||'Self',b.mode=='r'?'RMP':'Customer',b.rows.length,n2(b.disc),n2(b.total),n2(b.pd!=null?b.pd:b.total),n2(b.due||0)]))});
+ const it=[['Bill No','Date','Medicine','Manufacturer','Batch','Expiry','Type','Qty','MRP','Price','Amount ₹','Schedule H1']];DB.sales.forEach(b=>b.rows.forEach(x=>{const bt=x.bt||[];it.push([no(b.no),dmy(b.date),x.n,bt.map(a=>a.mfg||'-').join(' / '),bt.map(a=>a.batch||'-').join(' / '),bt.map(a=>expF(a.exp)).join(' / '),x.ut,x.q,n2(x.mrp),n2(x.p),n2(lamt(x)),x.h1?'H1':''])}));S.push({name:'Bill items',rows:it});
+ S.push({name:'Stock',rows:[['Medicine','Manufacturer','Batch','Distributor','Invoice','Expiry','Units left','Pack size','Full sheets','Loose units','MRP (sheet)','Cost','Schedule H1']].concat(DB.inv.map(i=>[i.name,i.mfg||'',i.batch||'',i.dist||'',i.invno||'',dmy(i.exp),i.qty,i.pack||1,Math.floor(i.qty/(i.pack||1)),i.qty%(i.pack||1),n2(i.mrp),n2(i.cost),i.h1?'H1':'']))});
+ const pu=[['Date','Distributor','Invoice','GST no','Medicine','Manufacturer','Batch','Expiry','Sheets','Pack size','Cost','MRP']];DB.purch.forEach(p=>(p.items||[]).forEach(x=>pu.push([dmy(p.date),p.dist||'',p.inv||'',p.gst||'',x.n,x.mfg||'',x.batch||'',dmy(x.exp),x.sh,x.pack,n2(x.cost),n2(x.mrp)])));S.push({name:'Purchases',rows:pu});
+ S.push({name:'Returns',rows:[['Date','Bill No','Drugs','Reason','Refund ₹']].concat(DB.rets.map(x=>[dmy(rdate(x)),no(x.no),ri(x).map(i=>i.n+' × '+i.q).join(', '),x.why||'',n2(retAmt(x))]))});
+ S.push({name:'Write-offs',rows:[['Date','Drug','Manufacturer','Batch','Distributor','Units','Reason','Credit note']].concat(DB.wo.map(x=>[dmy(rdate(x)),x.med,x.mfg||'',x.batch||'',x.dist||'',x.q,x.why||'',x.cn||'']))});
+ S.push({name:'H1 register',rows:[['Date & time','Bill No','Patient','Patient address','Doctor','Drug','Manufacturer','Batch','Units']].concat(DB.h1.map(x=>[x.dt||dmy(x.d),no(x.no),x.pt||'',x.addr||'',x.doc||'',x.drug,x.mfg||'',x.batch||'',x.u]))});
+ S.push({name:'Khata balances',rows:[['Customer','Phone','Pending due ₹']].concat(accounts().filter(a=>a.bal>0.004).map(a=>[aName(a),a.ph,n2(a.bal)]))});
+ S.push({name:'Khata ledger',rows:[['Date','Time','Customer','Phone','Bill No','Entry','Amount ₹','Note']].concat(DB.dues.map(e=>[dmy(e.d),e.t||'',e.name||(e.nm||''),e.ph||'',e.no||'',e.type=='due'?'Due added':'Payment/Waived',n2(e.amt),e.note||'']))});
+ return S}
+async function makeExcel(){try{const nm='PHARMAMITRA_Data_'+today()+'.xlsx',p=await PM.excel(nm,excelSheets());return p?nm:null}catch(e){return null}}
+
+/* one summary PDF per day, per week and per month for the given dates (a failed file never stops the others) */
+async function makePDFsFor(dates){const days=new Set(),wks=new Map(),mons=new Set();let made=0,failed=0;
+ dates.forEach(d=>{days.add(d);const ym=d.slice(0,7),w=WK(d);wks.set(ym+'|'+w,[ym,w]);mons.add(ym)});
+ const one=async(sub,name,html,title)=>{try{await toPDF(sub,name,html,title);made++}catch(e){failed++}};
+ for(const d of days)await one(SUMSUB.day,'Daily_Summary_'+d+'.pdf',summaryHTML('day',d,d,dmy(d)),'Daily');
+ for(const [ym,w] of wks.values()){const r=wkRange(ym,w);await one(SUMSUB.week,wkFile(ym,w)+'.pdf',summaryHTML('week',r[0],r[1],'Week '+w+' · '+dmy(r[0])+' to '+dmy(r[1])),'Weekly')}
+ for(const ym of mons){const n=dim(+ym.slice(0,4),+ym.slice(5,7)),ml=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'});
+  await one(SUMSUB.month,'Monthly_Summary_'+ym+'.pdf',summaryHTML('month',ym+'-01',ym+'-'+pad(n),ml),'Monthly')}
+ return{made,failed}}
+
+/* ---------- Summary PDFs ---------- */
+const G1='#16a34a';
+function sTable(cols,rows){const th='padding:5px 7px;background:'+G1+';color:#fff;font-size:12px;border:1px solid #cbd5e1;',td='padding:4px 7px;border:1px solid #cbd5e1;font-size:12px;';
+ return'<table style="width:100%;margin:4px 0 12px"><thead><tr>'+cols.map(c=>'<th style="'+th+'text-align:'+(c[1]||'left')+'">'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,k)=>'<tr style="'+(r.st||'')+'">'+r.c.map((v,i)=>'<td style="'+td+'text-align:'+(cols[i][1]||'left')+';'+(k%2?'background:#f8fafc;':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const sH=t=>'<div style="font-size:14px;font-weight:700;color:#15803d;margin:12px 0 2px">'+t+'</div>';
+function summaryHTML(type,from,to,label){const map=DAYS(),P=periodData(from,to,map),S=summarize(P,from,to,map),s=DB.settings,name=s.name||'PHARMAMITRA',
+ title=type=='day'?'DAILY SUMMARY':type=='week'?'WEEKLY SUMMARY':'MONTHLY SUMMARY',k=(l,v)=>'<div style="border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px;padding:6px 10px"><div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase">'+l+'</div><div style="font-size:17px;font-weight:700;color:#15803d">'+v+'</div></div>';
+ let h='<div style="padding:6px 8px"><div style="background:'+G1+';color:#fff;border-radius:10px;padding:12px;text-align:center"><div style="font-size:24px;font-weight:700">'+esc(name)+'</div>'+(s.dl?'<div style="font-size:13px;margin-top:2px">'+esc(s.dl)+'</div>':'')+(s.addr?'<div style="font-size:13px">'+esc(s.addr)+'</div>':'')
+ +'<div style="display:inline-block;margin-top:6px;padding:2px 18px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700">'+title+'</div></div>'
+ +'<div style="text-align:center;font-size:15px;font-weight:700;margin:8px 0">'+esc(label)+'</div>'
+ +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+k('Bills',S.bills)+k('Total sales ₹',f(S.rev))+k('Customer bills ₹ ('+S.cuN+')',f(S.cu))+k('RMP bills ₹ ('+S.rmN+')',f(S.rm))
+ +k('Total MRP ₹',f(S.mrp))+k('Customers saved ₹',f(S.saved))+k('Round-off discount ₹',f(S.disc))+k('Returns ('+S.refN+') ₹',f(S.ref))+k('NET sales ₹',f(S.net))+k('Write-off units',S.woU)+k('H1 entries',S.h1N)+k('Items sold (lines)',S.items)+'</div>';
+ if(type!='day'){h+=sH('Day-wise')+sTable([['Date'],['Day'],['Bills','right'],['Sales ₹','right'],['Returns ₹','right'],['Net ₹','right']],S.days.map(d=>({c:[dmy(d.d),new Date(d.d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'}),d.n,f(d.rev),f(d.ref),f(d.rev-d.ref)]})))}
+ else if(P.sales.length){h+=sH('Bills of the day')+sTable([['#','center'],['Bill No'],['Time'],['Patient / Customer'],['Doctor'],['Nature'],['Lines','right'],['Amount ₹','right']],P.sales.map((b,i)=>({st:b.rows.some(x=>x.h1)?'color:#dc2626;font-weight:700;':'',c:[i+1,esc(b.no),esc(b.time),esc(b.name||'-'),esc(b.ref||'Self'),b.mode=='r'?'RMP':'Customer',b.rows.length,f(b.total)]})))}
+ if(S.med.length)h+=sH('Medicines sold (red = Schedule H1)')+sTable([['#','center'],['Medicine'],['Sheets','right'],['Units','right'],['Sales ₹','right']],S.med.slice(0,type=='day'?200:60).map((m,i)=>({st:m.h1?'color:#dc2626;font-weight:700;':'',c:[i+1,esc(m.n)+(m.h1?' (H1)':''),m.sh,m.un,f(m.amt)]})))+(S.med.length>60&&type!='day'?'<div style="font-size:11px;color:#475569">Top 60 medicines shown. Full details are in the Records folder.</div>':'');
+ if(P.rets.length)h+=sH('Returns / refunds')+sTable([['Date'],['Bill'],['Drugs'],['Refund ₹','right']],P.rets.map(x=>({c:[dmy(rdate(x)),'#'+esc(x.no),ri(x).map(i=>esc(i.n)+' × '+i.q).join(', '),f(retAmt(x))]})));
+ if(P.wo.length)h+=sH('Write-offs / returns to distributor')+sTable([['Date'],['Drug'],['Batch'],['Units','right'],['Reason']],P.wo.map(x=>({c:[dmy(rdate(x)),esc(x.med),esc(x.batch),x.q,esc(x.why||'')]})));
+ if(P.h1.length)h+=sH('Schedule H1 register')+sTable([['Date &amp; time'],['Bill'],['Patient'],['Doctor'],['Medicine'],['Batch'],['Units','right']],P.h1.map(l=>({st:'color:#dc2626;',c:[esc(l.dt),'#'+esc(l.no),esc(l.pt),esc(l.doc),esc(l.drug),esc(l.batch),l.u]})));
+ if(!S.bills&&!P.rets.length&&!P.wo.length)h+='<p style="text-align:center;color:#475569;margin:20px">No sales or entries in this period.</p>';
+ return h+'<div style="margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:6px;font-size:11px;color:#475569;text-align:center">Generated '+new Date().toLocaleString()+' · PHARMAMITRA</div></div>'}
+const SUMSUB={day:'PDF/Daily',week:'PDF/Weekly',month:'PDF/Monthly'};
+const wkFile=(ym,w)=>{const r=wkRange(ym,w);return'Weekly_Summary_'+ym+'_Week'+w+'_days_'+r[0].slice(8)+'-'+r[1].slice(8)};
+/* today's day + this week + this month: three PDFs, each overwrites the previous one of the same period */
+async function makePeriodPDFs(){const r=await makePDFsFor([today()]);if(r.failed)throw new Error('pdf')}
+async function makeSummary(type,from,to,label,file){const sub=SUMSUB[type],el=$('cal-msg');el.textContent='Creating PDF…';el.style.color='';
+ try{const m=await toPDF(sub,file+'.pdf',summaryHTML(type,from,to,label),file);el.textContent='✔ '+m;el.style.color='#16a34a'}catch(e){el.textContent='PDF could not be created.';el.style.color='#dc2626'}}
+
+/* ---------- Calendar ---------- */
+let calY=null,calM=0,calSel=null;
+function calInit(){const d=new Date();calY=d.getFullYear();calM=d.getMonth();calSel=today()}
+function calGo(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}calUI()}
+function calToday(){calInit();calUI()}
+function calPick(d){calSel=d;calUI()}
+function calOpen(no){const b=DB.sales.find(x=>x.no==no);if(b){loadBill(b);sw('billing',document.querySelector('.tb'))}}
+function calUI(){if(!DB||!$('cal-g'))return;if(calY==null)calInit();
+ const ym=calY+'-'+pad(calM+1),map=DAYS(),first=new Date(calY,calM,1).getDay(),n=dim(calY,calM+1),ex={};
+ DB.inv.filter(i=>i.qty>0&&i.exp).forEach(i=>{(ex[i.exp]=ex[i.exp]||[]).push(i)});
+ $('cal-t').textContent=new Date(calY,calM,1).toLocaleString('en-IN',{month:'long',year:'numeric'});
+ let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<div class="calh">'+x+'</div>').join('');
+ for(let i=0;i<first;i++)h+='<div class="cd z"></div>';
+ for(let d=1;d<=n;d++){const k=ym+'-'+pad(d),g=map[k],c=g?g.sales.length:0,t=g?g.sales.reduce((a,b)=>a+b.total,0):0;
+  h+='<button type="button" class="cd'+(k==today()?' t':'')+(k==calSel?' s':'')+'" onclick="calPick(\''+k+'\')"><b>'+d+'</b>'+(c?'<span class="a">₹'+Math.round(t)+'</span>'+c+' bill'+(c>1?'s':''):'')+(ex[k]?'<span class="dot" title="A batch expires on this day">🔴</span>':'')+(g&&g.h1.length?'<span style="color:#dc2626;font-weight:700;display:block">H1 '+g.h1.length+'</span>':'')+'</button>'}
+ $('cal-g').innerHTML=h;
+ let w='';for(let i=1;i<=4;i++){const[f1,t1]=wkRange(ym,i),P=periodData(f1,t1,map),tot=P.sales.reduce((a,b)=>a+b.total,0);
+  w+='<button type="button" onclick="makeSummary(\'week\',\''+f1+'\',\''+t1+'\',\'Week '+i+' · '+dmy(f1)+' to '+dmy(t1)+'\',\''+wkFile(ym,i)+'\')">📄 Week '+i+' ('+f1.slice(8)+'–'+t1.slice(8)+') · ₹'+Math.round(tot)+'</button>'}
+ const mt=periodData(ym+'-01',ym+'-'+pad(n),map).sales.reduce((a,b)=>a+b.total,0);
+ w+='<button type="button" class="wa" onclick="makeSummary(\'month\',\''+ym+'-01\',\''+ym+'-'+pad(n)+'\',\''+$('cal-t').textContent+'\',\'Monthly_Summary_'+ym+'\')">📄 Whole month · ₹'+Math.round(mt)+'</button>';
+ $('cal-w').innerHTML=w;
+ const g=map[calSel]||{sales:[],rets:[],wo:[],h1:[]},P=periodData(calSel,calSel,map),S=summarize(P),exs=ex[calSel]||[];
+ let d='<h4>'+new Date(calSel+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</h4><div class="kp4"><div><small>Bills</small><b>'+S.bills+'</b></div><div><small>Sales ₹</small><b>'+f(S.rev)+'</b></div><div><small>Returns ₹</small><b>'+f(S.ref)+'</b></div><div><small>Net ₹</small><b>'+f(S.net)+'</b></div></div>'
+  +'<div class="bar" style="margin:6px 0"><button onclick="makeSummary(\'day\',\''+calSel+'\',\''+calSel+'\',\''+dmy(calSel)+'\',\'Daily_Summary_'+calSel+'\')">📄 Daily summary PDF for '+dmy(calSel)+'</button></div>';
+ if(exs.length)d+='<div class="alertbox">🔴 <b>Expiring on this day:</b> '+exs.map(i=>esc(i.name)+' (batch '+esc(i.batch)+', '+i.qty+' units)').join(' · ')+'</div>';
+ d+=P.sales.length?'<div class="hl" style="max-height:340px">'+P.sales.map(b=>'<button type="button" class="hi" onclick="calOpen(\''+esc(b.no)+'\')"><div>#'+esc(b.no)+' '+esc(b.name||'Customer')+' <small>'+esc(b.time)+(b.mode=='r'?' · RMP':'')+(b.rows.some(x=>x.h1)?' · <span style="color:#dc2626;font-weight:700">H1</span>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></button>').join('')+'</div>':'<p class="muted">No bills on this day.</p>';
+ $('cal-day').innerHTML=d}
+
+/* ---------- Alerts while billing + order notes ---------- */
+const daysTo=e=>Math.round((new Date(e+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+const lowLim=()=>{const v=DB&&DB.settings?DB.settings.low:undefined;return v===undefined||v===''||v===null||isNaN(v)?5:+v};
+function stockMap(){const m={};DB.inv.forEach(i=>{const k=i.name.toLowerCase(),g=m[k]=m[k]||{name:i.name,pack:i.pack||1,units:0,all:0,batches:[],dist:'',h1:false,t:0};
+ g.all+=i.qty;if(i.exp>=today())g.units+=i.qty;if(i.h1)g.h1=true;g.batches.push(i);if(i.id>=g.t){g.t=i.id;g.dist=i.dist||'';g.pack=i.pack||g.pack}});return m}
+function alertLines(tr,deduct,sm){const m=tr._m;if(!m)return[];const g=(sm||stockMap())[m.name.toLowerCase()];if(!g)return[];
+ const q=parseFloat(tr.querySelector('.q').value)||0,use=deduct?q:0,rem=g.units-use,pk=m.pack||1,L=[];
+ if(rem<=0)L.push('🔴 <b>'+esc(g.name)+'</b>: OUT OF STOCK after this bill – order it');
+ else if(rem<=lowLim()*pk)L.push('🟠 <b>'+esc(g.name)+'</b>: LOW STOCK – only '+rem+' units ('+Math.floor(rem/pk)+' sheets) left – order it');
+ g.batches.filter(i=>i.qty>0&&xs(i)=='n').sort(byExp).forEach(i=>L.push('🟡 <b>'+esc(g.name)+'</b>: batch '+esc(i.batch)+' NEAR EXPIRY – '+dmy(i.exp)+' ('+daysTo(i.exp)+' days), '+i.qty+' units'));
+ g.batches.filter(i=>i.qty>0&&xs(i)=='e').forEach(i=>L.push('⛔ <b>'+esc(g.name)+'</b>: batch '+esc(i.batch)+' EXPIRED '+dmy(i.exp)+' ('+i.qty+' units) – do not sell, write it off'));
+ return L}
+function renderAlerts(){const box=$('alerts');if(!box||!DB||!rows)return;const sm=stockMap(),seen=new Set(),L=[];
+ [...rows.children].forEach(tr=>alertLines(tr,!loadedNo,sm).forEach(x=>{if(!seen.has(x)){seen.add(x);L.push(x)}}));
+ box.classList.toggle('hidden',!L.length);box.innerHTML=L.length?'<b class="h">📝 Note these for your order notebook:</b>'+L.map(x=>'<div>'+x+'</div>').join(''):''}
+let toastT=null;
+function toast(L){const t=$('toast');if(!t||!L.length)return;t.innerHTML=L.join('<br>');t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),9000)}
+function orderData(){const sm=stockMap(),lim=lowLim(),low=[],near=[],exp=[];
+ Object.values(sm).forEach(g=>{if(g.units<=lim*(g.pack||1))low.push(g);g.batches.filter(i=>i.qty>0).forEach(i=>{const s=xs(i);if(s=='n')near.push(i);else if(s=='e')exp.push(i)})});
+ low.sort((a,b)=>a.units/(a.pack||1)-b.units/(b.pack||1)||a.name.localeCompare(b.name));near.sort(byExp);exp.sort(byExp);return{low,near,exp}}
+function orderInner(O,forPdf){const T=(a,b)=>forPdf?sTable(a,b):sTbl2(a,b);
+ return sH('🟠 Low stock – order these ('+O.low.length+')  ·  limit: '+lowLim()+' sheets or fewer')+(O.low.length?T([['#','center'],['Medicine'],['Left (units)','right'],['Left (sheets)','right'],['Last distributor']],O.low.map((g,i)=>({st:g.units<=0?'color:#dc2626;font-weight:700;':'',c:[i+1,esc(g.name)+(g.h1?' (H1)':''),g.units,Math.floor(g.units/(g.pack||1)),esc(g.dist||'-')]}))):'<div class="muted">Nothing is low.</div>')
+ +sH('🟡 Near expiry – within 6 months ('+O.near.length+')')+(O.near.length?T([['#','center'],['Medicine'],['Batch'],['Expiry'],['Days left','right'],['Units','right'],['Distributor / Invoice']],O.near.map((i,k)=>({c:[k+1,esc(i.name),esc(i.batch),dmy(i.exp),daysTo(i.exp),i.qty,esc((i.dist||'-')+' / '+(i.invno||'-'))]}))):'<div class="muted">None.</div>')
+ +sH('⛔ Expired – write off / return to distributor ('+O.exp.length+')')+(O.exp.length?T([['#','center'],['Medicine'],['Batch'],['Expired on'],['Units','right'],['Distributor / Invoice']],O.exp.map((i,k)=>({st:'color:#dc2626;',c:[k+1,esc(i.name),esc(i.batch),dmy(i.exp),i.qty,esc((i.dist||'-')+' / '+(i.invno||'-'))]}))):'<div class="muted">None.</div>')}
+function sTbl2(cols,rws){return'<div class="tbl"><table style="min-width:0"><thead><tr>'+cols.map(c=>'<th style="text-align:'+(c[1]||'left')+'">'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rws.map(r=>'<tr style="'+(r.st||'')+'">'+r.c.map((v,i)=>'<td style="text-align:'+(cols[i][1]||'left')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function orderUI(){if(!$('ordl'))return;const O=orderData(),n=O.low.length+O.near.length+O.exp.length;$('ordc').textContent=n?'('+n+' item'+(n>1?'s':'')+')':'(nothing to order)';$('ordc').style.color=n?'#dc2626':'#16a34a';$('ordl').innerHTML=orderInner(O,false);lowUI(O)}
+function lowUI(O){const el=$('lowl');if(!el)return;$('lowc').textContent=O.low.length?'('+O.low.length+')':'(none)';$('lowc').style.color=O.low.length?'#dc2626':'#16a34a';$('lowlim').textContent=lowLim();
+ el.innerHTML=O.low.length?sTbl2([['#','center'],['Medicine'],['Left (units)','right'],['Left (sheets)','right'],['Status'],['Last distributor']],O.low.map((g,i)=>({st:g.units<=0?'color:#dc2626;font-weight:700;':'',c:[i+1,esc(g.name)+(g.h1?' (H1)':''),g.units,Math.floor(g.units/(g.pack||1)),g.units<=0?'OUT OF STOCK':'LOW',esc(g.dist||'-')]}))):'<p class="muted">Nothing is low. 👍</p>'}
+async function lowPDF(){const O=orderData(),s=DB.settings,h='<div style="padding:6px 8px"><div style="background:'+G1+';color:#fff;border-radius:10px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700">'+esc(s.name||'PHARMAMITRA')+'</div><div style="display:inline-block;margin-top:6px;padding:2px 18px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700">LOW STOCK · '+dmy(today())+'</div></div>'+
+ (O.low.length?sTable([['#','center'],['Medicine'],['Left (units)','right'],['Left (sheets)','right'],['Status'],['Last distributor']],O.low.map((g,i)=>({st:g.units<=0?'color:#dc2626;font-weight:700;':'',c:[i+1,esc(g.name)+(g.h1?' (H1)':''),g.units,Math.floor(g.units/(g.pack||1)),g.units<=0?'OUT OF STOCK':'LOW',esc(g.dist||'-')]}))):'<p>Nothing is low.</p>')+'</div>';
+ try{alert(await toPDF('Orders','Low_Stock_'+today()+'.pdf',h,'Low stock '+today()))}catch(e){alert('PDF could not be created.')}}
+async function orderPDF(){const O=orderData(),s=DB.settings,h='<div style="padding:6px 8px"><div style="background:'+G1+';color:#fff;border-radius:10px;padding:12px;text-align:center"><div style="font-size:22px;font-weight:700">'+esc(s.name||'PHARMAMITRA')+'</div><div style="display:inline-block;margin-top:6px;padding:2px 18px;border:1px solid #fff;border-radius:20px;font-size:13px;font-weight:700">ORDER NOTES · '+dmy(today())+'</div></div>'+orderInner(O,true)+'</div>';
+ try{alert(await toPDF('Orders','Order_List_'+today()+'.pdf',h,'Order list '+today()))}catch(e){alert('PDF could not be created.')}}
+
+/* ---------- Storage tab: pen-drive copy and restore ---------- */
+function stUI(){autoStatus();{const m=$('mob-st');if(m){m.style.display=DESK?'none':'';const L=DB.meta;$('rev-info').textContent='Revision '+L.rev+' · last synced revision '+L.baseRev+(L.rev>L.baseRev?' · changes not yet on the pen drive':' · nothing new since last backup');}}const e=$('st-root');if(e)e.textContent=DESK?PM.info().root:'this browser (no folder)';const l=$('pen-last');if(l)l.textContent=DB.penLast?'Last pen-drive copy: '+DB.penLast:'No pen-drive copy has been made yet.';badge()}
+async function copyAllUI(){const el=$('cp-msg');
+ if(!DESK){el.textContent='The pen-drive copy works in the Windows program.';return}
+ el.style.color='';el.textContent='Saving the latest backups…';await writeFolder(false);
+ el.textContent='Choose the pen drive in the window that opens…';
+ let r;try{r=await PM.copyAll(snap(true))}catch(e){r={ok:false,error:'The copy could not be started.'}}
+ if(r.cancelled){el.textContent='Cancelled. Nothing was copied.';return}
+ if(!r.ok){el.style.color='#dc2626';el.textContent='✖ '+(r.error||'The copy failed.');alert('The copy failed.\n\n'+(r.error||''));return}
+ DB.penLast=new Date().toLocaleString();markHandoff();stUI();
+ if(r.failed){el.style.color='#dc2626';el.textContent='⚠ Copied to '+r.dest+' but '+r.failed+' file(s) could not be copied'+(r.err?' ('+r.err+')':'')+'. Is the pen drive full or locked? Try again.';return}
+ el.style.color='#16a34a';el.textContent='✔ Full copy is in '+r.dest+' – '+r.copied+' new/changed file(s) copied, '+r.skipped+' already up to date. Single data file: '+r.full+'. You can now remove the pen drive.'}
+/* one place that restores from any backup text (pen drive, a date in the list, or a file the person browsed to) */
+async function restoreApply(text,label,from){
+ if(DB.users.length&&!isAdm())return;
+ let d;try{const o=JSON.parse(text);d=o.data||o;if(!d.users||!d.inv||!d.sales)throw 0}catch(e){alert('This is not a PHARMAMITRA backup file.\n\nChoose a file named  PHARMAMITRA_Backup_<date>.json  or  PHARMAMITRA_Full_<date>.json.');return}
+ const G=await syncGuard(d,label);if(!G.go)return;
+ try{if(!applyBackup(text,true,G.mo))return}catch(e){alert('The backup could not be read.');return}
+ let f=null;if(from){try{f=await PM.restoreFiles(from)}catch(e){}}
+ alert('✔ Data restored.'+(f&&f.ok?'\n'+f.copied+' bill/report file(s) were brought back too.':'')+'\n\nPlease log in.');init()}
+async function restorePen(){if(!DESK)return;if(DB.users.length&&!isAdm())return;
+ const r=await PM.pickRestore();if(!r||r.cancelled)return;
+ if(!r.ok){alert(r.error||'Nothing could be restored from that folder.');return}
+ await restoreApply(r.text,'Pen-drive copy found in:\n'+r.from+'\n',r.from)}
+async function restoreBrowse(){if(!DESK)return;if(DB.users.length&&!isAdm())return;
+ const r=await PM.pickBackupFile();if(!r||r.cancelled)return;
+ if(!r.ok){alert(r.error||'That file could not be used.');return}
+ await restoreApply(r.text,'File: '+r.name+'\n',null)}
+function bkLabel(b){let x;
+ if(b.kind=='Daily'&&(x=b.name.match(/(\d{4})-(\d{2})-(\d{2})/)))return dmy(x[0]);
+ if(b.kind=='Weekly'&&(x=b.name.match(/(\d{4}-\d{2})_Week(\d)_days_(\d+)-(\d+)/)))return 'Week '+x[2]+' of '+x[1]+' (days '+x[3]+' to '+x[4]+')';
+ if(b.kind=='Monthly'&&(x=b.name.match(/(\d{4}-\d{2})/)))return 'Whole month '+x[1];
+ return b.name}
+async function restoreList(){if(!DESK)return;if(DB.users.length&&!isAdm())return;
+ let list=[];try{list=await PM.listBackups()}catch(e){}
+ if(!list.length){alert('No automatic backups were found on this computer yet.\n\nUse the pen-drive restore or "Browse for a backup file".');return}
+ const G=[['Daily','Daily backups – the data as it was on that day'],['Weekly','Weekly backups'],['Monthly','Monthly backups'],['Safety','Safety copies (made automatically before a restore or a fresh start)']];let h='';
+ G.forEach(([k,t])=>{const L=list.filter(x=>x.kind==k);if(!L.length)return;h+='<div class="rlh">'+t+'</div>'+L.map(x=>'<div class="rl"><div><b>'+esc(bkLabel(x))+'</b><small>saved '+new Date(x.mtime).toLocaleString('en-IN')+' · '+Math.max(1,Math.round(x.size/1024))+' KB</small></div><button type="button" class="or" data-sub="'+esc(x.sub)+'" data-name="'+esc(x.name)+'" data-lbl="'+esc(bkLabel(x))+'" onclick="restoreOne(this)">Restore</button></div>').join('')});
+ $('rl-body').innerHTML=h;$('rlm').classList.remove('hidden')}
+async function restoreOne(btn){const r=await PM.readBackup(btn.dataset.sub,btn.dataset.name);
+ if(!r||!r.ok){alert((r&&r.error)||'That backup could not be read.');return}
+ $('rlm').classList.add('hidden');await restoreApply(r.text,'Backup: '+btn.dataset.lbl+'\n',null)}
+
+/* ---------- Fresh start ---------- */
+function wpLock(){const on=$('wp').value==='DELETE';document.querySelectorAll('.wpb').forEach(b=>b.disabled=!on)}
+async function wipe(all){if(!isAdm())return;if($('wp').value!=='DELETE')return;
+ if(!confirm((all?'DELETE EVERYTHING?\n\nAll bills, returns, write-offs, H1 register, stock and purchases will be erased.':'DELETE ALL BILLS?\n\nAll bills, returns, write-offs and the H1 register will be erased. Stock stays as it is now.')+'\n\nThe Records, PDF and Bills files are emptied too. Bill numbers restart from 1.\nA safety backup is saved first.\n\nContinue?'))return;
+ const d=new Date(),nm='PHARMAMITRA_BeforeWipe_'+today()+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.json';
+ if(DESK){if(!await PM.put('Backups',nm,snap())){alert('The safety backup could not be saved, so NOTHING was deleted.');return}}else await saveOut('Backups',nm,snap(),'application/json');
+ DB.sales=[];DB.rets=[];DB.wo=[];DB.h1=[];DB.last=0;if(all){DB.inv=[];DB.purch=[];DB.dists={}}
+ save();if(DESK)await PM.clear(['Records','PDF','Bills']);
+ $('wp').value='';wpLock();fresh();refreshAll();calInit();calUI();
+ $('wpm').textContent='✔ Fresh start done at '+new Date().toLocaleTimeString()+'. Safety backup: Backups\\'+nm;$('wpm').style.color='#16a34a';alert('Fresh start done. Next bill number: '+$('billno').value)}
+
+
+if(DESK){
+ rootDir=async()=>({name:'PHARMAMITRA'});
+ fput=async(sub,name,data)=>{try{let d=data;if(d instanceof Blob)d=new Uint8Array(await d.arrayBuffer());return !!(await PM.put(sub,name,d))}catch(e){return false}};
+ makeRoot=async()=>{PM.openRoot();return null};
+ pickFolder=async()=>{PM.openRoot()};
+ fsUI=async()=>{const e=$('fs'),i=PM.info();if(e)e.textContent='✔ Data folder: '+i.root};
+ writeFolder=async()=>{try{const r=await PM.backup(snap());if(r&&r.ok){markBk();await writeRecords();JSONSTAT=new Date();autoStatus();return true}}catch(e){}return false};
+ window.print=()=>PM.print().then(()=>window.dispatchEvent(new Event('afterprint')));
+ const _a=window.alert.bind(window),_c=window.confirm.bind(window);
+ window.alert=m=>{_a(m);PM.refocus()};
+ window.confirm=m=>{const r=_c(m);PM.refocus();return r};
+}
+
+/* ---------- offline medicine search: debounced, min 2 letters, cached, no API / no keys ---------- */
+const sug=document.createElement('div');sug.id='sug';sug.className='hidden';document.body.appendChild(sug);
+sug.addEventListener('mousedown',e=>e.preventDefault());
+function sugHide(){sug.classList.add('hidden');sugTr=null}
+function sugPos(nm){const r=nm.getBoundingClientRect();sug.style.left=r.left+'px';sug.style.width=r.width+'px';
+ const below=innerHeight-r.bottom-8;if(below<150&&r.top>below){sug.style.top='auto';sug.style.bottom=(innerHeight-r.top+2)+'px';sug.style.maxHeight=Math.min(r.top-8,320)+'px'}else{sug.style.bottom='auto';sug.style.top=(r.bottom+2)+'px';sug.style.maxHeight=Math.min(below,320)+'px'}sug.classList.remove('hidden')}
+function sugMsg(nm,t){sug.innerHTML='<div class="sl">'+t+'</div>';sugPos(nm)}
+function medFind(q){q=q.trim().toLowerCase();if(!q)return MI.slice(0,30);if(q.length<2)return null;let r=MC.get(q);if(r)return r;
+ const a=[],b=[];for(const m of MI){const p=m.l.indexOf(q);if(p==0)a.push(m);else if(p>0)b.push(m)}
+ r=a.concat(b).slice(0,30);if(MC.size>150)MC.clear();MC.set(q,r);return r}
+function sugFor(tr,nm){const v=nm.value,r=medFind(v);if(document.activeElement!==nm||r===null||!r.length||(r.length==1&&r[0].l==v.trim().toLowerCase())){if(sugTr===tr||r===null)sugHide();return}
+ sugTr=tr;sug.innerHTML=r.map((m,i)=>'<div data-i="'+i+'"><b>'+esc(m.n)+'</b><small>Stock '+m.s+' · ₹'+f(m.mrp)+(m.h1?' · H1':'')+'</small></div>').join('');
+ sug.onclick=e=>{const d=e.target.closest('[data-i]');if(!d)return;nm.value=r[+d.dataset.i].n;sugHide();nm.dispatchEvent(new Event('change'))};sugPos(nm)}
+window.addEventListener('scroll',()=>{if(!sug.classList.contains('hidden'))sugHide()},{passive:true});
+
+/* ---------- fingerprint unlock (Android BiometricPrompt bridge, else WebAuthn) ----------
+   Only the username is remembered on this device – the password is never stored. */
+const bioGet=()=>{try{return JSON.parse(localStorage.getItem('pm_bio')||'null')}catch(e){return null}};
+const bioOn=()=>!!bioGet();
+const bioNat=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BiometricAuth;
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function bioAvail(){if(bioNat()){try{return !!(await Capacitor.Plugins.BiometricAuth.checkBiometry()).isAvailable}catch(e){return false}}
+ try{return !!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+async function bioVerify(cid){
+ if(bioNat()){try{await Capacitor.Plugins.BiometricAuth.authenticate({reason:'Unlock PHARMAMITRA',cancelTitle:'Use password',allowDeviceCredential:false,androidTitle:'PHARMAMITRA',androidSubtitle:'Touch the fingerprint sensor'});return true}catch(e){return false}}
+ try{const o={publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),timeout:60000,userVerification:'required'}};if(cid)o.publicKey.allowCredentials=[{type:'public-key',id:unb64u(cid),transports:['internal']}];await navigator.credentials.get(o);return true}catch(e){return false}}
+async function bioEnroll(u){if(!await bioAvail())return false;
+ if(bioNat()){if(!await bioVerify())return false;localStorage.setItem('pm_bio',JSON.stringify({u,m:'n'}));return true}
+ try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PHARMAMITRA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+  localStorage.setItem('pm_bio',JSON.stringify({u,m:'w',cid:b64u(c.rawId)}));return true}catch(e){return false}}
+function bioShow(){const b=bioGet();$('bio-grp').classList.toggle('hidden',!b);clearTimeout(window._bt);if(b)window._bt=setTimeout(()=>{if(!me&&!$('login').classList.contains('hidden'))bioUnlock()},500)}
+function bioShowLock(){const b=bioGet(),ok=!!(b&&me&&b.u==me.u);$('lk-bio').classList.toggle('hidden',!ok);clearTimeout(window._bl);if(ok)window._bl=setTimeout(()=>{if(locked)bioLock()},500)}
+function bioRemove(){if(confirm('Remove fingerprint unlock from this device?')){localStorage.removeItem('pm_bio');bioShow()}}
+async function bioOffer(){if(!me||locked)return;const b=bioGet();if(b&&b.u==me.u)return;if(localStorage.getItem('pm_bio_no')==me.u)return;if(!await bioAvail())return;
+ if(confirm('Enable fingerprint unlock for "'+me.u+'" on this device?\n\nNext time you can open PHARMAMITRA with your fingerprint. Your password stays as the fallback.')){
+  if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up. You can still log in with your password.')}
+ else localStorage.setItem('pm_bio_no',me.u)}
+async function bioUnlock(){const b=bioGet();if(!b)return;const x=DB.users.find(y=>y.u==b.u);if(!x){localStorage.removeItem('pm_bio');bioShow();return}
+ if(!await bioVerify(b.cid)){$('le').textContent='Fingerprint not recognised – use your password.';$('le').classList.remove('hidden');return}
+ me=x;lastAct=Date.now();$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs()}
+async function bioLock(){const b=bioGet();if(!b||!me||b.u!=me.u)return;
+ if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint not recognised – enter your password.';return}
+ locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
+hydrate().then(()=>init());
+if(!DESK&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
