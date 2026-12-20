@@ -242,6 +242,34 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 .bc .ba{grid-template-columns:repeat(2,1fr)!important}
 .ofg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 @media screen and (max-width:420px){.hdr{gap:6px!important}.hdr .ib{width:32px;height:32px}.pill{font-size:10px;padding:3px 7px}}
+
+body.locked #dash{visibility:hidden}
+@media screen and (max-width:768px){
+button,select,input:not([type=checkbox]):not([type=radio]),.tb,.lk{min-height:44px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px}
+.hdr{min-height:52px}.hdr .ib{width:44px!important;height:44px!important}.pill{font-size:10px;padding:3px 6px}
+#rows .x{min-width:44px;min-height:44px}
+#t-billing .bar.act{position:sticky;bottom:58px;z-index:19;background:var(--card);padding:6px 0 2px;margin-top:6px}
+.modal{align-items:flex-end!important;padding:0!important}
+.modal>div,.mbox{width:100%!important;max-width:100%!important;border-radius:16px 16px 0 0!important;max-height:88vh;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));animation:shup .2s ease-out}
+@keyframes shup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.tc:not(#t-billing) .tbl{overflow:visible!important;border:0!important}
+.tc:not(#t-billing) table.cz{display:block!important;min-width:0!important;width:100%!important}
+.tc:not(#t-billing) table.cz thead{display:none!important}
+.tc:not(#t-billing) table.cz tbody{display:grid!important;gap:8px}
+.tc:not(#t-billing) table.cz tr{display:block!important;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;background:var(--card)!important}
+.tc:not(#t-billing) table.cz td{display:flex!important;justify-content:space-between;align-items:center;gap:10px;border:0!important;padding:4px 0!important;width:auto!important;min-width:0!important;text-align:right!important;background:none!important;white-space:normal!important}
+.tc:not(#t-billing) table.cz td::before{content:attr(data-l);flex:none;max-width:45%;font-size:11px;font-weight:700;color:var(--mu);text-align:left;text-transform:uppercase}
+.tc:not(#t-billing) table.cz td:empty{display:none!important}
+.tc:not(#t-billing) table.cz td[colspan]::before{display:none}
+.tc:not(#t-billing) table.cz td input,.tc:not(#t-billing) table.cz td select{width:auto!important;max-width:55%;text-align:right}
+#p-rows tr{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 8px}
+#p-rows td{display:block!important;text-align:left!important}
+#p-rows td::before{display:block!important;max-width:none!important;margin-bottom:2px}
+#p-rows td:first-child{grid-column:1/-1}
+#p-rows td input,#p-rows td select{width:100%!important;max-width:100%!important;text-align:left!important}
+}
+@media screen and (max-width:768px){.hdr{gap:4px!important}.hdr .ib{width:40px!important;height:40px!important;min-height:0!important;position:relative}.hdr .ib::after{content:"";position:absolute;inset:-2px}.hdr h2{min-width:30px}}
 </style></head><body>
 <div class="container">
 
@@ -258,15 +286,15 @@ html,body{overflow-x:clip!important}body{padding-bottom:0!important}
 <button onclick="setupFolder()" style="width:100%">📁 Choose location &amp; create folder</button><br><br><button class="lk" onclick="finishSetup()">Skip (files will download instead)</button></div></div>
 
 <div id="login" class="auth card hidden"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>PHARMAMITRA Login</h2>
-<div id="bio-grp" class="hidden"><button type="button" class="bio" onclick="bioUnlock()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><div class="muted" style="margin:8px 0 0">or sign in with your password <a href="#" onclick="bioRemove();return false" style="color:var(--mu)">(remove fingerprint)</a></div></div>
+<div id="bio-grp" class="hidden"><button type="button" class="bio" onclick="bioUnlock()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button type="button" class="lk" onclick="usePw()" style="width:100%;margin-top:8px">Use password instead</button><div class="muted" style="margin:8px 0 0">or sign in with your password <a href="#" onclick="bioRemove();return false" style="color:var(--mu)">(remove fingerprint)</a></div></div>
 <div class="fld"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none"></div>
 <div class="fld"><label>Password</label><div class="w"><input type="password" id="lp" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><button type="button" class="eye" onclick="pwEye('lp',this)" aria-label="Show or hide password">👁</button></div></div>
 <button onclick="login()" style="width:100%;margin-top:6px">Login</button><div id="le" class="err hidden">Invalid username or password.</div>
 </div>
 
-<div id="lockscr" class="hidden" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center"><div class="auth card" style="max-width:380px;width:92%;text-align:center"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>🔒 PHARMAMITRA is locked</h2><p class="muted" id="lk-u"></p><input type="password" id="lk-p" placeholder="Enter your password" onkeydown="if(event.key=='Enter')unlockNow()" style="width:100%"><br><br><button type="button" id="lk-bio" class="bio hidden" onclick="bioLock()" style="margin-bottom:10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button onclick="unlockNow()" style="width:100%">Unlock</button><div id="lk-e" class="err" style="margin-top:8px"></div><br><button class="lk" onclick="lockSwitch()">Sign in as a different user</button></div></div>
+<div id="lockscr" class="hidden" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center"><div class="auth card" style="max-width:380px;width:92%;text-align:center"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>🔒 PHARMAMITRA is locked</h2><p class="muted" id="lk-u"></p><input type="password" id="lk-p" placeholder="Enter your password" onkeydown="if(event.key=='Enter')unlockNow()" style="width:100%"><br><br><button type="button" id="lk-bio" class="bio hidden" onclick="bioLock()" style="margin-bottom:10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button type="button" class="lk" onclick="usePw()" style="width:100%;margin-bottom:10px">Use password instead</button><button onclick="unlockNow()" style="width:100%">Unlock</button><div id="lk-e" class="err" style="margin-top:8px"></div><br><button class="lk" onclick="lockSwitch()">Sign in as a different user</button></div></div>
 <div id="dash" class="hidden">
-<div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="bioToggle()" aria-label="Fingerprint unlock" title="Fingerprint unlock on/off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/></svg></button><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logout()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
+<div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="bioToggle()" aria-label="Fingerprint unlock" title="Fingerprint unlock on/off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/></svg></button><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logoutSafe()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
 <div class="lay">
 <div class="side">
 <button class="tb on" onclick="sw('billing',this)"><i>💳</i>Billing</button>
@@ -483,10 +511,10 @@ async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEnc
 let locked=false,lastAct=Date.now(),lkTries=0,lkUntil=0;
 const isAdm=()=>!!me&&me.role=='admin';
 const lockMin=()=>{const v=DB&&DB.settings?DB.settings.lock:undefined;return v===undefined?5:v};
-function lockNow(){if(!me||locked)return;try{pwClose()}catch(e){}locked=true;$('dash').inert=true;$('lk-u').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;$('lk-p').value='';$('lk-e').textContent='';$('lockscr').classList.remove('hidden');bioShowLock();setTimeout(()=>{if(!bioOn())$('lk-p').focus()},50)}
+function lockNow(){if(!me||locked)return;try{pwClose()}catch(e){}locked=true;$('dash').inert=true;document.body.classList.add('locked');$('lk-u').textContent='PHARMAMITRA is locked';$('lk-p').value='';$('lk-e').textContent='';$('lockscr').classList.remove('hidden');bioShowLock();setTimeout(()=>{if(bioOn()&&locked)bioLock();else $('lk-p').focus()},250)}
 async function unlockNow(){if(!me)return;if(Date.now()<lkUntil){$('lk-e').textContent='Too many wrong tries. Wait '+Math.ceil((lkUntil-Date.now())/1000)+' seconds.';return}
- const h=await H($('lk-p').value.trim());
- if(h==me.h){locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
+ const ok=await vH($('lk-p').value.trim(),me.h);
+ if(ok){locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;document.body.classList.remove('locked');$('lk-p').value='';lastAct=Date.now()}
  else{lkTries++;$('lk-p').value='';if(lkTries>=5){lkTries=0;lkUntil=Date.now()+30000;$('lk-e').textContent='Too many wrong tries. Wait 30 seconds.'}else $('lk-e').textContent='Wrong password.'}}
 function lockSwitch(){logout()}
 ['mousemove','mousedown','keydown','wheel','touchstart'].forEach(e=>document.addEventListener(e,()=>{if(!locked)lastAct=Date.now()},true));
@@ -499,19 +527,19 @@ function init(){const th=$('th'),tmn=$('tmn');th.innerHTML=tmn.innerHTML='';
  rows=$('rows');load();shop();badge();
  ['dash','setup','login'].forEach(i=>$(i).classList.add('hidden'));
  if(!DB.users.length){$('setup').classList.remove('hidden');stp(1);return}
- localStorage.removeItem(SK);me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;$('login').classList.remove('hidden');bioShow();setTimeout(()=>{try{if(!bioOn())$('lu').focus()}catch(e){}},50)}
+ localStorage.removeItem(SK);me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;document.body.classList.remove('locked');$('login').classList.remove('hidden');bioShow();setTimeout(()=>{try{if(!bioOn())$('lu').focus()}catch(e){}},50)}
 function stp(n){[1,2,3].forEach(i=>{$('sp'+i).classList.toggle('hidden',i!=n);$('sd'+i).classList.toggle('on',i==n)})}
 async function setup(){const u=$('su').value.trim(),p=$('sp').value.trim();if(!u||p.length<6){$('se').classList.remove('hidden');return}
- DB.users.push({u,h:await H(p),role:'admin'});save();stp(2)}
+ DB.users.push({u,h:await mkH(p),role:'admin'});save();stp(2)}
 function setup2(skip){if(!skip){DB.settings={name:$('su-n').value.trim(),dl:$('su-dl').value.trim(),addr:$('su-a').value.trim()};save();shop()}if(DESK)finishSetup();else stp(3)}
 async function setupFolder(){const r=await makeRoot();if(r)finishSetup()}
 function finishSetup(){me=DB.users[0];lastAct=Date.now();dash()}
 let lgTries=0,lgUntil=0;
 async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wrong tries. Wait '+Math.ceil((lgUntil-Date.now())/1000)+' seconds.';$('le').classList.remove('hidden');return}
- const u=$('lu').value.trim(),h=await H($('lp').value.trim()),x=DB.users.find(y=>y.u==u&&y.h==h);
+ const u=$('lu').value.trim(),pw=$('lp').value.trim(),x0=DB.users.find(y=>y.u==u),x=x0&&await vH(pw,x0.h)?x0:null;if(x&&!String(x.h).startsWith('p2$')&&window.crypto&&crypto.subtle){x.h=await mkH(pw);save()}
  if(!x){lgTries++;$('lp').value='';if(lgTries>=5){lgTries=0;lgUntil=Date.now()+30000;$('le').textContent='Too many wrong tries. Wait 30 seconds.'}else $('le').textContent='Invalid username or password.'}else lgTries=0;
  if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
-function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;localStorage.removeItem(SK);init()}
+function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;document.body.classList.remove('locked');localStorage.removeItem(SK);init()}
 function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
  $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';}
 function dash(){setTimeout(safOffer,2500);$('login').classList.add('hidden');$('setup').classList.add('hidden');$('dash').classList.remove('hidden');
@@ -692,7 +720,7 @@ function applyBackup(txt,quiet,mo){const o=JSON.parse(txt),d=o.data||o;if(!d.use
  if(!quiet&&DB.users.length&&!confirm('This REPLACES all data on this device with the backup. Continue?'))return false;
  {const rv=mo?mo.rev:((d.meta&&d.meta.rev)||1),bv=mo?mo.baseRev:rv;d.meta={rev:rv,baseRev:bv,device:DESK?'pc':'mobile',updatedAt:new Date().toISOString()}}
  d.bk={last:new Date().toLocaleString(),n:0};rawSet(JSON.stringify(d));localStorage.removeItem(SK);me=null;return true}
-function restore(inp){if(DB.users.length&&!isAdm()){inp.value='';return}const fl=inp.files[0];if(!fl)return;inp.value='';
+async function restore(inp){if(DB.users.length&&!isAdm()){inp.value='';return}const fl=inp.files[0];if(!fl)return;inp.value='';if(me&&!await askPw('Restore backup'))return;
  (async()=>{let d;try{d=await readBackupFile(fl);if(!d.users||!d.inv||!d.sales)throw 0}catch(e){alert('This is not a PHARMAMITRA backup.\n\nChoose PHARMAMITRA_Full_….json, PHARMAMITRA_Backup_….json or a PHARMAMITRA_Full_….zip.');return}
   const G=await syncGuard(d,fl.name);if(!G.go)return;
   try{applyBackup(JSON.stringify({data:d}),true,G.mo)}catch(e){alert('The backup could not be read.');return}
@@ -1044,7 +1072,7 @@ function delDoc(i){DB.docs.splice(i,1);save();docUI()}
 function docUI(){$('doctorList').innerHTML='<option value="Self">'+DB.docs.map(d=>'<option value="'+esc(d.n+(d.d?' ('+d.d+')':''))+'">').join('');
  $('doc-body').innerHTML=DB.docs.length?DB.docs.map((d,i)=>'<tr><td><b>'+esc(d.n)+'</b></td><td>'+esc(d.d)+'</td><td>'+esc(d.ph)+'</td><td><button class="dg" onclick="delDoc('+i+')">Remove</button></td></tr>').join(''):'<tr><td colspan="4">No doctors.</td></tr>'}
 async function addWorker(){if(!isAdm())return;const u=$('w-u').value.trim(),p=$('w-p').value.trim();if(!u||!p)return alert('Enter username and password.');if(p.length<6)return alert('The password must be at least 6 characters.');
- if(DB.users.some(x=>x.u==u))return alert('Username already exists.');DB.users.push({u,h:await H(p),role:'worker'});$('w-u').value=$('w-p').value='';save();usrUI()}
+ if(DB.users.some(x=>x.u==u))return alert('Username already exists.');DB.users.push({u,h:await mkH(p),role:'worker'});$('w-u').value=$('w-p').value='';save();usrUI()}
 function delUser(u){if(!isAdm())return;if(confirm('Delete '+u+'?')){DB.users=DB.users.filter(x=>!(x.u==u&&x.role=='worker'));save();usrUI()}}
 /* ---------- account window: change username / password (everyone), reset a worker's password (admin) ---------- */
 let pwT=null,pwTries=0,pwUntil=0,pwTm=null;
@@ -1076,10 +1104,10 @@ async function pwSave(){if(!me)return;
   if(!isAdm())return;const w=DB.users.find(x=>x.u==pwT&&x.role=='worker');if(!w){pwMsg('That worker no longer exists.');return}
   if(np.length<6){pwMsg('The new password must be at least 6 characters.');return}
   if(np!=np2){pwMsg('The two passwords do not match.');return}
-  w.h=await H(np);save();usrUI();$('pw-ok').disabled=true;pwMsg('✔ Password changed for '+w.u+'.',true);pwTm=setTimeout(pwClose,1500);return}
+  w.h=await mkH(np);save();usrUI();$('pw-ok').disabled=true;pwMsg('✔ Password changed for '+w.u+'.',true);pwTm=setTimeout(pwClose,1500);return}
  const cur=$v('pw-cur').trim();
  if(!cur){pwMsg('Type your current password first.');$('pw-cur').focus();return}
- if(await H(cur)!=me.h){pwTries++;$('pw-cur').value='';$('pw-cur').focus();if(pwTries>=5){pwTries=0;pwUntil=Date.now()+30000;pwMsg('Too many wrong tries. Wait 30 seconds.')}else pwMsg('The current password is wrong.');return}
+ if(!await vH(cur,me.h)){pwTries++;$('pw-cur').value='';$('pw-cur').focus();if(pwTries>=5){pwTries=0;pwUntil=Date.now()+30000;pwMsg('Too many wrong tries. Wait 30 seconds.')}else pwMsg('The current password is wrong.');return}
  pwTries=0;
  const nu=isAdm()?$v('pw-u').trim():me.u;
  if(!nu){pwMsg('The username cannot be empty.');return}
@@ -1088,9 +1116,9 @@ async function pwSave(){if(!me)return;
  if(np){if(np.length<6){pwMsg('The new password must be at least 6 characters.');return}
   if(np==cur){pwMsg('The new password must be different from the current one.');return}
   if(np!=np2){pwMsg('The two new passwords do not match.');return}}
- const un=nu!=me.u;me.u=nu;if(np)me.h=await H(np);save();$('role').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;usrUI();
+ const un=nu!=me.u;me.u=nu;if(np)me.h=await mkH(np);save();$('role').textContent=(isAdm()?'Admin: ':'Worker: ')+me.u;usrUI();
  $('pw-ok').disabled=true;pwMsg('✔ Saved. '+(np&&un?'Use the new username and password next time.':np?'Use the new password next time.':'Use the new username next time.'),true);pwTm=setTimeout(pwClose,1800)}
-function usrUI(){if(me&&$('cu-show'))$('cu-show').textContent=me.u;$('usr-body').innerHTML=DB.users.map(w=>'<tr><td><b>'+esc(w.u)+'</b></td><td>'+w.role+'</td><td>'+(w.role=='worker'?'<button class="lk" data-u="'+esc(w.u)+'" onclick="pwOpen(this.dataset.u)">🔑 Reset password</button> <button class="dg" data-u="'+esc(w.u)+'" onclick="delUser(this.dataset.u)">Remove</button>':'')+'</td></tr>').join('')}
+function usrUI(){if(me&&$('cu-show'))$('cu-show').textContent=maskU(me.u);$('usr-body').innerHTML=DB.users.map(w=>'<tr><td><b>'+esc(w.u)+'</b></td><td>'+w.role+'</td><td>'+(w.role=='worker'?'<button class="lk" data-u="'+esc(w.u)+'" onclick="pwOpen(this.dataset.u)">🔑 Reset password</button> <button class="dg" data-u="'+esc(w.u)+'" onclick="delUser(this.dataset.u)">Remove</button>':'')+'</td></tr>').join('')}
 function saveSet(){if(!isAdm())return;const lw=parseInt($('st-low').value);DB.settings=Object.assign({},DB.settings,{name:$('st-n').value.trim(),dl:$('st-dl').value.trim(),addr:$('st-a').value.trim(),low:isNaN(lw)||lw<0?5:lw});save();shop();refreshAll();alert('Saved.')}
 
 /* ---------- Sales graphs ---------- */
@@ -1394,42 +1422,70 @@ function mWatch(){const c=mCounts();if(!mCnt){mCnt=c;return}
 async function mRun(){if(mBusy){mTmr=setTimeout(mRun,4000);return}mBusy=true;try{while(mQ.size){const j=[...mQ][0];mQ.delete(j);const[k,ym]=j.split('|');
  try{await new Promise(r=>setTimeout(r,200));await quietSave(k,ym+'.pdf',await rasterPDF(MCAT[k](ym)))}catch(e){}}}finally{mBusy=false}}
 
+
+/* ---------- security helpers ---------- */
+async function HP(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64u(salt),iterations:120000,hash:'SHA-256'},k,256);return 'p2$'+salt+'$'+b64u(b)}
+async function mkH(p){if(!(window.crypto&&crypto.subtle))return H(p);return HP(p,b64u(crypto.getRandomValues(new Uint8Array(16))))}
+async function vH(p,h){h=String(h||'');if(h.startsWith('p2$'))return (await HP(p,h.split('$')[1]))==h;return (await H(p))==h}
+const maskU=u=>{u=String(u||'');return u.length<3?'••••':u[0]+'••••'+u.slice(-1)};
+async function bioLoad(){try{if(SEC()){const r=await SEC().getFlag({key:'bio'});BIO=r&&r.value?JSON.parse(r.value):null;localStorage.removeItem('pm_bio')}else BIO=JSON.parse(localStorage.getItem('pm_bio')||'null')}catch(e){BIO=null}}
+async function bioSave(o){BIO=o;try{if(SEC()){if(o)await SEC().setFlag({key:'bio',value:JSON.stringify(o)});else await SEC().clearFlag({key:'bio'})}else if(o)localStorage.setItem('pm_bio',JSON.stringify(o));else localStorage.removeItem('pm_bio')}catch(e){}}
+function usePw(){document.querySelectorAll('#bio-grp,#lk-bio').forEach(e=>e.classList.add('hidden'));try{($('lockscr').classList.contains('hidden')?$('lp'):$('lk-p')).focus()}catch(e){}}
+function askPw(title){return new Promise(res=>{const el=document.createElement('div');el.className='modal sheet';el.style.zIndex=99998;
+ el.innerHTML='<div class="mbox"><h3>🔒 '+esc(title)+'</h3><p class="muted">Enter your password to continue.</p><div class="fld"><div class="w"><input type="password" id="ap-p" autocomplete="current-password"><button type="button" class="eye" id="ap-e" aria-label="Show or hide">👁</button></div></div><div id="ap-m" class="err"></div><div class="bar"><button type="button" class="lk" id="ap-c">Cancel</button><button type="button" id="ap-o">Confirm</button></div></div>';
+ document.body.appendChild(el);const p=el.querySelector('#ap-p'),m=el.querySelector('#ap-m');let n=0;const done=v=>{el.remove();res(v)};
+ el.querySelector('#ap-c').onclick=()=>done(false);el.querySelector('#ap-e').onclick=()=>{p.type=p.type=='password'?'text':'password'};
+ const go=async()=>{if(await vH(p.value.trim(),me.h))return done(true);n++;p.value='';m.textContent=n>=5?'Too many wrong tries.':'Wrong password.';if(n>=5)setTimeout(()=>done(false),800)};
+ el.querySelector('#ap-o').onclick=go;p.onkeydown=e=>{if(e.key=='Enter')go()};setTimeout(()=>p.focus(),100)})}
+async function logoutSafe(){if(!me)return;if(!await askPw('Log out'))return;if(bioGet()&&confirm('Also remove fingerprint unlock from this device?\n\nOK = remove it\nCancel = keep it'))await bioSave(null);logout()}
+let noLockUntil=0;const keepOpen=ms=>{noLockUntil=Date.now()+(ms||30000)};
+function onAway(away){if(me&&!locked&&bioGet()&&away>5000&&Date.now()>noLockUntil)lockNow()}
+['safPick','safOpen','openBillPDF'].forEach(n=>{const f=window[n];if(typeof f=='function')window[n]=function(){keepOpen();return f.apply(this,arguments)}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('input[type=file],label[for]'))keepOpen()},true);
+try{if(SEC())SEC().addListener('appResumed',e=>{if(!bioBusy)onAway((e&&e.away)||0)})}catch(e){}
+/* ---------- mobile helpers: cards, input modes, keyboard ---------- */
+function fixInputs(){document.querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>i.setAttribute('inputmode',/(^|[^a-z])(q|qty|sh|sheets|units?|ups|pack)([^a-z]|$)/i.test(i.id+' '+i.className)?'numeric':'decimal'));document.querySelectorAll('input[type=tel]:not([inputmode]),#cph').forEach(i=>i.setAttribute('inputmode','numeric'))}
+function cardify(){document.querySelectorAll('.tc table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.replace(/\s+/g,' ').trim());if(!h.length)return;t.classList.add('cz');t.querySelectorAll('tbody tr').forEach(r=>{const c=r.children;if(!c.length||c[0].dataset.l!==undefined)return;[...c].forEach((d,i)=>{d.dataset.l=h[i]||''})})})}
+let uxT=null;new MutationObserver(()=>{clearTimeout(uxT);uxT=setTimeout(()=>{fixInputs();cardify()},150)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not(.nm),select,textarea'))setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},350)});
 /* ---------- fingerprint unlock (Android BiometricPrompt bridge, else WebAuthn) ----------
    Only the username is remembered on this device – the password is never stored. */
-const bioGet=()=>{try{return JSON.parse(localStorage.getItem('pm_bio')||'null')}catch(e){return null}};
+let BIO=null;const bioGet=()=>BIO;
 const bioOn=()=>!!bioGet();
-const bioNat=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.BiometricAuth;
+const SEC=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PharmaSec;
+const bioNat=()=>NATIVE&&window.Capacitor&&Capacitor.Plugins&&(Capacitor.Plugins.PharmaSec||Capacitor.Plugins.BiometricAuth);
 const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 let bioBusy=0,hideAt=0;
-async function bioAvail(){if(bioNat()){try{const r=await Capacitor.Plugins.BiometricAuth.checkBiometry();window._bioErr=r.isAvailable?'':String(r.reason||r.code||'No fingerprint is set up on this phone.');return !!r.isAvailable}catch(e){window._bioErr=String((e&&e.message)||e);return false}}
+async function bioAvail(){const S=SEC();if(S){try{const r=await S.available();window._bioErr=r.ok?'':'Biometric status '+r.code+' (add a fingerprint in Android Settings)';return !!r.ok}catch(e){window._bioErr=String((e&&e.message)||e);return false}}if(bioNat()){try{const r=await Capacitor.Plugins.BiometricAuth.checkBiometry();window._bioErr=r.isAvailable?'':String(r.reason||r.code||'No fingerprint is set up on this phone.');return !!r.isAvailable}catch(e){window._bioErr=String((e&&e.message)||e);return false}}
  try{return !!(window.PublicKeyCredential&&navigator.credentials&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
 async function bioVerify(cid){
+ const S=SEC();if(S){bioBusy++;try{const r=await S.authenticate({title:'PHARMAMITRA',subtitle:'Touch the fingerprint sensor'});window._bioErr=r.ok?'':String(r.msg||r.code||'cancelled');return !!r.ok}catch(e){window._bioErr=String((e&&e.message)||e);return false}finally{setTimeout(()=>{bioBusy--},800)}}
  if(bioNat()){bioBusy++;try{await Capacitor.Plugins.BiometricAuth.authenticate({reason:'Unlock PHARMAMITRA',cancelTitle:'Use password',allowDeviceCredential:false,androidTitle:'PHARMAMITRA',androidSubtitle:'Touch the fingerprint sensor'});window._bioErr='';return true}catch(e){window._bioErr=String((e&&(e.message||e.code))||e);return false}finally{setTimeout(()=>{bioBusy--},1500)}}
  try{const o={publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),timeout:60000,userVerification:'required'}};if(cid)o.publicKey.allowCredentials=[{type:'public-key',id:unb64u(cid),transports:['internal']}];await navigator.credentials.get(o);return true}catch(e){return false}}
 async function bioEnroll(u){if(!await bioAvail())return false;
- if(bioNat()){if(!await bioVerify())return false;localStorage.setItem('pm_bio',JSON.stringify({u,m:'n'}));return true}
+ if(bioNat()){if(!await bioVerify())return false;await bioSave({u,m:'n'});return true}
  try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'PHARMAMITRA'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
-  localStorage.setItem('pm_bio',JSON.stringify({u,m:'w',cid:b64u(c.rawId)}));return true}catch(e){return false}}
+  await bioSave({u,m:'w',cid:b64u(c.rawId)});return true}catch(e){return false}}
 function bioShow(){const b=bioGet();$('bio-grp').classList.toggle('hidden',!b);clearTimeout(window._bt);if(b)window._bt=setTimeout(()=>{if(!me&&!$('login').classList.contains('hidden'))bioUnlock()},500)}
 function bioShowLock(){const b=bioGet(),ok=!!(b&&me&&b.u==me.u);$('lk-bio').classList.toggle('hidden',!ok);clearTimeout(window._bl);if(ok)window._bl=setTimeout(()=>{if(locked)bioLock()},500)}
-function bioRemove(){if(confirm('Remove fingerprint unlock from this device?')){localStorage.removeItem('pm_bio');bioShow()}}
+function bioRemove(){if(confirm('Remove fingerprint unlock from this device?')){bioSave(null);bioShow()}}
 async function bioOffer(){if(!me||locked)return;const b=bioGet();if(b&&b.u==me.u)return;if(localStorage.getItem('pm_bio_no')==me.u)return;if(!await bioAvail())return;
  if(confirm('Enable fingerprint unlock for "'+me.u+'" on this device?\n\nNext time you can open PHARMAMITRA with your fingerprint. Your password stays as the fallback.')){
   if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up.'+(window._bioErr?'\n\n'+window._bioErr:''))}
  else localStorage.setItem('pm_bio_no',me.u)}
-async function bioUnlock(){const b=bioGet();if(!b||bioBusy)return;const x=DB.users.find(y=>y.u==b.u);if(!x){localStorage.removeItem('pm_bio');bioShow();return}
+async function bioUnlock(){const b=bioGet();if(!b||bioBusy)return;const x=DB.users.find(y=>y.u==b.u);if(!x){bioSave(null);bioShow();return}
  if(!await bioVerify(b.cid)){$('le').textContent='Fingerprint failed'+(window._bioErr?' ('+window._bioErr+')':'')+' – use your password.';$('le').classList.remove('hidden');return}
  me=x;lastAct=Date.now();$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs()}
 async function bioLock(){const b=bioGet();if(!b||!me||b.u!=me.u||bioBusy)return;
- if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint failed'+(window._bioErr?' ('+window._bioErr+')':'')+' – enter your password.';return}
- locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;$('lk-p').value='';lastAct=Date.now()}
-hydrate().then(()=>{init();try{mCnt=mCounts()}catch(e){}});
+ if(!await bioVerify(b.cid)){$('lk-e').textContent='Fingerprint failed'+(window._bioErr?' ('+window._bioErr+')':'')+' – enter your password.';try{$('lk-p').focus()}catch(e){}return}
+ locked=false;lkTries=0;$('lockscr').classList.add('hidden');$('dash').inert=false;document.body.classList.remove('locked');$('lk-p').value='';lastAct=Date.now()}
+hydrate().then(async()=>{await bioLoad();init();try{mCnt=mCounts()}catch(e){}});
 async function bioToggle(){if(!me)return;const b=bioGet();if(b&&b.u==me.u){bioRemove();return}
  if(!await bioAvail()){alert('Fingerprint is not available. Add a fingerprint in Android Settings > Security first.'+(window._bioErr?'\n\n'+window._bioErr:''));return}
  localStorage.removeItem('pm_bio_no');if(await bioEnroll(me.u))toast('✔ Fingerprint unlock is on.');else alert('Fingerprint could not be set up.'+(window._bioErr?'\n\n'+window._bioErr:''))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!bioBusy)hideAt=Date.now();return}
  if(bioBusy||!hideAt)return;const away=Date.now()-hideAt;hideAt=0;
- if(me&&!locked&&bioGet()&&away>60000)lockNow();else if(locked&&bioGet())bioShowLock()});
+ if(me&&!locked&&bioGet()&&away>5000&&Date.now()>noLockUntil)lockNow();else if(locked&&bioGet())bioShowLock()});
 if(!DESK&&'serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
