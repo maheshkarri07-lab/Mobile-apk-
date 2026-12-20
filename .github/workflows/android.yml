@@ -44,6 +44,12 @@ jobs:
           D=mobile/android/app/src/main/java/com/pharmamitra/app
           cp $D/MainActivity.java /tmp/MainActivity.orig
           cp mobile/android-src/*.java $D/
+      - name: Native lock libraries (BiometricPrompt + encrypted storage)
+        run: |
+          F=mobile/android/app/build.gradle
+          sed -i "/^dependencies {/a implementation 'androidx.security:security-crypto:1.1.0-alpha06'" $F
+          sed -i "/^dependencies {/a implementation 'androidx.biometric:biometric:1.1.0'" $F
+          grep -n "biometric\|security-crypto" $F
       - name: App icon
         continue-on-error: true
         run: |
@@ -77,10 +83,10 @@ jobs:
           ok=""
           for i in 1 2 3; do
             if ./gradlew assembleDebug 2>&1 | tee /tmp/g.log; then ok=1; break; fi
-            if grep -q "PharmaSafPlugin\|MainActivity.java" /tmp/g.log; then
-              echo "SAF plugin failed to compile - building without it"
+            if grep -qE "PharmaSafPlugin|PharmaSecPlugin|MainActivity|BiometricPrompt|androidx.security|androidx.biometric" /tmp/g.log; then
+              echo "Native plugin failed to compile - building without it"
               D=app/src/main/java/com/pharmamitra/app
-              rm -f $D/PharmaSafPlugin.java; cp /tmp/MainActivity.orig $D/MainActivity.java
+              rm -f $D/PharmaSafPlugin.java $D/PharmaSecPlugin.java; cp /tmp/MainActivity.orig $D/MainActivity.java
             else
               echo "Attempt $i failed (download problem?) - waiting 60 s"; sleep 60
             fi
