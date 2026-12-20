@@ -174,19 +174,15 @@ public class PharmaSafPlugin extends Plugin {
         String sub = call.getString("sub");
         JSObject o = new JSObject();
         JSArray names = new JSArray();
-        long total = 0;
         try {
             if (t != null && sub != null) {
                 Uri tree = Uri.parse(t);
                 String dir = find(tree, rootId(tree), sub);
                 if (dir != null) {
                     Cursor c = cr().query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, dir),
-                            new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME, DocumentsContract.Document.COLUMN_SIZE}, null, null, null);
+                            new String[]{DocumentsContract.Document.COLUMN_DISPLAY_NAME}, null, null, null);
                     try {
-                        while (c != null && c.moveToNext()) {
-                            names.put(c.getString(0));
-                            if (!c.isNull(1)) total += c.getLong(1);
-                        }
+                        while (c != null && c.moveToNext()) names.put(c.getString(0));
                     } finally {
                         if (c != null) c.close();
                     }
@@ -196,7 +192,6 @@ public class PharmaSafPlugin extends Plugin {
             // return what we have
         }
         o.put("names", names);
-        o.put("bytes", total);
         call.resolve(o);
     }
 
