@@ -1,98 +1,172 @@
 name: Build Android APK
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   apk:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - name: Copy the app files
+
+      - name: Copy web app into Capacitor
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p mobile/www
-          for f in index.html xlsx.js chunks.js icon.png manifest.webmanifest sw.js; do
-            if [ -f "$f" ]; then cp "$f" mobile/www/; else echo "MISSING FILE: $f"; fi
+          for file in index.html xlsx.js chunks.js icon.png manifest.webmanifest sw.js; do
+            if [[ -f "$file" ]]; then
+              cp "$file" mobile/www/
+            else
+              echo "::warning::Optional or expected web file not found: $file"
+            fi
           done
-          test -f mobile/www/index.html
-      - name: Signing key (same key every build = updates install over the old app)
+          test -s mobile/www/index.html
+
+      - name: Configure persistent Android signing key
+        shell: bash
         env:
           KS_SECRET: ${{ secrets.ANDROID_KEYSTORE_B64 }}
         run: |
-          mkdir -p ~/.android
-          if [ -n "$KS_SECRET" ]; then echo "$KS_SECRET" | base64 -d > ~/.android/debug.keystore; echo "Using key from GitHub Secret"
-          elif [ -f mobile/debug.keystore.b64 ]; then base64 -d mobile/debug.keystore.b64 > ~/.android/debug.keystore; echo "Using key saved in the repo"
-          else echo "ERROR: no signing key - refusing to build with a new one"; exit 1; fi
-          test -s ~/.android/debug.keystore
-          keytool -list -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -i 'fingerprint\|SHA' || true
-      - name: Create the Android project
+          set -euo pipefail
+          mkdir -p "$HOME/.android"
+
+          if [[ -n "${KS_SECRET:-}" ]]; then
+            printf '%s' "$KS_SECRET" | base64 --decode > "$HOME/.android/debug.keystore"
+            echo "Signing source: ANDROID_KEYSTORE_B64 GitHub secret"
+          elif [[ -s mobile/debug.keystore.b64 ]]; then
+            base64 --decode mobile/debug.keystore.b64 > "$HOME/.android/debug.keystore"
+            echo "Signing source: mobile/debug.keystore.b64 in repository"
+          else
+            echo "::error::No persistent signing key found. Refusing to generate a new key."
+            exit 1
+          fi
+
+          test -s "$HOME/.android/debug.keystore"
+          keytool -list -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey > /tmp/keystore-info.txt
+
+          echo "Signing certificate SHA-256 (compare this between builds):"
+          grep -m1 'SHA256:' /tmp/keystore-info.txt || {
+            echo "::error::Could not read expected debug keystore alias/certificate."
+            exit 1
+          }
+
+      - name: Install dependencies and create Android project
         working-directory: mobile
+        shell: bash
         run: |
+          set -euo pipefail
           npm install
           npx cap add android
           npx cap sync android
-      - name: Add folder-picker (SAF) plugin
-        continue-on-error: true
+
+      - name: Install native app plugins
+        shell: bash
         run: |
-          D=mobile/android/app/src/main/java/com/pharmamitra/app
-          cp $D/MainActivity.java /tmp/MainActivity.orig
-          cp mobile/android-src/*.java $D/
-      - name: Native lock libraries (BiometricPrompt + encrypted storage)
+          set -euo pipefail
+          JAVA_DIR="mobile/android/app/src/main/java/com/pharmamitra/app"
+          test -d "$JAVA_DIR"
+          cp "$JAVA_DIR/MainActivity.java" /tmp/MainActivity.original.java
+          cp mobile/android-src/*.java "$JAVA_DIR/"
+
+      - name: Add biometric and encrypted-storage dependencies
+        shell: bash
         run: |
-          F=mobile/android/app/build.gradle
-          sed -i "/^dependencies {/a implementation 'androidx.security:security-crypto:1.1.0-alpha06'" $F
-          sed -i "/^dependencies {/a implementation 'androidx.biometric:biometric:1.1.0'" $F
-          grep -n "biometric\|security-crypto" $F
-      - name: App icon
-        continue-on-error: true
+          set -euo pipefail
+          GRADLE_FILE="mobile/android/app/build.gradle"
+          grep -q '^dependencies {' "$GRADLE_FILE"
+          grep -q "androidx.biometric:biometric" "$GRADLE_FILE" ||
+            sed -i "/^dependencies {/a\\    implementation 'androidx.biometric:biometric:1.1.0'" "$GRADLE_FILE"
+          grep -q "androidx.security:security-crypto" "$GRADLE_FILE" ||
+            sed -i "/^dependencies {/a\\    implementation 'androidx.security:security-crypto:1.1.0-alpha06'" "$GRADLE_FILE"
+
+      - name: Generate launcher icons
+        shell: bash
         run: |
-          which convert || sudo apt-get install -y imagemagick
-          R=mobile/android/app/src/main/res
-          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
-            IFS=: read n s f <<< "$d"
-            convert icon.png -resize ${s}x${s} $R/mipmap-$n/ic_launcher.png
-            convert icon.png -resize ${s}x${s} $R/mipmap-$n/ic_launcher_round.png
-            g=$((f*72/100))
-            convert icon.png -resize ${g}x${g} -background none -gravity center -extent ${f}x${f} $R/mipmap-$n/ic_launcher_foreground.png
+          set -euo pipefail
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+          fi
+          RES="mobile/android/app/src/main/res"
+          for item in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read -r density size foreground <<< "$item"
+            mkdir -p "$RES/mipmap-$density"
+            convert icon.png -resize "${size}x${size}" "$RES/mipmap-$density/ic_launcher.png"
+            convert icon.png -resize "${size}x${size}" "$RES/mipmap-$density/ic_launcher_round.png"
+            fg_size=$((foreground * 72 / 100))
+            convert icon.png -resize "${fg_size}x${fg_size}" \
+              -background none -gravity center -extent "${foreground}x${foreground}" \
+              "$RES/mipmap-$density/ic_launcher_foreground.png"
           done
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#16A34A</color>\n</resources>\n' > $R/values/ic_launcher_background.xml
-      - name: Allow saving to Documents/Pharmamitra
+          mkdir -p "$RES/values"
+          cat > "$RES/values/ic_launcher_background.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#16A34A</color>
+          </resources>
+          XML
+
+      - name: Allow legacy Documents storage access
+        shell: bash
         run: |
-          M=mobile/android/app/src/main/AndroidManifest.xml
-          sed -i '0,/<application/s//<application android:requestLegacyExternalStorage="true"/' $M
-          grep -n "requestLegacyExternalStorage" $M
-      - name: Auto-increment version (needed for in-place updates)
+          set -euo pipefail
+          MANIFEST="mobile/android/app/src/main/AndroidManifest.xml"
+          if ! grep -q 'requestLegacyExternalStorage' "$MANIFEST"; then
+            sed -i '0,/<application/s//<application android:requestLegacyExternalStorage="true"/' "$MANIFEST"
+          fi
+
+      - name: Set increasing Android version
         working-directory: mobile/android/app
+        shell: bash
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
-          VC=$(( $(date +%s) / 60 ))   # always larger than any earlier build
-          sed -i "s/versionCode [0-9]*/versionCode $VC/" build.gradle
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" build.gradle
-          grep -n "applicationId\|versionCode\|versionName" build.gradle
-      - name: Build the APK (retries if Maven is busy)
+          set -euo pipefail
+          # Epoch seconds are greater than the older epoch-minutes version codes.
+          # This also avoids collisions between builds in different minutes.
+          VERSION_CODE="$(date +%s)"
+          VERSION_NAME="1.0.${RUN_NUMBER}"
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode ${VERSION_CODE}/" build.gradle
+          sed -i -E "s/versionName[[:space:]]+\"[^\"]*\"/versionName \"${VERSION_NAME}\"/" build.gradle
+          grep -nE 'applicationId|versionCode|versionName' build.gradle
+
+      - name: Build debug APK
         working-directory: mobile/android
+        shell: bash
         run: |
+          set -euo pipefail
           chmod +x gradlew
-          set -o pipefail
-          ok=""
-          for i in 1 2 3; do
-            if ./gradlew assembleDebug 2>&1 | tee /tmp/g.log; then ok=1; break; fi
-            if grep -qE "PharmaSafPlugin|PharmaSecPlugin|MainActivity|BiometricPrompt|androidx.security|androidx.biometric" /tmp/g.log; then
-              echo "Native plugin failed to compile - building without it"
-              D=app/src/main/java/com/pharmamitra/app
-              rm -f $D/PharmaSafPlugin.java $D/PharmaSecPlugin.java; cp /tmp/MainActivity.orig $D/MainActivity.java
-            else
-              echo "Attempt $i failed (download problem?) - waiting 60 s"; sleep 60
-            fi
-          done
-          test -n "$ok"
-      - uses: actions/upload-artifact@v4
+          ./gradlew --no-daemon assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: PHARMAMITRA-APK
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
