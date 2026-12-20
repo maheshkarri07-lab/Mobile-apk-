@@ -270,6 +270,116 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px}
 #p-rows td input,#p-rows td select{width:100%!important;max-width:100%!important;text-align:left!important}
 }
 @media screen and (max-width:768px){.hdr{gap:4px!important}.hdr .ib{width:40px!important;height:40px!important;min-height:0!important;position:relative}.hdr .ib::after{content:"";position:absolute;inset:-2px}.hdr h2{min-width:30px}}
+
+#inv-tools,#inv-cards,#bnav{display:none}
+@media screen and (max-width:768px){
+.side{display:none!important}
+#bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0)}
+#bnav button{flex:1;min-height:56px;background:none!important;color:var(--mu)!important;border:0;border-radius:0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}
+#bnav button i{font-style:normal;font-size:21px;line-height:1}
+#bnav button.on{color:#0284c7!important;box-shadow:inset 0 3px 0 #0284c7}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+#t-billing .mbar{bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+#t-billing .bar.act{bottom:calc(114px + env(safe-area-inset-bottom,0px))!important}
+body.kb #bnav{display:none}body.kb #t-billing .mbar{bottom:0!important}body.kb #t-billing .bar.act{bottom:58px!important}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:76px;font-size:12px;background:var(--z)!important;color:var(--tx)!important;border:1px solid var(--bd)}
+.mgrid button i{font-style:normal;font-size:24px}
+/* inventory */
+#t-inv h4+.tbl{display:none!important}
+#inv-tools{display:block}#inv-cards{display:grid;gap:10px}
+#inv-q{margin-bottom:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--z)!important;color:var(--tx)!important;border:1px solid var(--bd);border-radius:20px;padding:4px 14px;min-height:40px;font-size:13px}
+.chips button.on{background:#0284c7!important;color:#fff!important;border-color:#0284c7}
+.ig{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)}
+.igh{background:var(--z);padding:8px 12px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}.igh small{color:var(--mu)}
+.ic{padding:10px 12px;border-top:1px solid var(--bd)}.ic.n{background:#fefce8}.ic.e{background:#fef2f2}
+.ict{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ict b{font-size:16px}.ict .dg{margin-left:auto;min-width:44px;padding:0}
+.icm{color:var(--mu);font-size:13px;margin:2px 0 8px}
+.icg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.icg span{min-width:0;font-size:14px}.icg small{display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase}.icg em{font-style:normal;color:var(--mu);font-size:12px}
+.icg .cb b{color:#0369a1}.icg .ob b{color:#c2410c}
+.icf{margin-top:8px;width:100%}
+/* stock-in form: one clean card per drug */
+#t-inv #p-rows tr{display:grid!important;grid-template-columns:repeat(6,1fr);gap:8px 8px;position:relative;padding:12px!important}
+#t-inv #p-rows td{display:block!important;border:0!important;padding:0!important;text-align:left!important;min-width:0;width:auto!important;background:none!important}
+#t-inv #p-rows td::before{display:block!important;max-width:none!important;margin:0 0 3px;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;content:attr(data-l)}
+#t-inv #p-rows td input:not([type=checkbox]),#t-inv #p-rows td select{width:100%!important;max-width:100%!important;text-align:left!important}
+#t-inv #p-rows td:nth-child(1){grid-column:1/-1;padding-right:48px!important}
+#t-inv #p-rows td:nth-child(2){grid-column:1/-1}
+#t-inv #p-rows td:nth-child(3),#t-inv #p-rows td:nth-child(4){grid-column:span 3}
+#t-inv #p-rows td:nth-child(5),#t-inv #p-rows td:nth-child(6),#t-inv #p-rows td:nth-child(7){grid-column:span 2}
+#t-inv #p-rows td:nth-child(8){grid-column:1/4;order:8}#t-inv #p-rows td:nth-child(13){grid-column:4/7;order:8}
+#t-inv #p-rows td:nth-child(9){grid-column:1/4;order:9}#t-inv #p-rows td:nth-child(11){grid-column:4/7;order:9}
+#t-inv #p-rows td:nth-child(10){grid-column:1/4;order:10}#t-inv #p-rows td:nth-child(12){grid-column:4/7;order:10}
+#t-inv #p-rows td:nth-child(14){grid-column:1/-1;order:11;display:flex!important;align-items:center;gap:10px}
+#t-inv #p-rows td:nth-child(14)::before{margin:0}
+#t-inv #p-rows td:nth-child(15){position:absolute;top:8px;right:8px;grid-column:auto}
+#t-inv #p-rows td:nth-child(15)::before{display:none!important}
+#t-inv #p-rows .pct{display:flex;align-items:center;gap:4px}
+#t-inv #p-rows td small{display:block;color:var(--mu);font-size:12px}
+}
+@media screen and (max-width:768px){#t-inv #inv-cards~.tbl{display:none!important}.ict .dg{background:none!important;color:#dc2626!important;border:1px solid #fecaca!important;border-radius:10px;min-width:44px;min-height:44px}}
+
+/* ===== dark slate header + light cards (v3.9) ===== */
+body{background:#eef2f6}
+.hdr{background:#1e293b!important;border:0!important;border-bottom:1px solid #334155!important;color:#fff}.hdr h2{color:#fff!important}
+.pill{background:#dcfce7;border-color:#86efac;color:#166534}.pill.warn{background:#fff7ed;border-color:#fdba74;color:#c2410c}
+.hdr .ib{background:rgba(255,255,255,.08)!important;border-color:transparent!important;color:#e2e8f0!important}.hdr .ib.out{color:#fca5a5!important}
+.side{background:#1e293b!important;border:0!important;border-bottom:1px solid #334155!important}
+.tb{background:none!important;color:#cbd5e1!important;border:0!important}
+.tb.on{background:rgba(245,158,11,.14)!important;color:#fff!important;box-shadow:inset 0 -3px 0 #f59e0b}
+.card{background:#fff;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:10px;background:#fff;overflow:hidden}
+.stp button{width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:0;background:#f1f5f9!important;color:#0f172a!important;font-size:22px;line-height:1}
+.stp .q{width:56px!important;text-align:center!important;border:0!important;height:40px;font-weight:700;padding:0}
+.bc{border-left:1px solid var(--bd)!important;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.bc .bt1{font-weight:700;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bc .bs{color:#475569;font-size:14px;margin-top:3px}
+.chip{font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px}.chip.g{background:#dcfce7;color:#166534}.chip.r{background:#fee2e2;color:#b91c1c}
+.bc .ba{margin-top:10px}.bc .ba button{background:#fff!important;color:#0f172a!important;border:1.5px solid #94a3b8;border-radius:10px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}.bc .ba button.pdf{color:#b91c1c!important}
+.scard{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.sct{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475569;margin-bottom:10px}
+.srow{display:flex;gap:10px;align-items:center;margin-bottom:10px}.sfi{font-size:26px}.srow small{display:block}
+.bigbtn{display:block;width:100%;text-align:center;border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;border:1.5px solid transparent}.bigbtn b{display:block;font-size:16px}.bigbtn small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.bigbtn.blue{background:#1d6fc4!important;color:#fff!important}.bigbtn.light{background:#e8f1fb!important;color:#1e3a5f!important;border-color:#7aa7d8}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fgrid button{display:flex;align-items:center;gap:8px;text-align:left;background:#f8fafc!important;color:#0f172a!important;border:1px solid #cbd5e1;border-radius:12px;padding:8px 10px;min-height:56px}
+.fgrid i{font-style:normal;font-size:20px}.fgrid b{display:block;font-size:14px}.fgrid small{display:block;font-size:11px;color:#64748b}
+@media screen and (max-width:768px){
+#bnav{display:none!important}
+.side{display:flex!important;top:52px!important}
+body{padding-bottom:0!important}
+#t-billing .mbar{bottom:0!important}#t-billing .bar.act{bottom:58px!important}
+body.kb #t-billing .mbar{bottom:0!important}
+/* billing item card */
+#t-billing #rows tr{grid-template-columns:repeat(12,1fr);gap:6px 8px;padding:10px}
+#t-billing #rows td:nth-child(2){grid-column:1/-1;order:1;padding-right:46px}
+#t-billing #rows td:nth-child(6),#t-billing #rows td:nth-child(7),#t-billing #rows td:nth-child(8){grid-column:span 4;order:2;border:0!important;padding:0!important;font-size:12px;color:var(--mu)}
+#t-billing #rows td:nth-child(6)::before{content:'Mfg ';display:inline}#t-billing #rows td:nth-child(7)::before{content:'Batch ';display:inline}#t-billing #rows td:nth-child(8)::before{content:'Exp ';display:inline}
+#t-billing #rows td:nth-child(6)::before,#t-billing #rows td:nth-child(7)::before,#t-billing #rows td:nth-child(8)::before{font-size:10px;font-weight:700;text-transform:uppercase}
+#t-billing #rows td:nth-child(3){grid-column:span 6;order:3}#t-billing #rows td:nth-child(3)::before{display:none}
+#t-billing #rows td:nth-child(4),#t-billing #rows td:nth-child(5){grid-column:span 3;order:3;line-height:1.3;padding-top:0!important}
+#t-billing #rows td:nth-child(10){grid-column:span 6;order:4;border:0!important;padding:0!important}
+#t-billing #rows td:nth-child(11){grid-column:span 6;order:4;border:0!important;padding:0!important;text-align:right!important;font-size:18px!important;font-weight:800}
+#t-billing #rows td:nth-child(11)::before{text-align:right}
+#t-billing #rows .stp input{border:0!important;background:none!important}
+#t-billing #rows .stp button{min-height:40px}
+/* stock-in: 2 columns */
+#t-inv .g3{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px}
+#t-inv .g3>div:empty{display:none}
+#t-inv .g3:nth-of-type(1)>div:nth-child(1){grid-column:1/-1}
+#t-inv #p-rows tr{grid-template-columns:1fr 1fr!important}
+#t-inv #p-rows td{grid-column:auto!important;order:0!important}
+#t-inv #p-rows td:nth-child(1),#t-inv #p-rows td:nth-child(2){grid-column:1/-1!important}
+#t-inv #p-rows td:nth-child(11){order:10!important}#t-inv #p-rows td:nth-child(10){order:11!important}#t-inv #p-rows td:nth-child(12){order:12!important}#t-inv #p-rows td:nth-child(13){order:13!important}#t-inv #p-rows td:nth-child(14){order:14!important;grid-column:auto!important}
+#t-inv #p-rows td:nth-child(15){position:absolute!important;top:8px;right:8px}
+/* inventory cards: 3 lines */
+.ic{padding:10px 12px}.icm{color:#475569;font-size:13px;margin:3px 0 0;line-height:1.45}.icm b{color:#0f172a}
+.ic .ict b{font-size:16px}
+}
+@media screen and (max-width:768px){#t-inv #p-rows td input:not([type=checkbox]):not([type=radio]),#t-inv #p-rows td select{border:1px solid var(--bd)!important;background:#fff!important;border-radius:8px;min-height:44px;padding:0 10px}#t-inv #p-rows .pct input{width:100%!important}}
 </style></head><body>
 <div class="container">
 
@@ -295,6 +405,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px}
 <div id="lockscr" class="hidden" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center"><div class="auth card" style="max-width:380px;width:92%;text-align:center"><img src="icon.png" alt="" style="height:56px;width:56px"><h2>🔒 PHARMAMITRA is locked</h2><p class="muted" id="lk-u"></p><input type="password" id="lk-p" placeholder="Enter your password" onkeydown="if(event.key=='Enter')unlockNow()" style="width:100%"><br><br><button type="button" id="lk-bio" class="bio hidden" onclick="bioLock()" style="margin-bottom:10px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/><path d="M19 14c0 2-.5 3.5-1.5 5"/></svg> Unlock with Fingerprint</button><button type="button" class="lk" onclick="usePw()" style="width:100%;margin-bottom:10px">Use password instead</button><button onclick="unlockNow()" style="width:100%">Unlock</button><div id="lk-e" class="err" style="margin-top:8px"></div><br><button class="lk" onclick="lockSwitch()">Sign in as a different user</button></div></div>
 <div id="dash" class="hidden">
 <div class="card hdr"><img src="icon.png" alt=""><h2 id="ht"></h2><span id="hs" class="hidden"></span><span id="role" class="hidden"></span><span id="bk" class="pill" role="button" title="Open the Storage tab" onclick="goStor()"></span><button class="ib" onclick="bioToggle()" aria-label="Fingerprint unlock" title="Fingerprint unlock on/off"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3.5c0 2 1 3.5 2.5 4.5"/><path d="M8.5 14.5c0 3 1.5 5 3.5 6.5"/><path d="M15.5 11a3.5 3.5 0 0 0-7 0"/><path d="M19 12a7 7 0 0 0-14 0c0 2 .4 3.5 1 5"/><path d="M5 8.5A9 9 0 0 1 12 4a9 9 0 0 1 7 3.5"/></svg></button><button class="ib" onclick="pwOpen()" aria-label="Password" title="Password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button><button class="ib out" onclick="logoutSafe()" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button></div>
+<nav id="bnav" aria-label="Main"></nav>
 <div class="lay">
 <div class="side">
 <button class="tb on" onclick="sw('billing',this)"><i>💳</i>Billing</button>
@@ -373,7 +484,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px}
 <div class="g3"><div><label>Invoice Date</label><input id="p-date" type="date"></div><div></div><div></div></div>
 <div class="tbl"><table class="fx"><thead><tr><th style="width:13%">Drug (search)</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:10%">Expiry</th><th style="width:7%">No. of sheets</th><th style="width:7%">Units / sheet</th><th style="width:7%">MRP ₹</th><th style="width:7%">Cost ₹</th><th class="cb" style="width:7%">Cust ₹</th><th class="ob" style="width:7%">RMP ₹</th><th class="cb" style="width:7%">Cust %</th><th class="ob" style="width:7%">RMP %</th><th style="width:8%">Loose ₹/tab <small>(empty = auto)</small></th><th style="width:5%">H1</th><th style="width:5%"></th></tr></thead><tbody id="p-rows"></tbody></table></div>
 <div class="bar"><button onclick="pRow()">+ Add drug</button><button class="wa" onclick="savePurchase()">Save Purchase to Stock</button></div>
-<h4>Inventory — latest invoice first</h4><div class="tbl"><table class="fx"><thead><tr><th style="width:11%">Distributor / Invoice</th><th style="width:12%">Drugs</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:9%">Expiry</th><th style="width:8%">Stock units (sheets×units)</th><th style="width:6%">MRP ₹</th><th style="width:6%">Cost ₹</th><th class="cb" style="width:6%">Cust ₹</th><th class="ob" style="width:6%">RMP ₹</th><th class="cb" style="width:6%">Cust %</th><th class="ob" style="width:6%">RMP %</th><th style="width:9%">Loose ₹/tab <small>(auto = MRP ÷ units)</small></th><th style="width:4%"></th></tr></thead><tbody id="inv-body"></tbody></table></div></div>
+<h4>Inventory <small id="inv-count" class="muted"></small></h4><div id="inv-tools"><input id="inv-q" type="search" placeholder="Search drug, batch, distributor" autocomplete="off"><div class="chips" id="inv-chips"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="n">Near expiry</button><button type="button" data-f="e">Expired</button><button type="button" data-f="h">H1</button><button type="button" data-f="z">Out of stock</button></div></div><div id="inv-cards"></div><div class="tbl"><table class="fx"><thead><tr><th style="width:11%">Distributor / Invoice</th><th style="width:12%">Drugs</th><th style="width:11%">Manufacturer</th><th style="width:8%">Batch</th><th style="width:9%">Expiry</th><th style="width:8%">Stock units (sheets×units)</th><th style="width:6%">MRP ₹</th><th style="width:6%">Cost ₹</th><th class="cb" style="width:6%">Cust ₹</th><th class="ob" style="width:6%">RMP ₹</th><th class="cb" style="width:6%">Cust %</th><th class="ob" style="width:6%">RMP %</th><th style="width:9%">Loose ₹/tab <small>(auto = MRP ÷ units)</small></th><th style="width:4%"></th></tr></thead><tbody id="inv-body"></tbody></table></div></div>
 
 <div id="t-wo" class="tc card"><h3>🔙 Return to Distributor / Write-off</h3>
 <div class="g3"><div><label>Drug (search)</label><input id="w-name" list="allMeds" oninput="woBatches()" autocomplete="off"></div><div><label>Batch</label><select id="w-batch"></select></div><div><label>Units</label><input id="w-q" type="number" min="1" value="1"></div></div>
@@ -409,11 +520,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px}
 <div class="tbl"><table><thead><tr><th>Username</th><th>Role</th><th></th></tr></thead><tbody id="usr-body"></tbody></table></div></div>
 
 <div id="t-stor" class="tc card"><h3>🗄️ Storage</h3>
-<div id="mob-stor"><div class="stc"><h4>📁 Folder</h4><div id="ms-folder" class="muted"></div><div class="bar"><button onclick="safPick()">Select / Change Folder</button></div></div>
-<div class="stc"><h4>🛟 Backup</h4><div class="bar"><button class="wa" onclick="mobBackup()">⬇ Backup JSON now</button></div><div id="ms-msg" class="muted" style="font-weight:700"></div><div class="muted">Before installing an APK signed with a different key: Backup, uninstall, install, then Restore.</div></div>
-<div class="stc adm"><h4>♻ Restore from JSON</h4><label class="lk" style="display:block">📂 Choose backup file<input type="file" accept=".json,application/json" hidden onchange="mobRestore(this)"></label><div class="muted">A safety copy is saved first.</div></div>
-<div class="stc"><h4>📂 Open folders</h4><div class="bar ofg"><button onclick="safOpen('Bills')">🧾 Bills</button><button onclick="safOpen('Returns')">🔄 Returns</button><button onclick="safOpen('Inventory')">📦 Inventory</button><button onclick="safOpen('Khata')">📒 Khata</button><button onclick="safOpen('Write-off')">↩ Write-off</button><button onclick="safOpen('H1')">🚨 H1</button><button onclick="safOpen('Order Notes')">📝 Order Notes</button><button onclick="safOpen('Backups')">🛟 Backups</button></div></div>
-<div class="stc"><h4>📊 Usage</h4><div id="ms-use" class="muted">…</div></div></div>
+<div id="mob-stor"><div class="scard"><div class="sct">Storage location (SAF)</div><div class="srow"><span class="sfi">📁</span><div><b>Documents/Pharmamitra/</b><small id="ms-folder" class="muted">Local storage directory for PDFs and JSON backups</small></div></div><button type="button" class="lk" onclick="safPick()">📂 Change Folder</button></div><div class="scard"><div class="sct">Database backups (JSON)</div><button type="button" class="bigbtn blue" onclick="mobBackup()"><b>☁ Backup JSON Now</b><small>Create daily, monthly &amp; total snapshots</small></button><label class="bigbtn light adm"><b>📥 Restore from JSON</b><small>Recover the app database from an existing backup</small><input type="file" accept=".json,application/json" hidden onchange="mobRestore(this)"></label><div id="ms-msg" class="muted" style="font-weight:700"></div></div><div class="scard"><div class="sct">Open folders directly</div><div class="fgrid"><button type="button" onclick="safOpen('Bills')"><i>🧾</i><span><b>Bills Folder</b><small>PDF invoices</small></span></button><button type="button" onclick="safOpen('Returns')"><i>↩️</i><span><b>Returns</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('Inventory')"><i>📦</i><span><b>Inventory</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('Khata')"><i>📒</i><span><b>Khata Book</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('Write-off')"><i>✏️</i><span><b>Write-off</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('H1')"><i>🚨</i><span><b>H1 Register</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('Order Notes')"><i>📝</i><span><b>Order Notes</b><small>Monthly PDF</small></span></button><button type="button" onclick="safOpen('Backups')"><i>🗂️</i><span><b>Backups</b><small>JSON files</small></span></button></div></div><div class="scard"><div class="sct">Storage summary</div><div id="ms-use" class="muted">…</div></div></div>
 <p class="muted">PHARMAMITRA works completely offline. Everything is kept on this computer in <b id="st-root"></b>. <span id="fs"></span></p>
 <div class="stg">
 <div class="stc big"><h4>💾 Copy everything to a pen drive</h4><p class="muted">A full copy of ALL your data (bills, stock, reports, PDFs, backups) in one go. Plug in the pen drive, press the button and choose it. The next time only new or changed files are copied, so it is quick.</p><button class="wa" onclick="copyAllUI()">💾 Copy all data to pen drive</button><div id="cp-msg" class="muted" style="margin-top:6px"></div><div id="pen-last" class="muted"></div></div>
@@ -538,7 +645,7 @@ let lgTries=0,lgUntil=0;
 async function login(){if(Date.now()<lgUntil){$('le').textContent='Too many wrong tries. Wait '+Math.ceil((lgUntil-Date.now())/1000)+' seconds.';$('le').classList.remove('hidden');return}
  const u=$('lu').value.trim(),pw=$('lp').value.trim(),x0=DB.users.find(y=>y.u==u),x=x0&&await vH(pw,x0.h)?x0:null;if(x&&!String(x.h).startsWith('p2$')&&window.crypto&&crypto.subtle){x.h=await mkH(pw);save()}
  if(!x){lgTries++;$('lp').value='';if(lgTries>=5){lgTries=0;lgUntil=Date.now()+30000;$('le').textContent='Too many wrong tries. Wait 30 seconds.'}else $('le').textContent='Invalid username or password.'}else lgTries=0;
- if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
+ if(!x){$('le').classList.remove('hidden');return}me=x;lastAct=Date.now();$('lp').value='';$('le').classList.add('hidden');dash();navBuild();writeFolder(true);catchUpPDFs();setTimeout(bioOffer,600)}
 function logout(){if(DB.bk.n>0&&confirm('There are changes not backed up. Download a backup file now?'))downloadBk();me=null;locked=false;$('lockscr').classList.add('hidden');$('dash').inert=false;document.body.classList.remove('locked');localStorage.removeItem(SK);init()}
 function shop(){const s=DB.settings,n=s.name||'PHARMAMITRA';$('ht').textContent=n;$('hs').textContent=[s.dl,s.addr].filter(Boolean).join(' | ');$('sn').textContent=n;$('l1').textContent=s.dl||'';$('l2').textContent=s.addr||'';document.title='PHARMAMITRA';
  $('st-n').value=s.name;$('st-dl').value=s.dl;$('st-a').value=s.addr;$('st-low').value=s.low===undefined?5:s.low;$('st-lock').value=String(s.lock===undefined?5:s.lock);$('st-fifo').value=s.fifo||'exp';}
@@ -785,8 +892,9 @@ function pick(n){n=(n||'').trim().toLowerCase();return DB.inv.filter(i=>i.name.t
 function fill(tr){const m=pick(tr.querySelector('.nm').value);if(!m){tr._m=null;tr._u=null;tr._pk=1;tr._h1=false;return false}
  tr._m=m;tr._pk=m.pack||1;tr._u={mrp:m.mrp,c:m.c,r:m.r,lp:m.lp||0};tr._h1=!!(m.h1||isH1(m.name));return true}
 function addRow(d){const tr=document.createElement('tr');tr._m=null;tr._u=null;tr._h1=false;
- tr.innerHTML='<td class="n"></td><td><input class="nm" placeholder="Medicine name" autocomplete="off" autocapitalize="off"><span class="pv nm-pv"></span></td><td class="rt"><input class="q" type="number" min="1" step="1" value="1"><span class="pv q-pv"></span></td><td class="rt shc" style="font-weight:700">0</td><td class="rt unc" style="font-weight:700">0</td><td class="mfc" style="font-size:12px">-</td><td class="btc" style="font-size:12px">-</td><td class="exc" style="font-size:12px">-</td><td class="rt mrp">0.00</td><td class="rt p">0.00</td><td class="amt">0.00</td><td class="no"><button class="x" type="button" aria-label="Remove">×</button></td>';
+ tr.innerHTML='<td class="n"></td><td><input class="nm" placeholder="Medicine name" autocomplete="off" autocapitalize="off"><span class="pv nm-pv"></span></td><td class="rt"><div class="stp"><button type="button" class="qm" aria-label="Less">−</button><input class="q" type="number" min="1" step="1" value="1"><button type="button" class="qp" aria-label="More">+</button></div><span class="pv q-pv"></span></td><td class="rt shc" style="font-weight:700">0</td><td class="rt unc" style="font-weight:700">0</td><td class="mfc" style="font-size:12px">-</td><td class="btc" style="font-size:12px">-</td><td class="exc" style="font-size:12px">-</td><td class="rt mrp">0.00</td><td class="rt p">0.00</td><td class="amt">0.00</td><td class="no"><button class="x" type="button" aria-label="Remove">×</button></td>';
  rows.appendChild(tr);
+ {const qi=tr.querySelector('.q'),st=d=>{qi.value=Math.max(1,(parseInt(qi.value)||1)+d);qi.dispatchEvent(new Event('input',{bubbles:true}))};tr.querySelector('.qm').onclick=()=>st(-1);tr.querySelector('.qp').onclick=()=>st(1)}
  if(d){tr.querySelector('.nm').value=d.n;tr.querySelector('.q').value=d.qty;tr._u={mrp:d.mrp,c:d.c,r:d.r};tr._pk=d.pk||1;tr._h1=d.h1;tr._bt=d.bt||null}
  const nm=tr.querySelector('.nm'),q=tr.querySelector('.q');
  let st=null;tr.querySelector('.x').onclick=()=>{clearTimeout(st);sugHide();tr.remove();if(!rows.children.length)addRow();calc()};
@@ -904,9 +1012,9 @@ function loadBill(b){rows.innerHTML='';$('billno').value=b.no;$('cname').value=b
 function renderH(){const q=$('hq').value.trim().toLowerCase(),dt=$('hd').value;$('hcount').textContent='('+DB.sales.length+')';const box=$('hl'),msg=$('bills-msg');box.innerHTML='';
  const L=DB.sales.filter(b=>(!dt||b.date==dt)&&(!q||(b.name+' '+b.ph+' '+b.no+' '+b.date+' '+dmy(b.date)+' '+b.time).toLowerCase().includes(q)));
  L.slice(0,100).forEach(b=>{const el=document.createElement('div');el.className='bc';
-  el.innerHTML='<div class="bt"><div><b>#'+esc(b.no)+'</b> '+esc(b.name||'Customer')+'<small>'+dmy(b.date)+' '+b.time+(b.ph?' · '+esc(b.ph):'')+(b.mode=='r'?' · RMP':'')+(b.due>0?' · <b style="color:#dc2626">DUE ₹'+f(b.due)+'</b>':'')+'</small></div><strong>₹'+f(b.total)+'</strong></div><div class="ba"><button type="button" data-a="v">View</button><button type="button" data-a="p">PDF</button></div>';
+  {const n=(b.rows||[]).length,h=(b.rows||[]).some(x=>x&&(x.h1||x.H1));el.innerHTML='<div class="bt1"><span>Bill #'+esc(b.no)+' • '+esc(b.time||'')+'</span>'+(h?'<span class="chip r">H1 Drug</span>':'')+(b.due>0?'<span class="chip r">Due ₹'+f(b.due)+'</span>':'<span class="chip g">Paid</span>')+'</div>'+'<div class="bs">'+dmy(b.date)+' · Patient: <b>'+esc(b.name||'Customer')+'</b>'+(b.ref&&b.ref!='Self'?' · Dr. '+esc(b.ref):'')+'</div>'+'<div class="bs">'+n+' item'+(n==1?'':'s')+' · <b>₹'+f(b.total)+'</b> · '+(b.mode=='r'?'RMP':'Customer')+(b.ph?' · '+esc(b.ph):'')+'</div>'+'<div class="ba"><button type="button" data-a="v"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> View</button><button type="button" class="pdf" data-a="p"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> PDF</button></div>'}
   el.querySelector('[data-a=p]').onclick=()=>openBillPDF(b,msg);
-  el.querySelector('[data-a=v]').onclick=()=>viewBill(b);el.querySelector('.bt').onclick=()=>viewBill(b);
+  el.querySelector('[data-a=v]').onclick=()=>viewBill(b);el.querySelector('.bt1').onclick=()=>viewBill(b);
   box.appendChild(el)});
  msg.textContent=!L.length?'No bills found.':(L.length>100?'Showing the latest 100 – search to narrow down.':'')}
 $('add').onclick=()=>addRow().querySelector('.nm').focus();
@@ -1032,7 +1140,7 @@ function invUI(){if(!$('p-rows').children.length){pRow();$('p-date').value=today
   +L((i,s)=>i.exp+(s=='n'?' <span class="bd">NEAR</span>':s=='e'?' <span class="bd">EXPIRED</span>':''))
   +L(i=>i.qty+' <small>('+Math.floor(i.qty/i.pack)+'×'+i.pack+')</small>')+L(i=>f(i.mrp))+L(i=>i.cost?f(i.cost):'-')
   +L(i=>f(i.c),'cb')+L(i=>f(i.r),'ob')+L(i=>mg(i.c,i.cost),'cb')+L(i=>mg(i.r,i.cost),'ob')
-  +L(i=>looseCell(i))+L(i=>ad?'<button class="dg" style="padding:0 7px" onclick="delInv('+i.id+')">✕</button>':'')+'</tr>'}).join(''):'<tr><td colspan="14">No stock yet.</td></tr>'}
+  +L(i=>looseCell(i))+L(i=>ad?'<button class="dg" style="padding:0 7px" onclick="delInv('+i.id+')">✕</button>':'')+'</tr>'}).join(''):'<tr><td colspan="14">No stock yet.</td></tr>';try{invCards()}catch(e){}}
 function woBatches(){const n=$('w-name').value.trim().toLowerCase();
  $('w-batch').innerHTML=DB.inv.filter(i=>i.name.toLowerCase()==n).sort(byExp).map(i=>'<option value="'+i.id+'">'+esc((i.mfg?i.mfg+' · ':'')+(i.dist||'-')+' · '+(i.invno||'-')+' · '+i.batch+' · exp '+i.exp+' · stock '+i.qty)+'</option>').join('')||'<option value="">No batch found</option>'}
 function writeOff(){const it=DB.inv.find(i=>i.id==$('w-batch').value),q=parseInt($('w-q').value)||0;
@@ -1448,6 +1556,34 @@ function fixInputs(){document.querySelectorAll('input[type=number]:not([inputmod
 function cardify(){document.querySelectorAll('.tc table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.replace(/\s+/g,' ').trim());if(!h.length)return;t.classList.add('cz');t.querySelectorAll('tbody tr').forEach(r=>{const c=r.children;if(!c.length||c[0].dataset.l!==undefined)return;[...c].forEach((d,i)=>{d.dataset.l=h[i]||''})})})}
 let uxT=null;new MutationObserver(()=>{clearTimeout(uxT);uxT=setTimeout(()=>{fixInputs();cardify()},150)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not(.nm),select,textarea'))setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}},350)});
+
+/* ---------- inventory cards (phone) ---------- */
+let invF='all',invT=null;
+function invCards(){const box=$('inv-cards');if(!box)return;const ad=me&&me.role=='admin',q=($('inv-q').value||'').trim().toLowerCase();
+ const gs=groups().map(g=>({g,items:g.items.filter(i=>{const st=xs(i);return(invF=='all'||(invF=='n'&&st=='n')||(invF=='e'&&st=='e')||(invF=='h'&&i.h1)||(invF=='z'&&i.qty<=0))&&(!q||(i.name+' '+i.batch+' '+(i.mfg||'')+' '+(g.dist||'')+' '+(g.inv||'')).toLowerCase().includes(q))})})).filter(x=>x.items.length);
+ $('inv-count').textContent='('+gs.reduce((a,x)=>a+x.items.length,0)+' batches)';
+ box.innerHTML=gs.length?gs.map(({g,items})=>'<div class="ig"><div class="igh"><b>'+esc(g.dist||'No distributor')+'</b><small>Invoice '+esc(g.inv||'-')+(g.date?' · '+dmy(g.date):'')+'</small></div>'+items.map(i=>{const st=xs(i);
+  return'<div class="ic '+(st||'')+'"><div class="ict"><b>'+esc(i.name)+'</b>'+(i.h1?' <span class="bd">H1</span>':'')+(st=='n'?' <span class="bd">NEAR</span>':st=='e'?' <span class="bd">EXPIRED</span>':'')+(ad?'<button type="button" class="dg" aria-label="Delete batch" onclick="delInv('+i.id+')">✕</button>':'')+'</div>'
+  +'<div class="icm">'+esc(i.mfg||'-')+' · Batch '+esc(i.batch)+' · Exp '+esc(i.exp)+' · Stock <b>'+i.qty+'</b> ('+Math.floor(i.qty/i.pack)+'×'+i.pack+')</div>'
+  +'<div class="icm">MRP <b>₹'+f(i.mrp)+'</b> · Cust <b>₹'+f(i.c)+'</b> ('+mg(i.c,i.cost)+') · RMP <b>₹'+f(i.r)+'</b> · Loose <b>₹'+f(i.lp>0?i.lp:i.mrp/(i.pack||1))+'</b>/tab</div>'
+  +(ad&&!i.mfg?'<input class="icf" value="" list="mfgList" placeholder="Add manufacturer name" onchange="setMfg('+i.id+',this.value)">':'')+'</div>'}).join('')+'</div>').join(''):'<p class="muted">No stock found.</p>'}
+$('inv-q').oninput=()=>{clearTimeout(invT);invT=setTimeout(invCards,250)};
+$('inv-chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;invF=b.dataset.f;document.querySelectorAll('#inv-chips button').forEach(x=>x.classList.toggle('on',x==b));invCards()};
+/* ---------- bottom navigation ---------- */
+const NAVMAIN=['billing','bills','inv','khata'];
+const tabKey=b=>{const m=/sw\('([^']+)'/.exec(b.getAttribute('onclick')||'');return m&&m[1]};
+const tabsAll=()=>[...document.querySelectorAll('.side .tb')].map(b=>({b,k:tabKey(b),i:(b.querySelector('i')||{}).textContent||'•',t:b.textContent.replace(/\s+/g,' ').trim(),v:getComputedStyle(b).display!='none'})).filter(x=>x.k);
+function navBuild(){const nav=$('bnav'),all=tabsAll(),main=NAVMAIN.map(k=>all.find(x=>x.k==k)).filter(Boolean);
+ nav.innerHTML=main.map(x=>'<button type="button" data-k="'+x.k+'"><i>'+x.i+'</i>'+esc(x.t.replace(x.i,'').trim())+'</button>').join('')+'<button type="button" data-k="more"><i>☰</i>More</button>';
+ nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k=='more')return navMore();const x=tabsAll().find(y=>y.k==b.dataset.k);if(x)sw(x.k,x.b)};navSync()}
+function navSync(){const a=document.querySelector('.side .tb.on'),k=a&&tabKey(a);document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.k==k||(b.dataset.k=='more'&&k&&!NAVMAIN.includes(k))))}
+function navMore(){const el=document.createElement('div');el.className='modal sheet';el.style.zIndex=9500;
+ el.innerHTML='<div class="mbox"><h3>All sections</h3><div class="mgrid">'+tabsAll().filter(x=>x.v&&!NAVMAIN.includes(x.k)).map(x=>'<button type="button" data-k="'+x.k+'"><i>'+x.i+'</i>'+esc(x.t.replace(x.i,'').trim())+'</button>').join('')+'</div><button type="button" class="lk" style="width:100%;margin-top:10px" id="mg-x">Close</button></div>';
+ document.body.appendChild(el);el.onclick=e=>{if(e.target==el||e.target.id=='mg-x')return el.remove();const b=e.target.closest('button[data-k]');if(!b)return;const x=tabsAll().find(y=>y.k==b.dataset.k);el.remove();if(x)sw(x.k,x.b)}}
+{const _sw=window.sw;window.sw=function(){const r=_sw.apply(this,arguments);try{navSync();window.scrollTo(0,0)}catch(e){}return r}}
+navBuild();
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input:not([type=checkbox]):not([type=radio]),select,textarea'))document.body.classList.add('kb')});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input:not([type=checkbox]):not([type=radio]),select,textarea'))document.body.classList.remove('kb')},150));
 /* ---------- fingerprint unlock (Android BiometricPrompt bridge, else WebAuthn) ----------
    Only the username is remembered on this device – the password is never stored. */
 let BIO=null;const bioGet=()=>BIO;
